@@ -52,9 +52,9 @@
     document.querySelectorAll("[data-analytics-settings]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); memoryChoice = null; try { localStorage.removeItem(KEY); } catch (_) {} showBanner(); }); });
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest('a[data-wa],a[href*="wa.me/"]'); if (!a) return;
-      track("contact", { method: "whatsapp", link_location: a.closest("footer") ? "footer" : "page" }); e.stopImmediatePropagation();
+      track("contact", { method: "whatsapp", link_location: a.closest("footer") ? "footer" : "page", cta_id: a.getAttribute("data-cta") || "whatsapp" }); e.stopImmediatePropagation();
     }, true);
-    document.querySelectorAll('a[href*="/order/"]').forEach(function (a) { a.addEventListener("click", function () { track("order_cta_click", { link_location: a.closest("footer") ? "footer" : "page" }); }); });
+    document.querySelectorAll('a[href*="/order/"]').forEach(function (a) { a.addEventListener("click", function () { track("order_cta_click", { link_location: a.closest("footer") ? "footer" : "page", cta_id: a.getAttribute("data-cta") || "order" }); }); });
     document.querySelectorAll("form").forEach(function (f) { var started = false; f.addEventListener("input", function () { if (!started) { started = true; track("form_start", { form_name: f.id === "order-form" ? "homepage_order" : "cake_order" }); } }); });
   }
   window.WCAnalytics = { track: track };

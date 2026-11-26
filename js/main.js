@@ -17,7 +17,9 @@ const SITE = {
 
   document.querySelectorAll("[data-wa]").forEach(function (link) {
     const usePrefill = link.classList.contains("btn");
-    link.href = usePrefill ? SITE.whatsappOrderUrl : SITE.whatsappUrl;
+    let customMessage = false;
+    try { customMessage = new URL(link.href, location.href).searchParams.has("text"); } catch (_) {}
+    if (!customMessage) link.href = usePrefill ? SITE.whatsappOrderUrl : SITE.whatsappUrl;
   });
 
   document.querySelectorAll("[data-wa-label]").forEach(function (node) {
