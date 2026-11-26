@@ -49,3 +49,11 @@ The 2026-11-19 content batch now also includes trilingual guides for business op
 
 
 Two more trilingual message guides now pair with the new office welcome-cake and OFW welcome-home planning guides: concise new-colleague wording and OFW welcome-home phrases. Current sitemap inventory is 344 canonical URLs (298 Journal articles), with 99 trilingual topic groups and one English-only article. No manual Google indexing request was sent.
+
+## Search presentation and crawl follow-up (2026-11-26)
+
+- Refined all 298 Journal title links to match their visible H1, removed repetitive site-name boilerplate, and synchronized Article headlines and share titles. Rewrote the repeated 33-page order-timing heading batch around its actual intent (when to order), plus overlong message/delivery headings.
+- Rewrote five duplicated Cebuano/Tagalog service/about H1 groups so localized versions are distinct and match the page language. The 344-page set now has unique titles and descriptions, one H1 per page, and no title over 75 characters.
+- A local internal-link graph audit found no broken local links or orphaned indexable pages. Regenerated the Journal index, homepage previews, related-guide links, `llms.txt`, and the 344-URL sitemap from updated article headings; sitemap `lastmod` now reflects the 2026-11-26 revision.
+- Fixed malformed canonical/hreflang markup on `/custom-cakes-cebu/` and `/birthday-cakes-cebu/`: each canonical tag had absorbed its English hreflang, and the `x-default` line had an extra quote. The sitemap URLs still matched, so the previous string-only comparison missed the invalid markup. The build validator now requires a properly closed canonical URL.
+- A full source audit now parses all JSON-LD blocks successfully, finds no duplicate titles/descriptions, and confirms all 344 sitemap entries have a matching canonical. Search Console requested sign-in in this session, so the last verified GSC performance data in this document remains historical. Review Indexing, Performance and Core Web Vitals while signed in before expanding the Journal further.

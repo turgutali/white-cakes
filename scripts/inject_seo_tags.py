@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Inject GSC / Bing verification and optional GA4 from seo-config.json into all HTML."""
+"""Inject Search Console / Bing verification tags into all HTML pages.
+
+GA4 is loaded by the consent-gated Google tag, not by this verification script.
+"""
 from __future__ import annotations
 
 import json
@@ -26,12 +29,6 @@ def build_snippet(cfg: dict) -> str:
     b = cfg.get("bing_site_verification", "")
     if b and "PASTE" not in b:
         parts.append(f'<meta name="msvalidate.01" content="{b}">')
-    ga = cfg.get("ga4_measurement_id", "")
-    if ga and ga.startswith("G-"):
-        parts.append(
-            f'<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>'
-        )
-        parts.append(f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{ga}");</script>')
     parts.append("<!-- /seo-verification-tags -->")
     return "\n  ".join(parts)
 
@@ -41,7 +38,7 @@ def inject():
     snippet = build_snippet(cfg)
     has_real = any(
         x in snippet
-        for x in ('name="google-site-verification"', "msvalidate.01", "googletagmanager.com")
+        for x in ('name="google-site-verification"', "msvalidate.01")
     )
     if not has_real:
         print("seo-config.json missing or still placeholders — no tags injected")

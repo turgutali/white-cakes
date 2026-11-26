@@ -196,6 +196,7 @@ const SITE = {
     })
       .then(function (response) {
         if (!response.ok) throw new Error("Form was not accepted");
+        if (window.WCAnalytics) window.WCAnalytics.track("generate_lead", { form_name: "homepage_order" });
         form.classList.add("is-sent");
         status.className = "form-status is-ok";
         status.textContent = "Thank you — we'll confirm your order within 24 hours.";

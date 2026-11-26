@@ -1273,6 +1273,10 @@ form.is-sent .form-fields {
   text-underline-offset: 0.15em;
 }
 
+.analytics-consent{position:fixed;z-index:1000;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));left:max(16px,env(safe-area-inset-left));display:flex;align-items:end;justify-content:space-between;gap:24px;max-width:860px;margin:0 auto;padding:20px 22px;border:1px solid rgba(27,35,64,.18);border-radius:12px;background:var(--ivory);color:var(--navy);box-shadow:0 12px 48px rgba(27,35,64,.2)}
+.analytics-consent p{max-width:540px;margin:6px 0;font-size:.88rem;line-height:1.5}.analytics-consent a{font-size:.82rem;text-decoration:underline}.analytics-consent__actions{display:flex;flex-wrap:wrap;gap:8px}.analytics-consent__actions button{min-height:44px;padding:9px 14px;border:1px solid var(--navy);border-radius:6px;background:transparent;color:var(--navy);font:inherit;cursor:pointer}.analytics-consent__actions button[data-choice="grant"]{background:var(--navy);color:var(--ivory)}
+@media(max-width:620px){.analytics-consent{align-items:stretch;flex-direction:column;gap:14px;padding:16px}.analytics-consent__actions{display:grid;grid-template-columns:1fr 1fr}}
+
 .quick-answer {
   background: var(--ivory-soft);
   border-left: 3px solid var(--dust);

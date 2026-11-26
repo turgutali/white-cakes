@@ -682,8 +682,10 @@ def ensure_social(html: str, rel: str, service_images: dict[str, list[dict]]) ->
     from PIL import Image
 
     title = title_text(html)
-    if "The White Cakes - Cebu" not in title and "The White Cakes" not in title:
-        title = f"{title} | The White Cakes - Cebu"
+    if rel.startswith("journal/") and rel != "journal/index.html":
+        heading = re.search(r"<h1(?:\s[^>]*)?>(.*?)</h1>", html, flags=re.I | re.S)
+        if heading:
+            title = unescape(re.sub(r"<[^>]+>", "", heading.group(1))).strip()
         html = re.sub(
             r"<title>.*?</title>",
             lambda _match: f"<title>{escape(title)}</title>",
@@ -696,10 +698,11 @@ def ensure_social(html: str, rel: str, service_images: dict[str, list[dict]]) ->
     if canon is None:
         href = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', html)
         canon = href.group(1) if href else f"{BASE}/"
+    lang = re.search(r'<html\b[^>]*\blang="([^"]+)"', html, flags=re.I)
+    og_locale = (lang.group(1).lower() if lang else "en-ph").replace("-", "_")
     html = set_meta(html, "property", "og:site_name", "The White Cakes - Cebu")
-    html = set_meta(html, "property", "og:locale", "en_PH")
-    if meta_content(html, "property", "og:title") is None:
-        html = set_meta(html, "property", "og:title", title)
+    html = set_meta(html, "property", "og:locale", og_locale)
+    html = set_meta(html, "property", "og:title", title)
     if meta_content(html, "property", "og:description") is None:
         html = set_meta(html, "property", "og:description", description)
     if meta_content(html, "property", "og:url") is None:
@@ -893,16 +896,8 @@ def patch_html(service_images: dict[str, list[dict]]) -> None:
                 )
             if extra:
                 html = html.replace("</head>", "\n".join(json_script(item) for item in extra) + "\n</head>", 1)
-        if "gtm.js?id=GTM-T4NPB5VF" not in html:
-            snippet = '''  <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T4NPB5VF"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-  <!-- End Google Tag Manager -->'''
-            html = re.sub(r"(<head\b[^>]*>)", r"\1\n" + snippet, html, count=1, flags=re.I)
+        if "/js/analytics-consent.js" not in html and "</body>" in html:
+            html = html.replace("</body>", '  <script src="/js/analytics-consent.js" defer></script>\n</body>', 1)
         path.write_text(html, encoding="utf-8")
         print("patched", rel)
 
@@ -1321,11 +1316,17 @@ def validate() -> None:
             noindex = re.search(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex', text, re.I)
             if noindex:
                 continue
-            canonical = re.search(r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)', text, re.I)
+            canonical = re.search(
+                r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)["\']\s*/?>', text, re.I
+            )
             if canonical is None:
-                problems.append(f"{rel}: missing canonical while checking sitemap")
+                problems.append(f"{rel}: missing or malformed canonical while checking sitemap")
             else:
-                expected.add(canonical.group(1))
+                canonical_url = canonical.group(1)
+                if any(char in canonical_url for char in "<>\r\n\t "):
+                    problems.append(f"{rel}: malformed canonical href {canonical_url!r}")
+                else:
+                    expected.add(canonical_url)
         if submitted != expected:
             missing_urls = sorted(expected - submitted)
             extra_urls = sorted(submitted - expected)

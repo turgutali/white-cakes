@@ -440,6 +440,7 @@
     })
       .then(function (res) {
         if (!res.ok) throw new Error("fail");
+        if (window.WCAnalytics) window.WCAnalytics.track("generate_lead", { form_name: "cake_order" });
         status.className = "form-status is-ok";
         status.textContent = "Thank you — we'll confirm within 24 hours.";
         form.classList.add("is-sent");

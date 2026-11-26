@@ -150,24 +150,23 @@ def wa_from_cta(cta: str | None, default: str) -> str:
 
 
 def render_page(meta: dict, body_html: str, jsonld: str, wa_url: str) -> str:
-    title = html.escape(meta["title"])
+    title = html.escape(meta["h1"])
     desc = html.escape(meta["meta_description"])
     url = meta["url"]
     h1 = html.escape(meta["h1"])
     og_alt = html.escape(meta.get("og_image_alt", "White Cakes Cebu"))
     pub_iso, pub_human = format_publish_date(meta["publish_date"])
+    data = json.loads(jsonld)
+    nodes = data if isinstance(data, list) else [data]
+    for node in nodes:
+        if isinstance(node, dict) and node.get("@type") in ("Article", "BlogPosting", "NewsArticle"):
+            node["headline"] = meta["h1"]
+    jsonld = json.dumps(data, ensure_ascii=False, indent=2)
 
     return f"""<!DOCTYPE html>
 <html lang="en-PH">
 <head>
-  <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T4NPB5VF"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-  <!-- End Google Tag Manager -->
+  <script src="/js/analytics-consent.js" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
@@ -295,7 +294,7 @@ def build_posts():
             {
                 "file": fname,
                 "h1": meta["h1"],
-                "title": meta["title"],
+                "title": meta["h1"],
                 "meta_description": meta["meta_description"],
                 "url": meta["url"],
                 "publish_date": meta["publish_date"].isoformat()

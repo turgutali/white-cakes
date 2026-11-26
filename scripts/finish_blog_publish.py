@@ -180,14 +180,7 @@ def journal_section_html(posts: list[dict]) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en-PH">
 <head>
-  <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T4NPB5VF"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-  <!-- End Google Tag Manager -->
+  <script src="/js/analytics-consent.js" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Journal: Cake Guides for Cebu | The White Cakes - Cebu</title>
