@@ -46,22 +46,48 @@ const SITE = {
   const navToggle = document.querySelector(".nav-toggle");
   const primaryNav = document.getElementById("primary-nav");
   if (navToggle && primaryNav) {
-    const closeMenu = function () {
+    const menuContainer = navToggle.parentElement.querySelector(".header-end");
+    const closeMenu = function (restoreFocus) {
+      if (!document.body.classList.contains("is-menu-open")) return;
       document.body.classList.remove("is-menu-open");
       navToggle.setAttribute("aria-expanded", "false");
       navToggle.textContent = "Menu";
+      if (restoreFocus) navToggle.focus();
     };
     navToggle.addEventListener("click", function () {
-      const open = !document.body.classList.contains("is-menu-open");
-      document.body.classList.toggle("is-menu-open", open);
-      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      navToggle.textContent = open ? "Close" : "Menu";
+      if (document.body.classList.contains("is-menu-open")) {
+        closeMenu(true);
+      } else {
+        document.body.classList.add("is-menu-open");
+        navToggle.setAttribute("aria-expanded", "true");
+        navToggle.textContent = "Close";
+        const firstLink = primaryNav.querySelector("a");
+        if (firstLink) firstLink.focus();
+      }
     });
-    primaryNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", closeMenu);
+    if (menuContainer) menuContainer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { closeMenu(false); });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (!document.body.classList.contains("is-menu-open")) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+      } else if (event.key === "Tab" && menuContainer) {
+        const visibleLinks = Array.from(menuContainer.querySelectorAll("a")).filter(function (link) {
+          return link.getClientRects().length > 0;
+        });
+        const first = navToggle;
+        const last = visibleLinks[visibleLinks.length - 1] || navToggle;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault(); first.focus();
+        }
+      }
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth >= 800) closeMenu();
+      if (window.innerWidth >= 1100) closeMenu(false);
     });
   }
 
@@ -80,14 +106,17 @@ const SITE = {
   }
 
   const dock = document.querySelector(".dock");
-  const order = document.querySelector("#order");
-  if (dock && order && "IntersectionObserver" in window) {
+  const dockExclusions = [document.querySelector(".hero"), document.querySelector("#order")].filter(Boolean);
+  if (dock && dockExclusions.length && "IntersectionObserver" in window) {
+    const visible = new Set();
     const watcher = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        dock.classList.toggle("is-hidden", entry.isIntersecting);
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
       });
+      dock.classList.toggle("is-hidden", visible.size > 0);
     }, { threshold: 0, rootMargin: "0px 0px -72px 0px" });
-    watcher.observe(order);
+    dockExclusions.forEach(function (item) { watcher.observe(item); });
   }
 
   const form = document.getElementById("order-form");

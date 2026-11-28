@@ -10,7 +10,7 @@ From this directory, run:
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. Press `Ctrl+C` to stop the server.
+Then open <http://localhost:8000>. Press `Ctrl+C` to stop the server. Open <http://localhost:8000/accounting/> to preview the integrated staff entry page and iPhone-first accounting demo; demo edits stay in that browser's local storage.
 
 ## Project map
 
@@ -22,6 +22,7 @@ Then open <http://localhost:8000>. Press `Ctrl+C` to stop the server.
 - `assets/` — site photography, icons, and social images
 - `scripts/` — content and SEO maintenance helpers
 - `privacy/` and `ordering/` — privacy notice and order/delivery terms
+- `accounting/` — unlisted staff entry page and Apps Script source (`accounting/apps-script/`); configure its restricted deployment URL in `accounting/config.js`
 
 ## Order form
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-PH">
 <head>
-<meta charset="utf-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Design &amp; Order Your Cake | The White Cakes - Cebu</title>
   <meta name="description" content="Design your cake on mobile: pick Marble, Bouquet, or Bento, see it on screen, then send your order to White Cakes Cebu. At least three days' notice.">
@@ -10,8 +10,8 @@
   <meta property="og:title" content="Design &amp; Order Your Cake | The White Cakes - Cebu">
   <meta property="og:url" content="https://www.thewhitecakes.com/order/">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/order-wizard.css?v=20261118-mobile-ux">
+  <link rel="stylesheet" href="../css/styles.css?v=20261118-ui-refresh-v2">
+  <link rel="stylesheet" href="../css/order-wizard.css?v=20261118-cake-brief-v3">
   <meta property="og:site_name" content="The White Cakes - Cebu">
   <meta property="og:locale" content="en_PH">
   <meta property="og:description" content="Design your cake on mobile: pick Marble, Bouquet, or Bento, see it on screen, then send your order to White Cakes Cebu. At least three days&#x27; notice.">
@@ -85,17 +85,25 @@
 
   <main id="main">
     <div id="order-wizard" class="order-wizard" data-step="1">
-      <div class="order-preview-wrap" aria-live="polite" aria-atomic="true">
+      <div class="order-preview-wrap">
+        <div class="preview-heading"><span>THE WHITE CAKES STUDIO</span><span>YOUR CREATION <i>✦</i></span></div>
         <div class="order-preview" id="order-preview" data-tall="true">
-          <img id="preview-img" src="/assets/hero-celebration-cake-cebu.webp" width="840" height="1120" alt="Ivory celebration cake finished with hand-piped buttercream by The White Cakes in Cebu." decoding="async">
-          <p id="preview-message" class="order-preview-message" hidden>Your message</p>
+          <svg class="cake-art" viewBox="0 0 480 420" role="img" aria-label="Live cake design preview">
+            <defs>
+              <mask id="cake-mask" mask-type="alpha"><image class="base-image" href="/assets/designer-custom.webp" x="0" y="0" width="480" height="420" preserveAspectRatio="xMidYMid meet"/></mask>
+              <clipPath id="icing-clip"><path id="icing-outline" d="M75 0 H405 V350 H75 Z"/></clipPath>
+            </defs>
+            <image class="base-image" href="/assets/designer-custom.webp" x="0" y="0" width="480" height="420" preserveAspectRatio="xMidYMid meet"/>
+            <rect x="0" y="0" width="480" height="420" fill="var(--icing)" opacity="var(--icing-tint, 0)" style="mix-blend-mode:color" mask="url(#cake-mask)" clip-path="url(#icing-clip)"/>
+            <text id="preview-message" x="240" y="260" text-anchor="middle" fill="var(--accent-shadow)" class="cake-art-message"></text>
+          </svg>
         </div>
         <div class="order-preview-meta">
           <p id="preview-caption" class="order-preview-caption">Pick a design to start</p>
           <span id="preview-size" class="order-preview-size" hidden></span>
           <span id="preview-flavor" class="order-preview-flavor" hidden></span>
         </div>
-        <p class="preview-note">Studio reference — yours is piped to order for your date.</p>
+        <p class="preview-note">Design preview — your cake is hand-finished, so the final details may vary. We’ll confirm availability with you.</p>
       </div>
 
       <div class="order-wizard-main">
@@ -103,7 +111,7 @@
           <li data-step-dot="1" class="is-active" aria-label="Step 1: Design"></li>
           <li data-step-dot="2" aria-label="Step 2: Size"></li>
           <li data-step-dot="3" aria-label="Step 3: Flavor"></li>
-          <li data-step-dot="4" aria-label="Step 4: Message and date"></li>
+          <li data-step-dot="4" aria-label="Step 4: Your cake idea"></li>
           <li data-step-dot="5" aria-label="Step 5: Details"></li>
         </ol>
         <p id="order-step-count" class="order-step-count" aria-live="polite" aria-atomic="true">Step 1 of 5 · Design</p>
@@ -124,33 +132,53 @@
           <input type="hidden" name="fulfillment" value="pickup">
           <input type="hidden" name="address" value="">
           <input type="hidden" name="notes" value="">
+          <input type="hidden" name="icing_color" value="">
+          <input type="hidden" name="decoration_color" value="">
 
           <section data-step-panel="1">
-            <h1 class="order-step-title">Design your cake</h1>
-            <p class="hint-inline">Tap a style. The preview updates as you build your order.</p>
+            <p class="designer-eyebrow">A LITTLE SOMETHING, MADE JUST FOR YOU</p>
+            <h1 class="order-step-title">Let’s create your cake<span>.</span></h1>
+            <p class="hint-inline">Choose a starting style and your preferred colors. You can share your design in the next steps.</p>
+            <p class="designer-section-label"><span>01</span> Choose your starting style</p>
             <div class="cake-pick-grid">
-              <button type="button" class="cake-pick" data-pick-cake="marble">
-                <img src="../assets/signature-marble-cake-cebu.webp" width="400" height="400" alt="6-inch Signature Marble cake with ivory buttercream, dusty-blue marbling, piped shells, and one rose" loading="lazy">
+              <button type="button" class="cake-pick" aria-pressed="false" data-pick-cake="marble">
+                <img src="../assets/signature-marble-cake-cebu.webp" width="400" height="400" alt="" loading="lazy">
                 <span>Signature Marble</span>
               </button>
-              <button type="button" class="cake-pick" data-pick-cake="bouquet">
-                <img src="../assets/bouquet-cake-pink-wrapper-cebu.webp" width="400" height="533" alt="Bouquet Cake with hand-piped buttercream flowers in a pink wrapper" loading="lazy">
+              <button type="button" class="cake-pick" aria-pressed="false" data-pick-cake="bouquet">
+                <img src="../assets/bouquet-cake-pink-wrapper-cebu.webp" width="400" height="533" alt="" loading="lazy">
                 <span>Bouquet</span>
               </button>
-              <button type="button" class="cake-pick" data-pick-cake="bento">
-                <img src="../assets/bento-cake-cebu.webp" width="400" height="400" alt="4-inch Bento cake with ivory buttercream, piped shells, blush ribbon, and one rose" loading="lazy">
+              <button type="button" class="cake-pick" aria-pressed="false" data-pick-cake="bento">
+                <img src="../assets/bento-cake-cebu.webp" width="400" height="400" alt="" loading="lazy">
                 <span>Bento</span>
               </button>
-              <button type="button" class="cake-pick" data-pick-cake="custom">
-                <img src="../assets/hero-celebration-cake-cebu.webp" width="400" height="533" alt="Ivory buttercream cake shown as a reference for a custom cake design" loading="lazy">
+              <button type="button" class="cake-pick" aria-pressed="false" data-pick-cake="custom">
+                <img src="../assets/hero-celebration-cake-cebu.webp" width="400" height="533" alt="" loading="lazy">
                 <span>Custom</span>
               </button>
+            </div>
+            <div class="designer-options">
+              <fieldset class="designer-group"><legend><span>02</span> Buttercream color</legend><div class="color-options" id="icing-options">
+                <label class="color-option"><input type="radio" name="icing_pick" value="Ivory" checked><span style="--swatch:#f4eadb"></span>Ivory</label>
+                <label class="color-option"><input type="radio" name="icing_pick" value="Blush"><span style="--swatch:#efc9c6"></span>Blush</label>
+                <label class="color-option"><input type="radio" name="icing_pick" value="Lavender"><span style="--swatch:#d8cce3"></span>Lavender</label>
+                <label class="color-option"><input type="radio" name="icing_pick" value="Sage"><span style="--swatch:#cbd9c9"></span>Sage</label>
+                <label class="color-option"><input type="radio" name="icing_pick" value="Blue"><span style="--swatch:#c8d9e4"></span>Blue</label>
+              </div></fieldset>
+              <fieldset class="designer-group"><legend><span>03</span> Decoration color</legend><div class="color-options" id="accent-options">
+                <label class="color-option"><input type="radio" name="accent_pick" value="Blush" checked><span style="--swatch:#d99e9f"></span>Blush</label>
+                <label class="color-option"><input type="radio" name="accent_pick" value="Ivory"><span style="--swatch:#f4eadb"></span>Ivory</label>
+                <label class="color-option"><input type="radio" name="accent_pick" value="Lavender"><span style="--swatch:#b7a1c8"></span>Lavender</label>
+                <label class="color-option"><input type="radio" name="accent_pick" value="Sage"><span style="--swatch:#91ab92"></span>Sage</label>
+                <label class="color-option"><input type="radio" name="accent_pick" value="Blue"><span style="--swatch:#91adbf"></span>Blue</label>
+              </div></fieldset>
+              <p class="hint-inline">Colors are preferences; we’ll confirm the final design with you.</p>
             </div>
           </section>
 
           <section data-step-panel="2" hidden>
             <h2 class="order-step-title">Size</h2>
-            <p class="hint-inline">The 4-inch Bento serves two generous or three modest slices. For a larger group, share your guest count and serving plan; see our <a href="/journal/cake-sizes-cebu.html">cake size guide</a>.</p>
             <div id="size-options" class="pick-row"></div>
           </section>
 
@@ -167,7 +195,20 @@
           </section>
 
           <section data-step-panel="4" hidden>
-            <h2 class="order-step-title">Message &amp; date</h2>
+            <h2 class="order-step-title">Your cake idea</h2>
+            <div class="design-brief" id="design-brief">
+              <p class="design-brief-title">Show us or tell us what you have in mind</p>
+              <p class="design-brief-hint" id="brief-hint">Add a reference photo, describe your cake, or do both. At least one is required.</p>
+              <div class="wizard-field">
+                <label for="wizard-photo">Reference photo <span class="opt">(optional if you describe your cake)</span></label>
+                <input id="wizard-photo" name="photo" type="file" accept="image/*" aria-describedby="brief-hint">
+              </div>
+              <div class="brief-or" aria-hidden="true"><span>or</span></div>
+              <div class="wizard-field brief-description">
+                <label for="wizard-design-description">Describe your cake <span class="opt">(optional if you add a photo)</span></label>
+                <textarea id="wizard-design-description" name="design_description" rows="4" maxlength="1500" placeholder="Tell us about the look, colors, occasion or details you have in mind…" aria-describedby="brief-hint"></textarea>
+              </div>
+            </div>
             <div class="wizard-field">
               <label for="wizard-cake-message">Words on the cake</label>
               <input id="wizard-cake-message" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Happy Birthday, Ana">
@@ -177,14 +218,11 @@
               <input id="wizard-date" type="date" required>
               <p class="hint-inline">At least 3 days from today.</p>
             </div>
-            <div class="wizard-field" id="custom-photo-wrap">
-              <label for="wizard-photo">Reference photo <span class="opt">(custom or ideas)</span></label>
-              <input id="wizard-photo" name="photo" type="file" accept="image/*">
-            </div>
           </section>
 
           <section data-step-panel="5" hidden>
             <h2 class="order-step-title">Your details</h2>
+            <div class="review-box"><p class="review-label">YOUR CAKE</p><p id="order-review"></p><p>Final price and availability will be confirmed before payment.</p></div>
             <div class="wizard-field">
               <label for="wizard-name">Full name</label>
               <input id="wizard-name" type="text" autocomplete="name" required>
@@ -209,13 +247,13 @@
               <textarea id="wizard-address" rows="3" autocomplete="street-address"></textarea>
             </div>
             <div class="wizard-field">
-              <label for="wizard-notes">Guest count &amp; additional notes</label>
-              <textarea id="wizard-notes" rows="3" placeholder="e.g. 8 guests; cake is the only dessert."></textarea>
-              <p class="hint-inline">Tell us how many people will eat cake and whether other desserts will be served.</p>
+              <label for="wizard-notes">Notes</label>
+              <textarea id="wizard-notes" rows="3"></textarea>
             </div>
           </section>
 
-          <p class="form-privacy-note">When you send this request, your contact and order details and any optional inspiration photo are processed through Formspree so we can reply and manage the order. Read our <a href="/privacy/">Privacy Notice</a> and <a href="/ordering/">Ordering &amp; Delivery terms</a>.</p>
+          <p class="whatsapp-photo-note">Sending via WhatsApp? Attach your reference photo in the chat; it can’t be sent automatically.</p>
+          <p class="form-privacy-note">When you send this request, your contact and order details and any optional inspiration photo are processed through Formspree so we can reply and manage the order. If the optional accounting handoff is enabled, selected contact, delivery and cake-request details are also copied to a restricted staff Google Sheets workbook for review and order management; a request is not a confirmed order. Read our <a href="/privacy/">Privacy Notice</a> and <a href="/ordering/">Ordering &amp; Delivery terms</a>.</p>
           <div class="wizard-actions">
             <button type="button" class="btn btn-quiet" id="wizard-back" hidden>Back</button>
             <button type="button" class="btn" id="wizard-next">Continue</button>
@@ -243,8 +281,8 @@
     <a href="/order/">Order</a>
     <a data-wa href="https://wa.me/639474382632" rel="noopener noreferrer">WhatsApp</a>
   </nav>
-  <script src="../js/main.js" defer></script>
-  <script src="../js/order-wizard.js" defer></script>
+  <script src="../js/main.js?v=20261118-ui-refresh-v2" defer></script>
+  <script src="../js/order-wizard.js?v=20261118-cake-brief-v3" defer></script>
   <script src="/js/analytics-consent.js" defer></script>
 </body>
 </html>

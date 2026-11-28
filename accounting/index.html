@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8f4ec">
+  <title>Staff Accounting | The White Cakes</title>
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="stylesheet" href="/css/styles.css?v=20261118-ui-refresh-v2">
+  <style>
+    .accounting-page{position:relative;z-index:1;min-height:100svh;padding:calc(100px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));display:grid;place-items:start center}
+    .accounting-wrap{width:min(100%,620px)}
+    .accounting-eyebrow{margin:0 0 10px;color:var(--navy-soft);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    .accounting-title{margin:0;font-size:clamp(2.6rem,12vw,4.1rem);line-height:.95}
+    .accounting-intro{max-width:50ch;margin:18px 0 26px;color:var(--navy-soft);font-size:1rem}
+    .accounting-card{padding:24px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.82);box-shadow:var(--shadow-soft)}
+    .accounting-status{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:.83rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .accounting-dot{width:9px;height:9px;flex:0 0 auto;border-radius:50%;background:#b77b31;box-shadow:0 0 0 4px rgba(183,123,49,.12)}
+    .accounting-status[data-ready="true"] .accounting-dot{background:#477c59;box-shadow:0 0 0 4px rgba(71,124,89,.12)}
+    .accounting-card h2{margin:0;font-size:1.55rem}
+    .accounting-card p{margin:10px 0 0;color:var(--navy-soft);font-size:.94rem}
+    .accounting-launch{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:20px;padding:12px 18px;border:1px solid var(--navy);border-radius:999px;background:var(--navy);color:#fff;text-align:center;text-decoration:none;font-weight:700;transition:transform .18s ease,background .18s ease}
+    .accounting-launch:hover{transform:translateY(-2px);background:#2b3557}
+    .accounting-launch[hidden],.accounting-not-ready[hidden]{display:none}
+    .accounting-note{margin:16px 0 0;padding:12px 14px;border-left:2px solid var(--blush);background:var(--ivory-soft);color:var(--navy-soft);font-size:.83rem}
+    .accounting-return{display:inline-block;margin-top:22px;color:var(--navy);font-size:.9rem}
+    @media(min-width:700px){.accounting-page{padding-top:calc(130px + env(safe-area-inset-top))}.accounting-card{padding:32px}}
+    @media(prefers-reduced-motion:reduce){.accounting-launch{transition:none}}
+  </style>
+</head>
+<body class="sub">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="The White Cakes home">
+      <img class="mark" src="/logo-512.png" width="44" height="44" alt="" decoding="async">
+      <span class="wordmark">White Cakes</span>
+    </a>
+  </header>
+  <main class="accounting-page">
+    <div class="accounting-wrap">
+      <p class="accounting-eyebrow">Private staff access</p>
+      <h1 class="accounting-title">Accounting</h1>
+      <p class="accounting-intro">Orders, payments, ingredient stock, expenses and receipt records in one place.</p>
+      <section class="accounting-card" aria-live="polite" aria-labelledby="accounting-state-title">
+        <div class="accounting-status" id="accounting-status"><span class="accounting-dot" aria-hidden="true"></span><span id="accounting-state-label">Checking connection</span></div>
+        <h2 id="accounting-state-title">Staff workspace</h2>
+        <p id="accounting-state-message">The workspace opens in the secured accounting app. Sign in with an authorized Google account to continue.</p>
+        <a class="accounting-launch" id="accounting-launch" href="#" target="_blank" rel="noopener" hidden>Open accounting app <span aria-hidden="true">&nbsp;↗</span></a>
+        <p class="accounting-not-ready" id="accounting-not-ready" hidden></p>
+        <p class="accounting-note" id="accounting-demo-note" hidden>This local link opens the demo preview. Its sample records are stored only in this browser and are not shared with staff.</p>
+      </section>
+      <a class="accounting-return" href="/">← Back to The White Cakes</a>
+    </div>
+  </main>
+  <script src="/accounting/config.js"></script>
+  <script>
+    (() => {
+      const status = document.getElementById('accounting-status');
+      const label = document.getElementById('accounting-state-label');
+      const message = document.getElementById('accounting-state-message');
+      const launch = document.getElementById('accounting-launch');
+      const notReady = document.getElementById('accounting-not-ready');
+      const demoNote = document.getElementById('accounting-demo-note');
+      const configured = String(window.WHITE_CAKES_ACCOUNTING_URL || '').trim();
+      const localPreview = ['localhost', '127.0.0.1'].includes(location.hostname)
+        ? new URL('/accounting/apps-script/Index.html', location.origin).href
+        : '';
+      const destination = configured || localPreview;
+      let valid = false;
+      try {
+        const url = new URL(destination);
+        valid = url.protocol === 'https:' && url.hostname === 'script.google.com' && /^\/macros\/s\/[^/]+\/exec\/?$/.test(url.pathname);
+        if (localPreview && destination === localPreview) valid = true;
+      } catch (_) {}
+
+      if (valid) {
+        status.dataset.ready = 'true';
+        label.textContent = localPreview && !configured ? 'Local demo preview' : 'Connection ready';
+        message.textContent = localPreview && !configured
+          ? 'This opens the local demo app. Production accounting records are not connected here.'
+          : 'The accounting app opens separately and checks Google account access before showing business records.';
+        launch.href = destination;
+        launch.hidden = false;
+        if (localPreview && !configured) demoNote.hidden = false;
+      } else {
+        label.textContent = configured ? 'Connection needs attention' : 'Not connected yet';
+        message.textContent = 'The staff page is ready, but the secured accounting deployment has not been connected.';
+        notReady.textContent = configured
+          ? 'Set the deployment URL in accounting/config.js to the Google Apps Script web app URL ending in /exec.'
+          : 'After deploying the Apps Script web app, add its restricted /exec URL to accounting/config.js.';
+        notReady.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>

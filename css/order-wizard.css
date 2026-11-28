@@ -316,3 +316,160 @@
   color: var(--navy-soft);
   margin: 0.25rem 0 0;
 }
+
+/* Illustrated cake designer */
+.order-preview {
+  --icing: #f4eadb;
+  --icing-shadow: #c9b7a2;
+  --accent: #efc9c6;
+  --accent-shadow: #bf8989;
+  background: radial-gradient(ellipse at 50% 44%, #fffdf9 0%, #f5eae1 68%, #eee0d5 100%);
+  border-radius: 4px;
+}
+.order-preview[data-tall="true"]::before { padding-top: 90%; }
+.cake-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cake-art-message { font: italic 19px Georgia, serif; }
+.designer-options { margin-top: 1.75rem; }
+.designer-group { border: 0; padding: 0; margin: 0 0 1.5rem; }
+.designer-group legend { padding: 0; margin-bottom: .7rem; font-weight: 600; font-size: .9rem; }
+.color-options { display: flex; flex-wrap: wrap; gap: .55rem; }
+.color-option { display: flex; flex-direction: column; align-items: center; gap: .35rem; min-width: 54px; font-size: .72rem; cursor: pointer; }
+.color-option input { position: absolute; opacity: 0; }
+.color-option span { display: block; width: 40px; height: 40px; border-radius: 50%; background: var(--swatch); border: 1px solid rgba(40, 35, 35, .18); }
+.color-option input:checked + span { outline: 2px solid var(--navy); outline-offset: 3px; }
+.color-option input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 4px; }
+.decoration-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.decoration-options label { display: flex; align-items: center; gap: .45rem; min-height: 44px; padding: .5rem .75rem; border: 1px solid var(--line); background: var(--ivory); font-size: .85rem; cursor: pointer; }
+.decoration-options input { accent-color: var(--navy); width: 17px; height: 17px; }
+@media (max-width: 899px) {
+  .order-preview-wrap { position: sticky; top: var(--header-h); background: var(--ivory); padding-bottom: .4rem; z-index: 4; }
+  .order-preview[data-tall="true"]::before { padding-top: 0; height: min(34vh, 220px); }
+  .order-preview-meta { margin-top: .25rem; }
+  .order-preview-caption, .preview-note { font-size: .7rem; }
+  .preview-note { margin-top: .2rem; }
+  .order-preview-size, .order-preview-flavor { padding: .15rem .4rem; font-size: .65rem; }
+}
+
+.cake-marble, .cake-bouquet { display: none; }
+.order-wizard[data-cake="marble"] .cake-marble { display: block; }
+.order-wizard[data-cake="bouquet"] .cake-bouquet { display: block; }
+
+
+/* Cake studio */
+.order-page { background: #f8f6f2; }
+.order-wizard { max-width: 1320px; gap: clamp(24px, 4vw, 64px); }
+.preview-heading { display: flex; justify-content: space-between; align-items: center; padding: 0 0 12px; color: #777270; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.preview-heading i { color: #b1847b; font-size: 14px; font-style: normal; }
+.order-preview { border: 0; border-radius: 3px; box-shadow: none; background: radial-gradient(ellipse at 50% 38%, #fdfbf9, #eee6df 80%); }
+.order-preview[data-tall="true"]::before { padding-top: 105%; }
+.order-preview-meta { padding: 6px 2px 0; }
+.order-preview-caption { color: #20283c; font-family: var(--serif); font-size: 1.15rem; }
+.preview-note { max-width: 440px; line-height: 1.5; color: #827b77; }
+.order-wizard-main { padding: 4px 0 0; }
+.order-progress { gap: 6px; }
+.order-progress li { height: 3px; background: #dedbd5; }
+.order-progress li.is-active, .order-progress li.is-done { background: #a8786d; }
+.order-step-count { color: #9a7770; font-size: .7rem; letter-spacing: .11em; text-transform: uppercase; }
+.designer-eyebrow { margin: 1.6rem 0 .55rem; color: #a8786d; font-size: .65rem; font-weight: 700; letter-spacing: .15em; }
+.order-step-title { margin-bottom: .55rem; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08; letter-spacing: -.035em; }
+.order-step-title span { color: #b8847b; }
+.order-wizard-form .hint-inline { color: #77716d; font-size: .83rem; line-height: 1.55; }
+.designer-section-label { margin: 1.7rem 0 .75rem; font-size: .86rem; font-weight: 600; }
+.designer-section-label span, .designer-group legend span { margin-right: .65rem; color: #ba8d82; font-size: .68rem; letter-spacing: .08em; }
+.cake-pick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+.cake-pick { overflow: hidden; border-color: transparent; background: #fff; border-radius: 3px; }
+.cake-pick.is-selected { border-color: #9d7167; box-shadow: 0 0 0 1px #9d7167; }
+.cake-pick img, .cake-pick[data-pick-cake="bouquet"] img { aspect-ratio: 1 / 1; }
+.cake-pick span { min-height: 40px; padding: .55rem .45rem; font-size: .7rem; letter-spacing: 0; line-height: 1.2; }
+.designer-options { margin-top: 1.65rem; }
+.designer-group { padding-top: 1.15rem; margin-bottom: 1.15rem; border-top: 1px solid #e8e1da; }
+.designer-group legend { padding: 0 .3rem 0 0; margin-bottom: .8rem; font-size: .85rem; }
+.color-options { gap: .75rem; }
+.color-option { min-width: 45px; color: #77716d; font-size: .68rem; }
+.color-option span { width: 36px; height: 36px; }
+.color-option input:checked + span { outline-color: #9d7167; outline-width: 1.5px; }
+.decoration-options label { border-color: #e5ded7; border-radius: 2px; background: #fff; color: #393d49; font-size: .78rem; }
+.decoration-options input { accent-color: #a8786d; }
+.wizard-actions .btn { border-radius: 2px; }
+@media (min-width: 900px) {
+  .order-wizard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .order-preview-wrap { top: calc(var(--header-h) + 24px); }
+}
+@media (max-width: 899px) {
+  .order-wizard { gap: 20px; padding: 18px 20px 48px; }
+  .order-preview-wrap { top: var(--header-h); padding: 9px 0 8px; background: #f8f6f2; }
+  .preview-heading { padding-bottom: 7px; font-size: 9px; }
+  .order-preview[data-tall="true"]::before { padding-top: 0; height: clamp(150px, 24vh, 210px); }
+  .order-preview-meta { padding-top: 0; margin-top: 4px; }
+  .order-preview-caption { flex: 0 1 auto; font-size: .85rem; }
+  .preview-note { font-size: .65rem; line-height: 1.3; }
+  .designer-eyebrow { margin-top: 1rem; }
+  .designer-section-label { margin-top: 1.3rem; }
+}
+@media (max-width: 420px) {
+  .order-wizard { padding-left: 16px; padding-right: 16px; }
+  .cake-pick-grid { gap: .35rem; }
+  .cake-pick span { min-height: 38px; font-size: .62rem; padding: .45rem .3rem; }
+}
+
+/* Larger, independent touch targets for every swatch. */
+.color-option { position: relative; min-height: 62px; padding: 3px 2px; touch-action: manipulation; }
+.color-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.color-option span { flex: 0 0 auto; pointer-events: none; }
+.cake-pick, .decoration-options label, .pick-btn { touch-action: manipulation; }
+.color-option, .decoration-options label, .cake-pick, .wizard-field, .wizard-actions { scroll-margin-top: 310px; }
+.review-box { margin: 1rem 0 1.5rem; padding: 1rem 1.1rem; background: #f0eae4; border-left: 2px solid #b4867c; color: #55505a; font-size: .84rem; line-height: 1.5; }
+.review-box p { margin: .3rem 0; }
+.review-box .review-label { font-size: .65rem; font-weight: 700; color: #a8786d; letter-spacing: .13em; }
+.whatsapp-photo-note { color: #77716d; font-size: .75rem; line-height: 1.4; margin: 1.25rem 0 0; }
+@media (max-width: 899px) and (max-height: 650px) { .order-preview-wrap { position: static; } }
+.pick-btn { position: relative; }
+.order-wizard .pick-btn input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: auto; cursor: pointer; }
+.pick-btn:focus-within { outline: 2px solid #a8786d; outline-offset: 2px; }
+/* A tablet has room for the preview beside the controls. */
+@media (min-width: 760px) and (max-width: 899px) {
+  .order-wizard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 28px; }
+  .order-preview-wrap { position: sticky; top: calc(var(--header-h) + 12px); padding: 0; }
+  .order-preview[data-tall="true"]::before { height: auto; padding-top: 105%; }
+}
+@media (max-width: 759px) and (min-height: 651px) {
+  .order-wizard.preview-compact .preview-heading, .order-wizard.preview-compact .preview-note { display: none; }
+  .order-wizard.preview-compact .order-preview[data-tall="true"]::before { height: 170px; }
+  .order-wizard.preview-compact .order-preview-wrap { box-shadow: 0 6px 12px -12px rgba(35, 32, 30, .5); }
+}
+
+.cake-art-message { font-size: 15px; font-style: italic; paint-order: stroke; stroke: rgba(255,255,255,.35); stroke-width: .8px; }
+
+.cake-art { transition: transform .3s ease; transform-origin: center 60%; }
+.order-wizard[data-cake-size="large"] .cake-art { transform: scale(1.08); }
+.order-wizard[data-cake-size="small"] .cake-art { transform: scale(.84); }
+@media (prefers-reduced-motion: reduce) { .cake-art { transition: none; } }
+
+.order-wizard:not(.is-ready) .cake-art { visibility: hidden; }
+
+.order-wizard-form.is-sent > [data-step-panel],
+.order-wizard-form.is-sent .wizard-actions,
+.order-wizard-form.is-sent .form-privacy-note,
+.order-wizard-form.is-sent .whatsapp-photo-note { display: none; }
+
+.candle-colors { color: #77716d; font-size: .7rem; }
+
+/* A photo or a written brief gives the kitchen a usable design reference. */
+.design-brief { margin: 1.25rem 0 1.5rem; padding: 1.2rem; background: #f0eae4; border: 1px solid #e5dcd5; border-radius: 3px; }
+.design-brief-title { margin: 0 0 .35rem; color: var(--navy); font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; }
+.design-brief-hint { margin: 0 0 1.1rem; color: #6f6864; font-size: .82rem; line-height: 1.5; }
+.design-brief .wizard-field { margin-bottom: 0; }
+.design-brief .wizard-field input, .design-brief .wizard-field textarea { background: #fff; }
+.design-brief input[type="file"] { font-size: .8rem; }
+.design-brief textarea { resize: vertical; min-height: 112px; }
+.design-brief textarea[aria-invalid="true"] { border-color: #a74e48; outline: 1px solid #a74e48; }
+.brief-or { display: flex; align-items: center; gap: .75rem; margin: .95rem 0; color: #8a7d76; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+.brief-or::before, .brief-or::after { content: ""; height: 1px; flex: 1; background: #dcd1c9; }
+.order-wizard:not([data-step="5"]) .whatsapp-photo-note { display: none; }
+@media (max-width: 480px) { .design-brief { padding: 1rem; } }
+@media (max-width: 759px) {
+  .order-wizard[data-step="4"] .order-preview-wrap,
+  .order-wizard[data-step="5"] .order-preview-wrap { display: none; }
+}
+/* Leave room for the fixed site header on every wizard step. */
+.order-page #main { padding-top: calc(var(--header-h) + env(safe-area-inset-top)); }

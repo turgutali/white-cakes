@@ -8,7 +8,6 @@
       label: "Signature Marble",
       formValue: "Signature Marble",
       image: "/assets/signature-marble-cake-cebu.webp",
-      alt: "6-inch Signature Marble cake with ivory buttercream, dusty-blue marbling, piped shells, and one rose.",
       w: 800,
       h: 800,
       sizes: ['6"', '8"'],
@@ -20,7 +19,6 @@
       label: "Bouquet Cake",
       formValue: "Bouquet Cake",
       image: "/assets/bouquet-cake-pink-wrapper-cebu.webp",
-      alt: "Bouquet Cake with hand-piped buttercream flowers in a pink wrapper.",
       w: 1200,
       h: 1607,
       sizes: ['6"', '8"'],
@@ -32,7 +30,6 @@
       label: "Bento",
       formValue: "Bento",
       image: "/assets/bento-cake-cebu.webp",
-      alt: "4-inch Bento cake with ivory buttercream, piped shells, blush ribbon, and one rose.",
       w: 800,
       h: 800,
       sizes: ['Bento 4"'],
@@ -44,7 +41,6 @@
       label: "Custom",
       formValue: "Custom",
       image: "/assets/signature-marble-cake-cebu.webp",
-      alt: "Ivory buttercream cake shown as a reference for a custom cake design.",
       w: 800,
       h: 800,
       sizes: ['6"', '8"', 'Bento 4"'],
@@ -84,13 +80,27 @@
     fulfillment: "pickup",
     address: "",
     notes: "",
-    customPreviewUrl: "",
+    icing: "Ivory",
+    accent: "Blush",
+    designDescription: "",
   };
 
   const root = document.getElementById("order-wizard");
   if (!root) return;
 
-  const previewImg = document.getElementById("preview-img");
+  const preview = document.getElementById("order-preview");
+  const palette = {
+    Ivory: ["#f4eadb", "#c9b7a2"], Blush: ["#efc9c6", "#bf8989"],
+    Lavender: ["#d8cce3", "#a08eb4"], Sage: ["#cbd9c9", "#90a890"],
+    Blue: ["#c8d9e4", "#8ca8b9"]
+  };
+  // The cutouts use the same canvas; each style has its own frosting area and decoration placement.
+  const layouts = {
+    marble: { clip: "M66 95 C66 56 143 29 240 29 C337 29 406 56 406 95 L406 316 C406 348 330 372 240 372 C150 372 66 348 66 316 Z", messageY: 235 },
+    custom: { clip: "M86 75 C86 37 155 15 235 15 C315 15 383 37 383 75 L383 320 C383 355 315 383 235 383 C155 383 86 355 86 320 Z", messageY: 235 },
+    bouquet: { clip: "M115 128 C115 96 168 74 235 74 C302 74 350 96 350 128 L350 185 Q330 201 300 215 Q270 225 235 225 Q200 225 170 215 Q140 201 115 185 Z", messageX: 299, messageY: 101, messageSize: 10, lineLength: 14 },
+    bento: { clip: "M125 156 C125 123 175 100 235 100 C295 100 344 123 344 156 L344 280 C344 306 295 329 235 329 C175 329 125 306 125 280 Z", messageY: 245 }
+  };
   const previewCaption = document.getElementById("preview-caption");
   const previewMessage = document.getElementById("preview-message");
   const previewFlavor = document.getElementById("preview-flavor");
@@ -104,6 +114,7 @@
   const btnWa = document.getElementById("wizard-whatsapp");
   const stepPanels = root.querySelectorAll("[data-step-panel]");
   const photoInput = document.getElementById("wizard-photo");
+  const descriptionInput = document.getElementById("wizard-design-description");
   const dateInput = document.getElementById("wizard-date");
   const addressField = document.getElementById("wizard-address-field");
   const addressInput = document.getElementById("wizard-address");
@@ -114,18 +125,13 @@
     return key && CAKES[key] ? key : "";
   }
 
-  function isoDate(d) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return y + "-" + m + "-" + day;
-  }
-
   function minDate() {
-    const d = new Date();
-    d.setHours(12, 0, 0, 0);
-    d.setDate(d.getDate() + 3);
-    return isoDate(d);
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    const get = function (type) { return Number(parts.find(function (part) { return part.type === type; }).value); };
+    const date = new Date(Date.UTC(get("year"), get("month") - 1, get("day") + 3));
+    return date.toISOString().slice(0, 10);
   }
 
   function summaryText() {
@@ -135,12 +141,17 @@
       c ? "Cake: " + c.formValue : "",
       state.size ? "Size: " + state.size : "",
       state.flavor ? "Flavor: " + state.flavor : "",
+      "Buttercream color: " + state.icing,
+      "Decoration color: " + state.accent,
+      state.designDescription.trim() ? "Cake design: " + state.designDescription.trim() : "",
       state.cakeMessage ? "Message on cake: " + state.cakeMessage : "",
       state.date ? "Date needed: " + state.date : "",
       "Fulfillment: " + state.fulfillment,
       state.fulfillment === "delivery" && state.address ? "Address: " + state.address : "",
       state.name ? "Name: " + state.name : "",
       state.phone ? "Phone: " + state.phone : "",
+      state.email ? "Email: " + state.email : "",
+      photoInput && photoInput.files.length ? "Reference photo: I will attach it here." : "",
       state.notes ? "Notes: " + state.notes : "",
     ].filter(Boolean);
     return lines.join("\n");
@@ -148,35 +159,51 @@
 
   function updatePreview() {
     const c = state.cakeKey ? CAKES[state.cakeKey] : null;
-    const imgSrc =
-      state.cakeKey === "custom" && state.customPreviewUrl
-        ? state.customPreviewUrl
-        : c
-          ? c.image
-          : "/assets/hero-celebration-cake-cebu.webp";
-
-    if (previewImg) {
-      previewImg.src = imgSrc;
-      previewImg.alt = state.cakeKey === "custom" && state.customPreviewUrl
-        ? "Customer-uploaded cake design reference"
-        : c
-          ? c.alt
-          : "Ivory celebration cake finished with hand-piped buttercream by The White Cakes in Cebu.";
-      if (c) {
-        previewImg.width = c.w;
-        previewImg.height = c.h;
-      }
-    }
-    if (previewCaption) {
-      previewCaption.textContent = c
-        ? c.caption + (state.size ? " · " + state.size : "")
-        : "Pick a design to start";
-    }
+    const icing = palette[state.icing];
+    const accent = palette[state.accent];
+    const key = state.cakeKey || "custom";
+    const layout = layouts[key];
+    preview.querySelectorAll(".base-image").forEach(function (image) {
+      image.setAttribute("href", "/assets/designer-" + key + ".webp");
+    });
+    preview.querySelector("#icing-outline").setAttribute("d", layout.clip);
+    const messageX = layout.messageX || 240;
+    previewMessage.setAttribute("x", String(messageX));
+    previewMessage.setAttribute("y", String(layout.messageY));
+    previewMessage.style.fontSize = (layout.messageSize || 15) + "px";
+    preview.querySelector("svg").setAttribute("aria-label", (c ? c.label : "Cake") + ", " + state.icing + " buttercream, illustrated preview");
+    preview.style.setProperty("--icing", icing[0]);
+    preview.style.setProperty("--icing-tint", state.icing === "Ivory" ? "0" : ".75");
+    preview.style.setProperty("--icing-shadow", icing[1]);
+    preview.style.setProperty("--accent", accent[0]);
+    preview.style.setProperty("--accent-shadow", accent[1]);
+    if (previewCaption) previewCaption.textContent = c ? c.label + " · your design" : "Your cake, your way";
     if (previewMessage) {
-      const text = state.cakeMessage.trim() || "Your message";
-      previewMessage.textContent = text;
-      previewMessage.hidden = !state.cakeKey;
-      if (c) previewMessage.style.top = c.messageTop;
+      const words = state.cakeMessage.trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      const lineLength = layout.lineLength || 22;
+      words.forEach(function (word) {
+        let rest = word;
+        while (rest.length > lineLength) {
+          lines.push(rest.slice(0, lineLength));
+          rest = rest.slice(lineLength);
+        }
+        if (!rest) return;
+        const last = lines.length - 1;
+        if (last >= 0 && (lines[last] + " " + rest).length <= lineLength) lines[last] += " " + rest;
+        else lines.push(rest);
+      });
+      previewMessage.replaceChildren();
+      const maxLines = 5;
+      const visibleLines = lines.slice(0, maxLines);
+      if (lines.length > maxLines) visibleLines[maxLines - 1] = visibleLines[maxLines - 1].slice(0, lineLength - 1) + "…";
+      visibleLines.forEach(function (line, index) {
+        const part = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        part.setAttribute("x", String(messageX));
+        part.setAttribute("dy", index ? "1.05em" : "0");
+        part.textContent = line;
+        previewMessage.appendChild(part);
+      });
     }
     if (previewFlavor) {
       if (state.flavor) {
@@ -192,6 +219,7 @@
       previewSize.hidden = !state.size;
     }
     root.dataset.cake = state.cakeKey || "none";
+    root.dataset.cakeSize = state.size === '8"' ? "large" : (state.size === 'Bento 4"' && state.cakeKey !== "bento" ? "small" : "regular");
     root.dataset.flavor = state.flavor ? state.flavor.toLowerCase().replace(/\s+/g, "-") : "";
   }
 
@@ -222,9 +250,9 @@
     });
   }
 
-  function setStep(n) {
+  function setStep(n, shouldScroll) {
     state.step = Math.max(1, Math.min(5, n));
-    const stepNames = ["Design", "Size", "Flavor", "Message and date", "Details"];
+    const stepNames = ["Design", "Size", "Flavor", "Your cake idea", "Details"];
     stepPanels.forEach(function (panel) {
       const s = Number(panel.getAttribute("data-step-panel"));
       panel.hidden = s !== state.step;
@@ -243,12 +271,12 @@
     btnBack.hidden = state.step === 1;
     btnNext.textContent = state.step === 5 ? "Send order" : "Continue";
     btnNext.type = state.step === 5 ? "submit" : "button";
+    if (btnWa) btnWa.hidden = state.step !== 5;
     root.setAttribute("data-step", String(state.step));
-    const scrollTarget = window.matchMedia("(max-width: 899px)").matches
-      ? root.querySelector(".order-wizard-main")
-      : root;
-    const top = scrollTarget.getBoundingClientRect().top + window.scrollY - 76;
-    window.scrollTo({ top: top, behavior: "smooth" });
+    if (shouldScroll !== false) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    if (state.step === 5) updateReview();
   }
 
   function syncFormFields() {
@@ -269,6 +297,29 @@
     set("fulfillment", state.fulfillment);
     set("address", state.fulfillment === "delivery" ? state.address : "");
     set("notes", state.notes);
+    set("icing_color", state.icing);
+    set("decoration_color", state.accent);
+    if (btnWa) btnWa.href = WA_BASE + encodeURIComponent(summaryText());
+    if (state.step === 5) updateReview();
+  }
+
+  function updateReview() {
+    const review = document.getElementById("order-review");
+    if (!review) return;
+    const cake = CAKES[state.cakeKey];
+    review.textContent = [cake && cake.label, state.size, state.flavor, state.icing + " buttercream", state.accent + " decoration color", state.designDescription.trim() ? "Design: " + state.designDescription.trim() : "Reference photo provided", state.cakeMessage ? "Message: " + state.cakeMessage : "", state.date ? "Date: " + state.date : ""].filter(Boolean).join(" · ");
+  }
+
+  function hasDesignBrief() {
+    return Boolean(state.designDescription.trim() || (photoInput.files && photoInput.files.length));
+  }
+
+  function showBriefError() {
+    status.textContent = "Please add a reference photo or describe the cake you have in mind.";
+    status.className = "form-status is-error";
+    descriptionInput.setAttribute("aria-invalid", "true");
+    descriptionInput.focus({ preventScroll: true });
+    descriptionInput.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   function validateStep() {
@@ -288,6 +339,10 @@
       return false;
     }
     if (state.step === 4) {
+      if (!hasDesignBrief()) {
+        showBriefError();
+        return false;
+      }
       if (!state.date) {
         status.textContent = "Pick your cake date (at least 3 days ahead).";
         status.className = "form-status is-error";
@@ -321,9 +376,10 @@
     btn.addEventListener("click", function () {
       state.cakeKey = btn.getAttribute("data-pick-cake");
       const c = CAKES[state.cakeKey];
-      state.size = c.defaultSize;
+      state.size = c.sizes.includes(state.size) ? state.size : c.defaultSize;
       root.querySelectorAll("[data-pick-cake]").forEach(function (b) {
         b.classList.toggle("is-selected", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
       });
       renderSizes();
       updatePreview();
@@ -331,12 +387,24 @@
     });
   });
 
-  /* Step 3: flavors */
+  root.querySelectorAll('[name="icing_pick"], [name="accent_pick"]').forEach(function (input) {
+    input.addEventListener("change", function () {
+      if (input.name === "icing_pick") state.icing = input.value;
+      if (input.name === "accent_pick") state.accent = input.value;
+      updatePreview();
+      syncFormFields();
+    });
+  });
+
+  /* Use change events so mouse, touch and keyboard all follow the same path. */
   root.querySelectorAll("[data-pick-flavor]").forEach(function (el) {
-    el.addEventListener("click", function () {
-      state.flavor = el.getAttribute("data-pick-flavor");
-      root.querySelectorAll("[data-pick-flavor]").forEach(function (b) {
-        b.classList.toggle("is-selected", b === el);
+    const input = el.querySelector("input");
+    input.value = el.getAttribute("data-pick-flavor");
+    input.addEventListener("change", function () {
+      if (!input.checked) return;
+      state.flavor = input.value;
+      root.querySelectorAll("[data-pick-flavor]").forEach(function (item) {
+        item.classList.toggle("is-selected", item.querySelector("input").checked);
       });
       updatePreview();
       syncFormFields();
@@ -363,6 +431,9 @@
   root.querySelectorAll('[name="fulfillment_pick"]').forEach(function (radio) {
     radio.addEventListener("change", function () {
       state.fulfillment = radio.value;
+      root.querySelectorAll('[name="fulfillment_pick"]').forEach(function (item) {
+        item.closest("label").classList.toggle("is-selected", item.checked);
+      });
       addressField.hidden = radio.value !== "delivery";
       addressInput.required = radio.value === "delivery";
       syncFormFields();
@@ -384,17 +455,10 @@
     }
   );
 
-  if (photoInput) {
-    photoInput.addEventListener("change", function () {
-      const file = photoInput.files && photoInput.files[0];
-      if (state.customPreviewUrl) URL.revokeObjectURL(state.customPreviewUrl);
-      state.customPreviewUrl = file ? URL.createObjectURL(file) : "";
-      updatePreview();
-    });
-  }
 
   btnBack.addEventListener("click", function () {
-    validateStep();
+    status.textContent = "";
+    status.className = "form-status";
     setStep(state.step - 1);
   });
 
@@ -405,21 +469,49 @@
     setStep(state.step + 1);
   });
 
-  if (btnWa) {
-    const refreshWa = function () {
-      btnWa.href = WA_BASE + encodeURIComponent(summaryText() || "Hi White Cakes, I'd like to order a cake");
-    };
-    refreshWa();
-    ["input", "change", "click"].forEach(function (ev) {
-      root.addEventListener(ev, refreshWa);
-    });
+  function updateBrief() {
+    state.designDescription = descriptionInput.value;
+    if (hasDesignBrief()) {
+      descriptionInput.removeAttribute("aria-invalid");
+      if (status.textContent === "Please add a reference photo or describe the cake you have in mind.") {
+        status.textContent = "";
+        status.className = "form-status";
+      }
+    }
+    syncFormFields();
   }
+  descriptionInput.addEventListener("input", updateBrief);
+  photoInput.addEventListener("change", updateBrief);
+  btnWa.addEventListener("click", function (event) {
+    if (!hasDesignBrief()) {
+      event.preventDefault();
+      setStep(4);
+      showBriefError();
+    }
+  });
 
   let sending = false;
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (state.step !== 5) {
-      setStep(5);
+      if (validateStep()) setStep(state.step + 1);
+      return;
+    }
+    if (!state.cakeKey || !state.size || !state.flavor) {
+      setStep(!state.cakeKey ? 1 : (!state.size ? 2 : 3));
+      validateStep();
+      return;
+    }
+    dateInput.min = minDate();
+    if (!state.date || state.date < dateInput.min) {
+      setStep(4);
+      status.textContent = "Please choose a date at least 3 days from today.";
+      status.className = "form-status is-error";
+      return;
+    }
+    if (!hasDesignBrief()) {
+      setStep(4);
+      showBriefError();
       return;
     }
     if (!validateStep() || sending) return;
@@ -440,7 +532,6 @@
     })
       .then(function (res) {
         if (!res.ok) throw new Error("fail");
-        if (window.WCAnalytics) window.WCAnalytics.track("generate_lead", { form_name: "cake_order" });
         status.className = "form-status is-ok";
         status.textContent = "Thank you — we'll confirm within 24 hours.";
         form.classList.add("is-sent");
@@ -461,13 +552,19 @@
   if (cakeParam) {
     state.cakeKey = cakeParam;
     const c = CAKES[cakeParam];
-    state.size = sizeParam || c.defaultSize;
+    state.size = c.sizes.includes(sizeParam) ? sizeParam : c.defaultSize;
     const btn = root.querySelector('[data-pick-cake="' + cakeParam + '"]');
-    if (btn) btn.classList.add("is-selected");
+    if (btn) { btn.classList.add("is-selected"); btn.setAttribute("aria-pressed", "true"); }
     renderSizes();
   }
 
   updatePreview();
+  root.classList.add("is-ready");
   syncFormFields();
-  setStep(cakeParam ? 2 : 1);
+  setStep(1, false);
+  function updateCompactPreview() {
+    root.classList.toggle("preview-compact", window.scrollY > root.offsetTop + 80);
+  }
+  window.addEventListener("scroll", updateCompactPreview, { passive: true });
+  updateCompactPreview();
 })();

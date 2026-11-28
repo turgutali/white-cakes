@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261118-seo-ux">
+  <link rel="stylesheet" href="css/styles.css?v=20261118-ui-refresh-v2">
   <!-- seo-verification-tags -->
   <!-- Add tokens in seo-config.json and run: python3 scripts/inject_seo_tags.py -->
   <!-- /seo-verification-tags -->
@@ -312,7 +312,7 @@
       </div>
       <div class="hero-copy">
         <p class="eyebrow">Cebu · made to order</p>
-        <h1 id="hero-title">The White Cakes — luxury custom cakes in Cebu</h1>
+        <h1 id="hero-title">Custom cakes in Cebu, made to order</h1>
         <p class="tagline">Signature Marble, Bouquet, and Bento cakes, finished by hand.</p>
         <p class="hero-note">Baked for your date, with three days’ notice. Pick up in Cebu, or we deliver.</p>
         <div class="hero-actions">
@@ -329,7 +329,8 @@
           <h2 id="collection-title">Three cakes</h2>
           <p class="section-dek">Ivory buttercream, piped by hand. Choose a cake, then tell us your date. <a href="#pricing">Launch price — until January 15, 2027</a>.</p>
         </div>
-        <ol class="cakes">
+        <p class="collection-swipe-hint" id="collection-swipe-hint">Swipe to explore the collection <span aria-hidden="true">→</span></p>
+        <ol class="cakes" tabindex="0" aria-label="Cake collection" aria-describedby="collection-swipe-hint">
           <li class="reveal">
             <div class="cake-art">
               <div class="media-frame">
@@ -430,32 +431,32 @@
             <tbody>
               <tr>
                 <th scope="row"><a href="bento-cakes-cebu/">Bento cake (4 inch)</a></th>
-                <td><s>₱599</s></td>
-                <td>₱449</td>
+                <td data-label="Regular price"><s>₱599</s></td>
+                <td data-label="Launch price">₱449</td>
               </tr>
               <tr>
                 <th scope="row"><a href="custom-cakes-cebu/#six-inch">6-inch custom cake</a></th>
-                <td><s>₱1,799</s></td>
-                <td>Starting at ₱1,399</td>
+                <td data-label="Regular price"><s>₱1,799</s></td>
+                <td data-label="Launch price">Starting at ₱1,399</td>
               </tr>
               <tr>
                 <th scope="row"><a href="custom-cakes-cebu/#eight-inch">8-inch custom cake</a></th>
-                <td><s>₱2,599</s></td>
-                <td>Starting at ₱1,999</td>
+                <td data-label="Regular price"><s>₱2,599</s></td>
+                <td data-label="Launch price">Starting at ₱1,999</td>
               </tr>
               <tr>
                 <th scope="row"><a href="christmas-cakes-cebu/">Christmas vintage cake (6 inch)</a></th>
-                <td><s>₱1,650</s></td>
-                <td>₱650<span class="price-kicker">Christmas special — until December 25, 2026</span></td>
+                <td data-label="Regular price"><s>₱1,650</s></td>
+                <td data-label="Launch price">₱650<span class="price-kicker">Christmas special — until December 25, 2026</span></td>
               </tr>
               <tr>
                 <th scope="row"><a href="custom-cakes-cebu/#two-tier">2-tier custom cake</a></th>
-                <td><s>₱4,299</s></td>
-                <td>Starting at ₱3,399</td>
+                <td data-label="Regular price"><s>₱4,299</s></td>
+                <td data-label="Launch price">Starting at ₱3,399</td>
               </tr>
               <tr>
                 <th scope="row"><a href="bouquet-cakes-cebu/">Bouquet cake</a></th>
-                <td colspan="2">Price on request</td>
+                <td colspan="2" data-label="Price">Price on request</td>
               </tr>
             </tbody>
           </table>
@@ -546,7 +547,7 @@
           <li>
             <span class="step-num">01</span>
             <h3>Choose design</h3>
-            <p>Signature Marble, Bouquet, Bento, or Custom. If it is custom, say the mood and send a photo if you have one. The journal note on <a href="journal/which-cake.html">which cake fits which day</a> is the short version.</p>
+            <p>Signature Marble, Bouquet, Bento, or Custom. Share a reference photo or describe the look you have in mind. The journal note on <a href="journal/which-cake.html">which cake fits which day</a> is the short version.</p>
           </li>
           <li>
             <span class="step-num">02</span>
@@ -573,11 +574,11 @@
             <li>Your name and a mobile or WhatsApp number</li>
             <li>Cake, size, and flavor</li>
             <li>The date, and pickup or a Cebu delivery address</li>
-            <li>Any words for the top, and a photo if the design is custom</li>
+            <li>A reference photo or a description of your cake</li>
           </ul>
         </div>
         <div class="order-cta-panel">
-          <p class="lede">Tap through five quick steps on your phone. The cake preview updates as you choose design, flavor, and the words on top.</p>
+          <p class="lede">Choose your cake and share a reference photo or a description so we can bring your idea to life.</p>
           <div class="hero-actions">
             <a class="btn" href="order/">Design &amp; order your cake</a>
             <a class="btn btn-quiet" data-wa href="https://wa.me/639474382632" rel="noopener noreferrer">WhatsApp</a>
@@ -694,7 +695,7 @@
     <a data-wa href="https://wa.me/639474382632" rel="noopener noreferrer">WhatsApp</a>
   </nav>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261118-ui-refresh-v2" defer></script>
   <script src="/js/analytics-consent.js" defer></script>
 </body>
 </html>
