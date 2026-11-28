@@ -965,7 +965,7 @@ form.is-sent .form-fields {
   }
 }
 
-.journal-list h3 {
+.journal-list h2 {
   font-size: clamp(1.65rem, 4.5vw, 2.2rem);
   line-height: 1.08;
   margin-bottom: 8px;
