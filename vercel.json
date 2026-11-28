@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/basic-bento-cake-cebu",
+      "destination": "/bento-cakes-cebu/",
+      "permanent": true
+    },
+    {
+      "source": "/basic-bento-cake-cebu/",
+      "destination": "/bento-cakes-cebu/",
+      "permanent": true
+    }
+  ]
+}
