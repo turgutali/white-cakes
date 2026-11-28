@@ -34,6 +34,55 @@ const SITE = {
     link.href = SITE.facebook;
   });
 
+  const footerLinks = document.querySelector(".site-footer .footer-links");
+  if (footerLinks) {
+    [
+      { key: "wa", href: SITE.whatsappUrl, label: "WhatsApp · " + SITE.whatsappDisplay },
+      { key: "fb", href: SITE.facebook, label: "Facebook" },
+      { key: "ig", href: SITE.instagram, label: "Instagram" }
+    ].forEach(function (item) {
+      const existing = Array.from(footerLinks.querySelectorAll("a")).some(function (link) {
+        return link.href.indexOf(item.href) === 0;
+      });
+      if (existing) return;
+      const listItem = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = item.href;
+      link.textContent = item.label;
+      link.setAttribute("data-" + item.key, "");
+      if (item.key !== "wa") {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      listItem.appendChild(link);
+      footerLinks.appendChild(listItem);
+    });
+  }
+
+  let dock = document.querySelector(".dock");
+  if (!dock) {
+    dock = document.createElement("nav");
+    document.body.appendChild(dock);
+  }
+  dock.classList.add("site-contact-dock");
+  dock.setAttribute("aria-label", "Contact The White Cakes");
+  dock.replaceChildren();
+  [
+    { key: "wa", href: SITE.whatsappOrderUrl, label: "WhatsApp" },
+    { key: "fb", href: SITE.facebook, label: "Facebook", external: true },
+    { key: "ig", href: SITE.instagram, label: "Instagram", external: true }
+  ].forEach(function (item) {
+    const link = document.createElement("a");
+    link.href = item.href;
+    link.textContent = item.label;
+    link.setAttribute("data-" + item.key, "");
+    if (item.external) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+    dock.appendChild(link);
+  });
+
   const header = document.getElementById("site-header");
   if (header) {
     const onScroll = function () {
@@ -103,20 +152,6 @@ const SITE = {
         ticking = false;
       });
     }, { passive: true });
-  }
-
-  const dock = document.querySelector(".dock");
-  const dockExclusions = [document.querySelector(".hero"), document.querySelector("#order")].filter(Boolean);
-  if (dock && dockExclusions.length && "IntersectionObserver" in window) {
-    const visible = new Set();
-    const watcher = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) visible.add(entry.target);
-        else visible.delete(entry.target);
-      });
-      dock.classList.toggle("is-hidden", visible.size > 0);
-    }, { threshold: 0, rootMargin: "0px 0px -72px 0px" });
-    dockExclusions.forEach(function (item) { watcher.observe(item); });
   }
 
   const form = document.getElementById("order-form");

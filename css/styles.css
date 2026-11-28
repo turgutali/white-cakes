@@ -2051,3 +2051,35 @@ body.is-menu-open .dock { opacity: 0; pointer-events: none; }
   content: "";
   background: linear-gradient(#9a716a, #9a716a) center / 14px 2px no-repeat;
 }
+
+/* Site-wide contact links: visible on every page and every screen size. */
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+.site-contact-dock {
+  display: flex !important;
+  position: fixed;
+  left: 50%;
+  right: auto;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  width: min(620px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  z-index: 90;
+  background: rgba(248, 244, 236, 0.98);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 30px rgba(27, 35, 64, 0.2);
+}
+.site-contact-dock a {
+  min-height: 52px;
+  padding: 0 8px;
+  color: var(--navy);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.site-contact-dock a:first-child {
+  background: var(--navy);
+  color: var(--ivory);
+}
+.site-contact-dock.is-hidden { transform: translate(-50%, 140%); }
+@media (max-width: 380px) {
+  .site-contact-dock a { font-size: 0.67rem; padding-inline: 4px; }
+}
