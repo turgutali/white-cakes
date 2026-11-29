@@ -3716,6 +3716,75 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
   .storefront #order .order-invitation .btn { padding-inline: 1rem; }
 }
 
+/* A more useful, composed footer across storefront, article and order pages. */
+.site-footer {
+  padding: clamp(2.75rem, 8vw, 5rem) max(18px, 5vw) calc(112px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #f8f3f0 0%, #fffdfa 100%);
+  border-top-color: rgba(56,39,48,.12);
+}
+
+.site-footer .section-inner {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 22px;
+  width: min(1160px, 100%);
+  margin-inline: auto;
+}
+
+.site-footer .brand { width: fit-content; margin: 0; gap: 12px; }
+.site-footer .brand .mark { width: 48px; height: 48px; }
+.site-footer .wordmark { font-size: .72rem; letter-spacing: .16em; }
+
+.footer-invite {
+  display: grid;
+  gap: 10px;
+  padding: clamp(22px, 6vw, 32px);
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 22px;
+  background: radial-gradient(circle at 100% 0%, rgba(184,133,155,.28), transparent 46%), #382730;
+  color: #fffaf7;
+  box-shadow: 0 14px 36px rgba(56,39,48,.12);
+}
+
+.footer-invite-label { color: #e8bdc7; font-size: .68rem; font-weight: 800; letter-spacing: .13em; }
+.footer-invite h2 { max-width: 17ch; color: #fffaf7; font-size: clamp(1.75rem, 7vw, 2.4rem); line-height: 1.04; letter-spacing: -.025em; }
+.footer-invite-text { max-width: 38ch; color: rgba(255,250,247,.76); font-size: .92rem; line-height: 1.55; }
+.footer-invite-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 5px; }
+.footer-invite-actions a { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid rgba(255,255,255,.42); border-radius: 999px; color: #fffaf7; font-size: .87rem; font-weight: 700; text-decoration: none; }
+.footer-invite-actions .footer-invite-order { border-color: #fffaf7; background: #fffaf7; color: #382730; }
+
+.site-footer .footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 7px;
+  min-width: 0;
+}
+
+.site-footer .footer-links li { min-width: 0; }
+.site-footer .footer-links a { width: 100%; min-height: 52px; padding: 10px 12px; overflow-wrap: anywhere; border: 1px solid rgba(56,39,48,.08); border-radius: 12px; background: rgba(255,255,255,.64); color: #594b50; font-size: .82rem; line-height: 1.35; }
+.site-footer .footer-links [data-wa-label] { margin-left: .3em; }
+.site-footer .footer-links li:has(a[href^="mailto:"]),
+.site-footer .footer-links li:has(a[href^="https://wa.me/"]) { grid-column: 1 / -1; }
+.site-footer .loc,
+.site-footer .legal { margin: 0; color: #74666a; font-size: .82rem; line-height: 1.5; }
+.site-footer .loc { padding-top: 4px; }
+.site-footer .legal { border-top: 1px solid rgba(56,39,48,.12); padding-top: 14px; }
+
+@media (min-width: 800px) {
+  .site-footer { padding-bottom: 56px; }
+  .site-footer .section-inner { grid-template-columns: minmax(240px,.8fr) minmax(0,1.5fr); align-items: start; gap: 18px clamp(28px,5vw,72px); }
+  .site-footer .brand { grid-column: 1; grid-row: 1; }
+  .site-footer .footer-invite { grid-column: 1; grid-row: 2; }
+  .site-footer .footer-links { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+  .site-footer .loc { grid-column: 1; grid-row: 3; }
+  .site-footer .legal { grid-column: 2; grid-row: 3; padding-top: 4px; border: 0; text-align: right; }
+}
+
+@media (max-width: 380px) {
+  .site-footer .footer-links { grid-template-columns: minmax(0,1fr); }
+  .footer-invite-actions a { flex: 1 1 100%; }
+}
+
 .article-hero-actions .hero-actions,
 .article .article-end .hero-actions {
   gap: .65rem;

@@ -36,6 +36,40 @@ const SITE = {
 
   const footerLinks = document.querySelector(".site-footer .footer-links");
   if (footerLinks) {
+    const footerInner = footerLinks.closest(".section-inner");
+    if (footerInner && !footerInner.querySelector(".footer-invite")) {
+      const language = document.documentElement.lang.toLowerCase();
+      const copy = language.startsWith("ceb")
+        ? { label: "PARA SA IMONG SELEBRASYON", title: "Maghimo ta og cake nga espesyal.", text: "Ipaambit ang petsa ug ideya; tabangan ka namo sa detalye.", order: "Mag-order og cake", chat: "WhatsApp" }
+        : language.startsWith("tl") || language.startsWith("fil")
+          ? { label: "PARA SA SELEBRASYON MO", title: "Gawin nating espesyal ang cake mo.", text: "Ibahagi ang petsa at ideya para maayos natin ang detalye.", order: "Mag-order ng cake", chat: "WhatsApp" }
+          : { label: "MADE FOR YOUR MOMENTS", title: "Let’s make the cake part lovely.", text: "Share your date and idea; we’ll help shape the details.", order: "Plan your cake", chat: "Chat on WhatsApp" };
+      const invite = document.createElement("section");
+      invite.className = "footer-invite";
+      invite.setAttribute("aria-label", copy.label);
+      const label = document.createElement("p");
+      label.className = "footer-invite-label";
+      label.textContent = copy.label;
+      const title = document.createElement("h2");
+      title.textContent = copy.title;
+      const text = document.createElement("p");
+      text.className = "footer-invite-text";
+      text.textContent = copy.text;
+      const actions = document.createElement("div");
+      actions.className = "footer-invite-actions";
+      const order = document.createElement("a");
+      order.className = "footer-invite-order";
+      order.href = "/order/";
+      order.textContent = copy.order;
+      const chat = document.createElement("a");
+      chat.className = "footer-invite-chat";
+      chat.href = SITE.whatsappOrderUrl;
+      chat.textContent = copy.chat;
+      chat.rel = "noopener noreferrer";
+      actions.append(order, chat);
+      invite.append(label, title, text, actions);
+      footerInner.insertBefore(invite, footerLinks);
+    }
     [
       { key: "wa", href: SITE.whatsappUrl, label: "WhatsApp · " + SITE.whatsappDisplay },
       { key: "fb", href: SITE.facebook, label: "Facebook" },

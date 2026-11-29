@@ -118,6 +118,18 @@
   const dateInput = document.getElementById("wizard-date");
   const addressField = document.getElementById("wizard-address-field");
   const addressInput = document.getElementById("wizard-address");
+  const island = document.getElementById("cake-island");
+  const islandTrigger = document.getElementById("cake-island-trigger");
+  const islandDetails = document.getElementById("cake-island-details");
+  const islandThumb = document.getElementById("cake-island-thumb");
+  const islandLarge = document.getElementById("cake-island-large");
+  const islandName = document.getElementById("cake-island-name");
+  const islandStep = document.getElementById("cake-island-step");
+  const islandProgress = document.getElementById("cake-island-progress");
+  const islandSummary = document.getElementById("cake-island-summary");
+  const islandSelections = document.getElementById("cake-island-selections");
+  const previewWrap = root.querySelector(".order-preview-wrap");
+  const stepNames = ["Design", "Size", "Flavor", "Your cake idea", "Details"];
 
   function cakeFromParam(raw) {
     if (!raw) return "";
@@ -155,6 +167,28 @@
       state.notes ? "Notes: " + state.notes : "",
     ].filter(Boolean);
     return lines.join("\n");
+  }
+
+  function updateIsland() {
+    if (!island) return;
+    const cake = state.cakeKey ? CAKES[state.cakeKey] : null;
+    const image = "/assets/designer-" + (state.cakeKey || "custom") + ".webp";
+    islandThumb.src = image;
+    islandLarge.src = image;
+    islandLarge.alt = (cake ? cake.label : "Custom") + " cake preview";
+    islandName.textContent = cake ? cake.label : "Your cake";
+    islandStep.textContent = "Step " + state.step + " · " + stepNames[state.step - 1];
+    islandProgress.style.width = (state.step * 20) + "%";
+    islandSummary.textContent = cake ? cake.label + " · " + state.icing + " buttercream" : "Choose a style to start your cake.";
+    islandSelections.textContent = [state.size, state.flavor, state.cakeMessage && "“" + state.cakeMessage + "”"].filter(Boolean).join(" · ") || "Your colours and choices appear here.";
+  }
+
+  function updateIslandVisibility() {
+    if (!island || !previewWrap) return;
+    const onMobile = window.matchMedia("(max-width: 759px)").matches;
+    const previewPassed = previewWrap.getBoundingClientRect().bottom < 84;
+    const wizardInView = root.getBoundingClientRect().bottom > 84 && root.getBoundingClientRect().top < window.innerHeight;
+    island.hidden = !onMobile || !wizardInView || !(state.step > 1 || previewPassed);
   }
 
   function updatePreview() {
@@ -221,6 +255,7 @@
     root.dataset.cake = state.cakeKey || "none";
     root.dataset.cakeSize = state.size === '8"' ? "large" : (state.size === 'Bento 4"' && state.cakeKey !== "bento" ? "small" : "regular");
     root.dataset.flavor = state.flavor ? state.flavor.toLowerCase().replace(/\s+/g, "-") : "";
+    updateIsland();
   }
 
   function renderSizes() {
@@ -263,8 +298,12 @@
   }
 
   function setStep(n, shouldScroll) {
+    if (islandTrigger && islandTrigger.getAttribute("aria-expanded") === "true") {
+      islandTrigger.setAttribute("aria-expanded", "false");
+      islandDetails.hidden = true;
+      island.classList.remove("is-expanded");
+    }
     state.step = Math.max(1, Math.min(5, n));
-    const stepNames = ["Design", "Size", "Flavor", "Your cake idea", "Details"];
     stepPanels.forEach(function (panel) {
       const s = Number(panel.getAttribute("data-step-panel"));
       panel.hidden = s !== state.step;
@@ -273,16 +312,43 @@
     if (stepCount) stepCount.textContent = "Step " + state.step + " of 5 · " + stepNames[state.step - 1];
     btnBack.hidden = state.step === 1;
     btnNext.textContent = state.step === 5 ? "Send order" : "Continue";
-    btnNext.type = state.step === 5 ? "submit" : "button";
+    btnNext.type = "button";
     if (btnWa) btnWa.hidden = state.step !== 5;
     root.setAttribute("data-step", String(state.step));
     if (state.step === 5) updateReview();
+    updateIsland();
+    updateIslandVisibility();
     if (shouldScroll !== false) {
       const heading = root.querySelector("[data-step-panel]:not([hidden]) .order-step-title");
       heading.setAttribute("tabindex", "-1");
       heading.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "instant" });
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (window.matchMedia("(max-width: 759px)").matches) {
+        const main = root.querySelector(".order-wizard-main");
+        const topOffset = parseFloat(window.getComputedStyle(main).scrollMarginTop) || 160;
+        const targetTop = window.scrollY + main.getBoundingClientRect().top - topOffset;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: smooth ? "smooth" : "instant" });
+      } else {
+        heading.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "instant" });
+      }
     }
+  }
+
+  if (islandTrigger && islandDetails) {
+    islandTrigger.addEventListener("click", function () {
+      const expanded = islandTrigger.getAttribute("aria-expanded") === "true";
+      islandTrigger.setAttribute("aria-expanded", String(!expanded));
+      islandDetails.hidden = expanded;
+      island.classList.toggle("is-expanded", !expanded);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && islandTrigger.getAttribute("aria-expanded") === "true") {
+        islandTrigger.setAttribute("aria-expanded", "false");
+        islandDetails.hidden = true;
+        island.classList.remove("is-expanded");
+        islandTrigger.focus();
+      }
+    });
   }
 
   function syncFormFields() {
@@ -493,7 +559,19 @@
   });
 
   btnNext.addEventListener("click", function () {
-    if (state.step === 5) return;
+    if (state.step === 5) {
+      if (!validateStep()) {
+        status.focus();
+        return;
+      }
+      const email = document.getElementById("wizard-email");
+      if (email && email.value && !email.checkValidity()) {
+        email.reportValidity();
+        return;
+      }
+      form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      return;
+    }
     if (!validateStep()) {
       if (document.activeElement !== descriptionInput) status.focus();
       return;
@@ -599,9 +677,21 @@
   root.classList.add("is-ready");
   syncFormFields();
   setStep(1, false);
-  function updateCompactPreview() {
-    root.classList.toggle("preview-compact", window.scrollY > root.offsetTop + 80);
+  let islandFrame = 0;
+  window.addEventListener("scroll", function () {
+    if (islandFrame) return;
+    islandFrame = window.requestAnimationFrame(function () {
+      islandFrame = 0;
+      updateIslandVisibility();
+    });
+  }, { passive: true });
+  window.addEventListener("resize", updateIslandVisibility);
+  if (window.visualViewport) {
+    const updateKeyboardState = function () {
+      document.body.classList.toggle("keyboard-open", window.visualViewport.height < window.innerHeight - 120);
+    };
+    window.visualViewport.addEventListener("resize", updateKeyboardState);
+    window.visualViewport.addEventListener("scroll", updateKeyboardState);
   }
-  window.addEventListener("scroll", updateCompactPreview, { passive: true });
-  updateCompactPreview();
+  updateIslandVisibility();
 })();
