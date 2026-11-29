@@ -4,9 +4,9 @@
   var ID = "G-G780Z21WJJ";
   var memoryChoice = null;
   var copy = {
-    en: ["Your privacy choices", "Allow optional analytics to help us understand which pages and ordering steps are useful. Our custom events do not include form details.", "Allow analytics", "Reject analytics", "Privacy notice", "Analytics settings"],
-    tl: ["Mga pagpipilian sa privacy", "Payagan ang opsyonal na analytics para malaman kung aling pahina at hakbang sa pag-order ang kapaki-pakinabang. Hindi kasama sa custom event ang mga detalye sa form.", "Payagan ang analytics", "Tanggihan", "Paunawa sa privacy", "Mga setting ng analytics"],
-    ceb: ["Mga kapilian sa privacy", "Tugoti ang opsyonal nga analytics aron masabtan namo kon unsang panid ug lakang sa pag-order ang makatabang. Dili apil sa custom events ang detalye sa imong porma.", "Tugoti ang analytics", "Ayaw tugoti", "Pahibalo sa privacy", "Mga setting sa analytics"]
+    en: ["Your privacy choices", "Optional analytics show us which pages and order steps are useful. We never send your form details.", "Allow analytics", "Reject analytics", "Privacy notice", "Analytics settings"],
+    tl: ["Mga pagpipilian sa privacy", "Ipinapakita ng opsyonal na analytics kung aling mga page at hakbang ng order ang kapaki-pakinabang. Hindi ipinapadala ang mga detalye ng iyong form.", "Payagan ang analytics", "Tanggihan", "Paunawa sa privacy", "Mga setting ng analytics"],
+    ceb: ["Mga kapilian sa privacy", "Makatabang ang opsyonal nga analytics nga mahibaloan kon unsang mga panid ug lakang sa order ang mapuslanon. Dili ipadala ang detalye sa imong form.", "Tugoti ang analytics", "Ayaw tugoti", "Pahibalo sa privacy", "Mga setting sa analytics"]
   };
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }

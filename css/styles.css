@@ -2083,3 +2083,76 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 @media (max-width: 380px) {
   .site-contact-dock a { font-size: 0.67rem; padding-inline: 4px; }
 }
+
+/* Give the shop a quieter, less templated rhythm. */
+body { letter-spacing: 0.002em; }
+body::before { opacity: 0.035; }
+.section:nth-child(even) { background: var(--ivory-soft); }
+.section { padding-top: clamp(64px, 8vw, 104px); padding-bottom: clamp(64px, 8vw, 104px); }
+h2 { font-size: clamp(2rem, 5.4vw, 3.35rem); line-height: 1.04; letter-spacing: -0.025em; }
+.cakes li:nth-child(even) .cake-copy { text-align: left; }
+.cakes li:nth-child(even) .cake-copy p,
+.cakes li:nth-child(even) .cake-meta dd { margin-left: 0; margin-right: 0; }
+.cakes li:nth-child(even) .cake-meta div { direction: ltr; }
+.cakes li:nth-child(even) .cake-meta dd,
+.cakes li:nth-child(even) .cake-meta dt { direction: ltr; text-align: left; }
+.wordmark { letter-spacing: 0.19em; }
+.eyebrow,
+.kicker,
+.cake-meta dt,
+.price-kicker,
+.gallery-list figcaption,
+.follow a,
+.nav a,
+.header-cta,
+.nav-toggle,
+.btn,
+.order-this,
+.next-step a {
+  letter-spacing: 0.035em;
+  text-transform: none;
+}
+.eyebrow { font-size: 0.78rem; }
+.kicker { font-size: 0.86rem; }
+.btn { font-size: 0.86rem; }
+.analytics-consent {
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  border-radius: 3px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 28px rgba(27, 35, 64, 0.14);
+}
+.analytics-consent__actions button { border-radius: 2px; }
+@media (max-width: 620px) {
+  .analytics-consent { gap: 10px; padding: 13px 14px; }
+  .analytics-consent p { margin: 4px 0; font-size: 0.82rem; }
+  .analytics-consent__actions button { min-height: 42px; padding: 8px; font-size: 0.78rem; }
+}
+@media (min-width: 800px) {
+  #delivery .points {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  #delivery .points article {
+    display: grid;
+    grid-template-columns: minmax(160px, 0.6fr) 1.4fr;
+    align-items: baseline;
+    gap: 24px;
+    padding: 20px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #delivery .points article:first-child { padding: 20px 0; }
+}
+@media (max-width: 799px) {
+  ol.cakes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding: 0;
+  }
+  ol.cakes > li { flex: none; width: 100%; scroll-snap-align: none; }
+  .collection-swipe-hint { display: none; }
+}
