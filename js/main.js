@@ -149,10 +149,14 @@ const SITE = {
   const header = document.getElementById("site-header");
   if (header) {
     const onScroll = function () {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
+      const scrollTop = Math.max(0, window.scrollY || 0);
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      header.classList.toggle("is-scrolled", scrollTop > 40);
+      header.style.setProperty("--header-progress", String(scrollableHeight > 0 ? Math.min(scrollTop / scrollableHeight, 1) : 0));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
   }
 
   const navToggle = document.querySelector(".nav-toggle");

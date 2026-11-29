@@ -3788,10 +3788,10 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
 /* Mobile header island: a compact pill that unfolds into its own menu. */
 @media (max-width: 799px) {
   .site-header {
-    top: calc(8px + env(safe-area-inset-top));
-    right: 12px;
-    left: 12px;
-    width: min(620px, calc(100vw - 24px));
+    top: calc(14px + env(safe-area-inset-top));
+    right: 20px;
+    left: 20px;
+    width: min(520px, calc(100vw - 40px));
     min-height: 64px;
     margin-inline: auto;
     padding: 6px 8px 6px 12px;
@@ -3801,18 +3801,58 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
     box-shadow: 0 10px 30px rgba(56,39,48,.12);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
-    transition: background .24s ease, box-shadow .24s ease, border-color .24s ease, transform .24s ease;
+    transition: top .3s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), min-height .3s ease, padding .3s ease, background .24s ease, box-shadow .24s ease, border-color .24s ease, border-radius .3s ease, transform .35s cubic-bezier(.2,.8,.2,1);
   }
 
   .site-header.is-scrolled {
-    border-color: rgba(56,39,48,.08);
-    background: var(--studio-paper);
-    box-shadow: 0 12px 34px rgba(56,39,48,.15);
+    top: calc(10px + env(safe-area-inset-top));
+    right: auto;
+    left: 50%;
+    width: min(236px, calc(100vw - 48px));
+    min-height: 58px;
+    padding: 6px 7px 9px 10px;
+    transform: translateX(-50%);
+    border-color: rgba(255,255,255,.14);
+    background: var(--studio-ink);
+    box-shadow: 0 14px 36px rgba(56,39,48,.23);
   }
 
   .site-header .brand { min-height: 48px; gap: 10px; color: var(--studio-ink); }
   .site-header .brand .mark { width: 42px; height: 42px; }
   .site-header .wordmark { color: var(--studio-ink); font-size: .7rem; letter-spacing: .13em; }
+
+  .site-header.is-scrolled .brand { min-height: 40px; }
+  .site-header.is-scrolled .brand .mark { width: 36px; height: 36px; }
+  .site-header.is-scrolled .wordmark { display: none; }
+  .site-header.is-scrolled::before {
+    position: absolute;
+    top: 50%;
+    left: 54px;
+    right: 58px;
+    transform: translateY(-50%);
+    color: var(--studio-paper);
+    content: "Design your cake";
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .site-header.is-scrolled::after {
+    position: absolute;
+    bottom: 4px;
+    left: 18px;
+    width: calc(100% - 36px);
+    height: 2px;
+    transform: scaleX(var(--header-progress, 0));
+    transform-origin: left center;
+    border-radius: 9px;
+    background: #e8bdc7;
+    content: "";
+    pointer-events: none;
+  }
 
   .site-header .nav-toggle {
     min-width: 58px;
@@ -3831,6 +3871,61 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
   .site-header .nav-toggle[aria-expanded="true"] {
     background: var(--studio-blush);
     color: var(--studio-ink);
+  }
+
+  .site-header.is-scrolled .nav-toggle {
+    position: relative;
+    display: grid;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.1);
+    color: var(--studio-paper);
+    font-size: 0;
+  }
+
+  .site-header.is-scrolled .nav-toggle[aria-expanded="true"] {
+    border-color: transparent;
+    background: var(--studio-blush);
+    color: var(--studio-ink);
+  }
+
+  .site-header.is-scrolled .nav-toggle::before {
+    width: 15px;
+    height: 1.5px;
+    transform: translateY(-2.5px);
+    border-radius: 4px;
+    background: currentColor;
+    box-shadow: 0 5px 0 currentColor;
+    content: "";
+    transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+  }
+
+  .site-header.is-scrolled .nav-toggle::after {
+    position: absolute;
+    width: 15px;
+    height: 1.5px;
+    transform: rotate(0);
+    border-radius: 4px;
+    background: currentColor;
+    content: "";
+    opacity: 0;
+    transition: transform .22s ease, opacity .22s ease;
+  }
+
+  .site-header.is-scrolled .nav-toggle[aria-expanded="true"]::before {
+    transform: rotate(45deg);
+    background: currentColor;
+    box-shadow: none;
+  }
+
+  .site-header.is-scrolled .nav-toggle[aria-expanded="true"]::after {
+    transform: rotate(-45deg);
+    opacity: 1;
   }
 
   body.is-menu-open .header-end {
@@ -3856,6 +3951,19 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
     backdrop-filter: blur(22px);
     animation: menu-in .24s cubic-bezier(.2,.8,.2,1) both;
   }
+
+  body.is-menu-open .site-header.is-scrolled {
+    width: min(360px, calc(100vw - 40px));
+    border-radius: 30px;
+    background: var(--studio-paper);
+  }
+
+  body.is-menu-open .site-header.is-scrolled::before {
+    color: var(--studio-ink);
+    content: "Explore White Cakes";
+  }
+
+  body.is-menu-open .site-header.is-scrolled::after { display: none; }
 
   body.is-menu-open .nav {
     display: flex;
