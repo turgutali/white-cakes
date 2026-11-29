@@ -3808,9 +3808,9 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
     top: calc(10px + env(safe-area-inset-top));
     right: auto;
     left: 50%;
-    width: min(214px, calc(100vw - 48px));
-    min-height: 54px;
-    padding: 5px 6px 8px 9px;
+    width: min(260px, calc(100vw - 48px));
+    min-height: 58px;
+    padding: 6px 8px 8px 11px;
     transform: translateX(-50%);
     border-color: rgba(255,255,255,.08);
     background: var(--studio-ink);
@@ -3821,20 +3821,20 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
   .site-header .brand .mark { width: 42px; height: 42px; }
   .site-header .wordmark { color: var(--studio-ink); font-size: .7rem; letter-spacing: .13em; }
 
-  .site-header.is-scrolled .brand { min-height: 36px; }
-  .site-header.is-scrolled .brand .mark { width: 32px; height: 32px; }
+  .site-header.is-scrolled .brand { min-height: 38px; }
+  .site-header.is-scrolled .brand .mark { width: 30px; height: 30px; border-radius: 8px; }
   .site-header.is-scrolled .wordmark { display: none; }
   .site-header.is-scrolled::before {
     position: absolute;
     top: 50%;
-    left: 46px;
+    left: 45px;
     right: 49px;
     transform: translateY(-50%);
     color: var(--studio-paper);
     content: "Design your cake";
-    font-size: .66rem;
-    font-weight: 700;
-    letter-spacing: .01em;
+    font-size: .69rem;
+    font-weight: 650;
+    letter-spacing: .015em;
     text-align: center;
     white-space: nowrap;
     pointer-events: none;
@@ -3876,17 +3876,21 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
   .site-header.is-scrolled .nav-toggle {
     position: relative;
     display: grid;
-    width: 38px;
-    min-width: 38px;
-    height: 38px;
-    min-height: 38px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
     place-items: center;
     padding: 0;
-    border: 1px solid rgba(255,255,255,.12);
-    background: rgba(255,255,255,.08);
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
     color: var(--studio-paper);
     font-size: 0;
+    outline-offset: 1px;
   }
+
+  .site-header.is-scrolled .nav-toggle:hover { background: rgba(255,255,255,.08); }
 
   .site-header.is-scrolled .nav-toggle[aria-expanded="true"] {
     border-color: transparent;
@@ -3895,25 +3899,30 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
   }
 
   .site-header.is-scrolled .nav-toggle::before {
-    width: 15px;
-    height: 1.5px;
-    transform: translateY(-2.5px);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 1.75px;
+    transform: translate(-50%, -3.5px);
     border-radius: 4px;
     background: currentColor;
-    box-shadow: 0 5px 0 currentColor;
+    box-shadow: none;
     content: "";
     transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
   }
 
   .site-header.is-scrolled .nav-toggle::after {
     position: absolute;
-    width: 15px;
-    height: 1.5px;
-    transform: rotate(0);
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 1.75px;
+    transform: translate(-50%, 3.5px);
     border-radius: 4px;
     background: currentColor;
     content: "";
-    opacity: 0;
+    opacity: 1;
     transition: transform .22s ease, opacity .22s ease;
   }
 
@@ -3929,6 +3938,7 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
   .site-header.is-scrolled .nav-toggle[aria-expanded="true"]::after {
     top: 50%;
     left: 50%;
+    width: 18px;
     transform: translate(-50%, -50%) rotate(-45deg);
     opacity: 1;
   }
