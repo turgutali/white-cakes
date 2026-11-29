@@ -10,8 +10,8 @@
   <meta property="og:title" content="Design &amp; Order Your Cake | The White Cakes - Cebu">
   <meta property="og:url" content="https://www.thewhitecakes.com/order/">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="../css/styles.css?v=20261118-ui-refresh-v2">
-  <link rel="stylesheet" href="../css/order-wizard.css?v=20261118-cake-brief-v3">
+  <link rel="stylesheet" href="../css/styles.css?v=20261129-sweet-studio-v2">
+  <link rel="stylesheet" href="../css/order-wizard.css?v=20261129-sweet-studio-v2">
   <meta property="og:site_name" content="The White Cakes - Cebu">
   <meta property="og:locale" content="en_PH">
   <meta property="og:description" content="Design your cake on mobile: pick Marble, Bouquet, or Bento, see it on screen, then send your order to White Cakes Cebu. At least three days&#x27; notice.">
@@ -86,7 +86,7 @@
   <main id="main">
     <div id="order-wizard" class="order-wizard" data-step="1">
       <div class="order-preview-wrap">
-        <div class="preview-heading"><span>THE WHITE CAKES STUDIO</span><span>YOUR CREATION <i>✦</i></span></div>
+        <div class="preview-heading"><span>THE CAKE STUDIO</span><span>LIVE PREVIEW</span></div>
         <div class="order-preview" id="order-preview" data-tall="true">
           <svg class="cake-art" viewBox="0 0 480 420" role="img" aria-label="Live cake design preview">
             <defs>
@@ -108,16 +108,16 @@
 
       <div class="order-wizard-main">
         <ol id="order-progress" class="order-progress" aria-label="Order steps">
-          <li data-step-dot="1" class="is-active" aria-label="Step 1: Design"></li>
-          <li data-step-dot="2" aria-label="Step 2: Size"></li>
-          <li data-step-dot="3" aria-label="Step 3: Flavor"></li>
-          <li data-step-dot="4" aria-label="Step 4: Your cake idea"></li>
-          <li data-step-dot="5" aria-label="Step 5: Details"></li>
+          <li data-step-dot="1" class="is-active" aria-label="Step 1: Design"><button type="button" class="step-jump" disabled>Design</button></li>
+          <li data-step-dot="2" aria-label="Step 2: Size"><button type="button" class="step-jump" disabled>Size</button></li>
+          <li data-step-dot="3" aria-label="Step 3: Flavor"><button type="button" class="step-jump" disabled>Flavor</button></li>
+          <li data-step-dot="4" aria-label="Step 4: Your cake idea"><button type="button" class="step-jump" disabled>Cake idea</button></li>
+          <li data-step-dot="5" aria-label="Step 5: Details"><button type="button" class="step-jump" disabled>Details</button></li>
         </ol>
         <p id="order-step-count" class="order-step-count" aria-live="polite" aria-atomic="true">Step 1 of 5 · Design</p>
 
         <form id="order-wizard-form" class="order-wizard-form" action="https://formspree.io/f/xjywgqvq" method="post" enctype="multipart/form-data">
-          <p id="wizard-status" class="form-status" role="status" aria-live="polite"></p>
+          <p id="wizard-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
           <div class="hp" aria-hidden="true">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
           </div>
@@ -136,10 +136,9 @@
           <input type="hidden" name="decoration_color" value="">
 
           <section data-step-panel="1">
-            <p class="designer-eyebrow">A LITTLE SOMETHING, MADE JUST FOR YOU</p>
             <h1 class="order-step-title">Let’s create your cake<span>.</span></h1>
-            <p class="hint-inline">Choose a starting style and your preferred colors. You can share your design in the next steps.</p>
-            <p class="designer-section-label"><span>01</span> Choose your starting style</p>
+            <p class="hint-inline">Choose a style and tap a color to see it on your cake.</p>
+            <p class="designer-section-label">Choose your starting style</p>
             <div class="cake-pick-grid">
               <button type="button" class="cake-pick" aria-pressed="false" data-pick-cake="marble">
                 <img src="../assets/signature-marble-cake-cebu.webp" width="400" height="400" alt="" loading="lazy">
@@ -159,14 +158,14 @@
               </button>
             </div>
             <div class="designer-options">
-              <fieldset class="designer-group"><legend><span>02</span> Buttercream color</legend><div class="color-options" id="icing-options">
+              <fieldset class="designer-group"><legend>Buttercream color</legend><div class="color-options" id="icing-options">
                 <label class="color-option"><input type="radio" name="icing_pick" value="Ivory" checked><span style="--swatch:#f4eadb"></span>Ivory</label>
                 <label class="color-option"><input type="radio" name="icing_pick" value="Blush"><span style="--swatch:#efc9c6"></span>Blush</label>
                 <label class="color-option"><input type="radio" name="icing_pick" value="Lavender"><span style="--swatch:#d8cce3"></span>Lavender</label>
                 <label class="color-option"><input type="radio" name="icing_pick" value="Sage"><span style="--swatch:#cbd9c9"></span>Sage</label>
                 <label class="color-option"><input type="radio" name="icing_pick" value="Blue"><span style="--swatch:#c8d9e4"></span>Blue</label>
               </div></fieldset>
-              <fieldset class="designer-group"><legend><span>03</span> Decoration color</legend><div class="color-options" id="accent-options">
+              <fieldset class="designer-group"><legend>Decoration color</legend><div class="color-options" id="accent-options">
                 <label class="color-option"><input type="radio" name="accent_pick" value="Blush" checked><span style="--swatch:#d99e9f"></span>Blush</label>
                 <label class="color-option"><input type="radio" name="accent_pick" value="Ivory"><span style="--swatch:#f4eadb"></span>Ivory</label>
                 <label class="color-option"><input type="radio" name="accent_pick" value="Lavender"><span style="--swatch:#b7a1c8"></span>Lavender</label>
@@ -222,7 +221,18 @@
 
           <section data-step-panel="5" hidden>
             <h2 class="order-step-title">Your details</h2>
-            <div class="review-box"><p class="review-label">YOUR CAKE</p><p id="order-review"></p><p>Final price and availability will be confirmed before payment.</p></div>
+            <div class="review-box">
+              <h3>Your cake at a glance</h3>
+              <dl id="order-review">
+                <div><dt>Cake</dt><dd data-review="cake"></dd></div>
+                <div><dt>Size &amp; flavor</dt><dd data-review="serving"></dd></div>
+                <div><dt>Colors</dt><dd data-review="colors"></dd></div>
+                <div><dt>Date</dt><dd data-review="date"></dd></div>
+                <div><dt>Design brief</dt><dd data-review="design"></dd></div>
+                <div hidden><dt>Cake message</dt><dd data-review="message"></dd></div>
+              </dl>
+              <p>Final price and availability will be confirmed before payment.</p>
+            </div>
             <div class="wizard-field">
               <label for="wizard-name">Full name</label>
               <input id="wizard-name" type="text" autocomplete="name" required>
@@ -281,8 +291,8 @@
     <a href="/order/">Order</a>
     <a data-wa href="https://wa.me/639474382632" rel="noopener noreferrer">WhatsApp</a>
   </nav>
-  <script src="../js/main.js?v=20261118-ui-refresh-v2" defer></script>
-  <script src="../js/order-wizard.js?v=20261118-cake-brief-v3" defer></script>
+  <script src="../js/main.js?v=20261129-sweet-studio-v2" defer></script>
+  <script src="../js/order-wizard.js?v=20261129-sweet-studio-v2" defer></script>
   <script src="/js/analytics-consent.js" defer></script>
 </body>
 </html>

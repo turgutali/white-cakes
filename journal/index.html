@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="Journal: Cake Guides for Cebu | The White Cakes - Cebu">
   <meta name="twitter:description" content="Practical notes on ordering, delivery and celebrating with cake in Cebu.">
   <meta name="twitter:image" content="https://www.thewhitecakes.com/assets/og.webp">
-  <link rel="stylesheet" href="../css/styles.css?v=20261118-ui-refresh-v2">
+  <link rel="stylesheet" href="../css/styles.css?v=20261129-sweet-studio-v2">
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
@@ -1863,18 +1863,35 @@
       <nav class="nav" id="primary-nav" aria-label="Primary">
         <a href="/#collection">Collection</a>
         <a href="/#occasions">Occasions</a>
-        <a href="/journal/">Journal</a>
+        <a href="/journal/" aria-current="page">Journal</a>
         <a href="/#delivery">Delivery</a>
-        <a href="/#order">Order</a>
       </nav>
       <a class="header-cta" href="/#order">Order</a>
     </div>
   </header>
-  <main id="main" class="article">
-    <h1>Notes from the bench</h1>
-    <p class="dek">Practical notes on ordering, delivery and celebrating with cake in Cebu.</p>
+  <main id="main" class="article journal-library">
+    <header class="journal-library-intro">
+      <h1>Notes from the bench</h1>
+      <p class="dek">Practical notes on ordering, delivery and celebrating with cake in Cebu.</p>
+      <div class="journal-filters" role="search" aria-label="Find a cake guide" hidden>
+        <div>
+          <label for="journal-search">Search the journal</label>
+          <input type="search" id="journal-search" placeholder="Try delivery, Bento, or birthday" autocomplete="off" aria-controls="journal-guides">
+        </div>
+        <div>
+          <label for="journal-language">Language</label>
+          <select id="journal-language" aria-controls="journal-guides">
+            <option value="all">All languages</option>
+            <option value="en">English</option>
+            <option value="ceb">Cebuano</option>
+            <option value="tl">Tagalog</option>
+          </select>
+        </div>
+      </div>
+      <p id="journal-results" class="journal-results" role="status" aria-atomic="true"></p>
+    </header>
     <div class="section-inner">
-      <ol class="journal-list">
+      <ol class="journal-list" id="journal-guides">
 
         <li>
           <a href="/journal/40th-birthday-cake-cebu-ceb.html">
@@ -3682,6 +3699,7 @@
       <p class="legal">© 2026 White Cakes</p>
     </div>
   </footer>
-  <script src="../js/main.js?v=20261118-ui-refresh-v2" defer></script>
+  <script src="../js/main.js?v=20261129-sweet-studio-v2" defer></script>
+  <script src="../js/journal.js?v=20261129-sweet-studio-v2" defer></script>
 </body>
 </html>

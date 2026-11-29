@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261118-ui-refresh-v2">
+  <link rel="stylesheet" href="css/styles.css?v=20261129-sweet-studio-v2">
   <!-- seo-verification-tags -->
   <!-- Add tokens in seo-config.json and run: python3 scripts/inject_seo_tags.py -->
   <!-- /seo-verification-tags -->
@@ -279,7 +279,7 @@
 }
   </script>
 </head>
-<body id="top">
+<body id="top" class="storefront">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header" id="site-header">
@@ -304,110 +304,88 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-visual" data-parallax>
-        <!-- Live cake photo. Replace assets/hero-celebration-cake-cebu.webp when a studio shoot is ready. -->
-        <div class="media-frame media-frame-hero">
-          <img src="assets/hero-celebration-cake-cebu.webp" width="840" height="1120" alt="Ivory celebration cake with dusty-blue marble, piped shells, and blush roses" fetchpriority="high" decoding="async">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Custom cakes in Cebu</p>
+          <h1 id="hero-title">A little more<br>to <em>celebrate.</em></h1>
+          <p class="hero-note">Hand-finished buttercream cakes for birthdays, gifts, and the days you want to make your own.</p>
+          <div class="hero-actions">
+            <a class="btn btn-hero" href="order/"><span>Design your cake</span><span class="btn-spark" aria-hidden="true">✳</span></a>
+            <a class="btn btn-quiet hero-explore" href="#collection">Explore cakes</a>
+          </div>
+          <p class="hero-availability">Made to order · Please allow 3 days</p>
         </div>
+        <figure class="hero-visual">
+          <div class="media-frame media-frame-hero">
+            <img src="assets/hero-celebration-cake-cebu.webp" width="840" height="1120" alt="Ivory celebration cake with dusty-blue marble, piped shells, and blush roses" fetchpriority="high" decoding="async">
+          </div>
+          <figcaption class="hero-image-caption"><strong>Dusty-blue marble</strong><span>Hand-piped buttercream</span></figcaption>
+        </figure>
       </div>
-      <div class="hero-copy">
-        <p class="eyebrow">Cebu · made to order</p>
-        <h1 id="hero-title">Custom cakes in Cebu, made to order</h1>
-        <p class="tagline">Signature Marble, Bouquet, and Bento cakes, finished by hand.</p>
-        <p class="hero-note">Baked for your date, with three days’ notice. Pick up in Cebu, or we deliver.</p>
-        <div class="hero-actions">
-          <a class="btn" href="order/">Design your cake</a>
-          <a class="btn btn-quiet" data-wa href="https://wa.me/639474382632?text=Hi%20White%20Cakes%2C%20I%27d%20like%20to%20order%20a%20cake" rel="noopener noreferrer">WhatsApp</a>
-        </div>
+      <div class="hero-bottom">
+        <span>From our kitchen in Lahug</span>
+        <a href="#delivery">Pickup &amp; delivery in Metro Cebu</a>
       </div>
     </section>
 
     <section class="section" id="collection" aria-labelledby="collection-title">
       <div class="section-inner">
-        <p class="kicker">The menu</p>
+        <p class="kicker">The collection</p>
         <div class="section-head">
-          <h2 id="collection-title">Cakes from our kitchen</h2>
-          <p class="section-dek">Ivory buttercream, piped by hand. Choose a cake, then tell us your date. <a href="#pricing">Launch price — until January 15, 2027</a>.</p>
+          <h2 id="collection-title">Find your cake.</h2>
+          <p class="section-dek">Start with one of our signature designs and make it yours. <a href="#pricing">See all prices</a>.</p>
         </div>
-        <p class="collection-swipe-hint" id="collection-swipe-hint">Swipe to explore the collection <span aria-hidden="true">→</span></p>
-        <ol class="cakes" tabindex="0" aria-label="Cake collection" aria-describedby="collection-swipe-hint">
-          <li class="reveal">
-            <div class="cake-art">
+        <ul class="cakes" aria-label="Cake collection">
+          <li class="cake-feature">
+            <a class="cake-art" href="custom-cakes-cebu/" aria-label="About Signature Marble">
               <div class="media-frame">
-                <img src="assets/signature-marble-cake-cebu.webp" width="800" height="800" alt="Signature Marble cake, ivory buttercream with dusty-blue marble and one rose" loading="lazy" decoding="async">
+                <img src="assets/signature-marble-cake-cebu.webp" width="800" height="800" alt="Ivory buttercream with dusty-blue marble and one rose" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <div class="cake-copy">
+              <p class="cake-type">6 inches · Birthdays and shared dinners</p>
+              <h3><a href="custom-cakes-cebu/">Signature Marble</a></h3>
+              <p>Ivory buttercream with dusty-blue marbling, piped shells, and one rose.</p>
+              <div class="cake-purchase">
+                <p class="price-offer"><span class="price-kicker">Launch price</span><span class="price-now">From ₱1,399</span><s class="price-was"><span class="visually-hidden">Regular price </span>₱1,799</s></p>
+                <a class="btn" href="order/?cake=Signature%20Marble&amp;size=6%22">Order Marble</a>
               </div>
             </div>
-            <div class="cake-copy">
-              <span class="cake-index" aria-hidden="true">01</span>
-              <h3>Signature Marble</h3>
-              <p>A 6-inch buttercream cake with dusty-blue marbling, piped shells, and one rose. Made for birthday tables and small family dinners.</p>
-              <dl class="cake-meta">
-                <div><dt>Finish</dt><dd>Ivory cream, dusty-blue marble</dd></div>
-                <div><dt>Size</dt><dd>6 inches, for a small table</dd></div>
-                <div><dt>For</dt><dd>Birthdays and shared dinners</dd></div>
-              </dl>
-              <p class="page-link"><a href="custom-cakes-cebu/">About Signature Marble</a></p>
-              <p class="price-offer">
-                <span class="price-kicker">Launch price — until January 15, 2027</span>
-                <span class="price-figures">
-                  <s class="price-was"><span class="visually-hidden">Regular price </span>₱1,799</s>
-                  <span class="price-now"><span class="visually-hidden">Launch price, starting at </span><span aria-hidden="true">Starting at </span>₱1,399</span>
-                </span>
-                <span class="price-note">6-inch custom cake, including Signature Marble. The final price depends on the design.</span>
-              </p>
-              <a class="order-this" href="order/?cake=Signature%20Marble&amp;size=6%22">Order this</a>
-            </div>
           </li>
-          <li class="reveal">
-            <div class="cake-art">
+          <li>
+            <a class="cake-art" href="bouquet-cakes-cebu/" aria-label="About Bouquet Cake">
               <div class="media-frame">
-                <img src="assets/bouquet-cake-pink-wrapper-cebu.webp" width="1200" height="1607" alt="Bouquet cake with sky-blue and mint piped flowers, pink wrapper, and bow — The White Cakes Cebu" loading="lazy" decoding="async">
+                <img src="assets/bouquet-cake-pink-wrapper-cebu.webp" width="1200" height="1607" alt="Sky-blue and mint buttercream flowers in a pink wrapper" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <div class="cake-copy">
+              <p class="cake-type">Gifts and anniversaries</p>
+              <h3><a href="bouquet-cakes-cebu/">Bouquet Cake</a></h3>
+              <p>Piped buttercream flowers, wrapped and finished with a bow.</p>
+              <div class="cake-purchase">
+                <p class="price-offer"><span class="price-now">By quote</span></p>
+                <a class="btn btn-quiet" href="order/?cake=Bouquet%20Cake">Order Bouquet</a>
               </div>
             </div>
-            <div class="cake-copy">
-              <span class="cake-index" aria-hidden="true">02</span>
-              <h3>Bouquet Cake</h3>
-              <p>Buttercream flowers, a paper-style wrapper, and a bow. A bouquet you can share at an anniversary, birthday, or dinner. <a href="bouquet-cakes-cebu/">See bouquet cakes</a>.</p>
-              <dl class="cake-meta">
-                <div><dt>Finish</dt><dd>Piped roses and sage leaves</dd></div>
-                <div><dt>Size</dt><dd>Tell us the table; we confirm the scale</dd></div>
-                <div><dt>For</dt><dd>Gifts and small celebrations</dd></div>
-              </dl>
-              <p class="page-link"><a href="bouquet-cakes-cebu/">About bouquet cakes</a></p>
-              <p class="price-offer">
-                <span class="price-kicker">Price on request</span>
-                <span class="price-note">Bouquet cakes are not on the launch list. We confirm the price when we reply.</span>
-              </p>
-              <a class="order-this" href="order/?cake=Bouquet%20Cake">Order this</a>
-            </div>
           </li>
-          <li class="reveal">
-            <div class="cake-art">
+          <li>
+            <a class="cake-art" href="bento-cakes-cebu/" aria-label="About Bento Cake">
               <div class="media-frame">
-                <img src="assets/bento-cake-cebu.webp" width="800" height="800" alt="Small bento cake with a blush ribbon, piped shells, and a single rose" loading="lazy" decoding="async">
+                <img src="assets/bento-cake-cebu.webp" width="800" height="800" alt="Small bento cake with a blush ribbon and a single rose" loading="lazy" decoding="async">
+              </div>
+            </a>
+            <div class="cake-copy">
+              <p class="cake-type">4 inches · Made for two</p>
+              <h3><a href="bento-cakes-cebu/">Bento Cake</a></h3>
+              <p>A little cake with piped shells, a blush ribbon, and one rose.</p>
+              <div class="cake-purchase">
+                <p class="price-offer"><span class="price-kicker">Launch price</span><span class="price-now">₱449</span><s class="price-was"><span class="visually-hidden">Regular price </span>₱599</s></p>
+                <a class="btn btn-quiet" href="order/?cake=Bento&amp;size=Bento%204%22">Order Bento</a>
               </div>
             </div>
-            <div class="cake-copy">
-              <span class="cake-index" aria-hidden="true">03</span>
-              <h3>Bento Cake</h3>
-              <p>A small 4-inch cake for two to share, with piped shells, a blush ribbon, and one rose. Easy to bring to a desk, dinner, or birthday surprise.</p>
-              <dl class="cake-meta">
-                <div><dt>Finish</dt><dd>Shells and a single rose</dd></div>
-                <div><dt>Size</dt><dd>Bento, 4 inches</dd></div>
-                <div><dt>For</dt><dd>Two people, a desk, a quiet gift</dd></div>
-              </dl>
-              <p class="page-link"><a href="bento-cakes-cebu/">About bento cakes</a></p>
-              <p class="price-offer">
-                <span class="price-kicker">Launch price — until January 15, 2027</span>
-                <span class="price-figures">
-                  <s class="price-was"><span class="visually-hidden">Regular price </span>₱599</s>
-                  <span class="price-now"><span class="visually-hidden">Launch price </span>₱449</span>
-                </span>
-              </p>
-              <a class="order-this" href="order/?cake=Bento&amp;size=Bento%204%22">Order this</a>
-            </div>
           </li>
-        </ol>
+        </ul>
+        <p class="collection-note">Launch prices run through January 15, 2027. <a href="#pricing">Compare sizes and prices</a>.</p>
       </div>
     </section>
 
@@ -466,24 +444,21 @@
     </section>
 
     <section class="section" id="why" aria-labelledby="why-title">
-      <div class="section-inner">
-        <p class="kicker">From the studio</p>
-        <h2 id="why-title">Made for your date, finished by hand</h2>
-        <div class="points">
-          <article>
-            <h3>Hand-finished</h3>
-            <p>Buttercream is smoothed by hand. Marble, shells, and roses are piped, not printed on a sheet. The finish is the work.</p>
-          </article>
-          <article>
-            <h3>Fresh to order</h3>
-            <p>We bake for the date you name. Send the order at least three days ahead so the cake is made for that day, not pulled from a case.</p>
-          </article>
-          <article>
-            <h3>Cebu pickup or delivery</h3>
-            <p>Collect in Cebu, or give us an address and we deliver. We confirm the time when we reply. There is no walk-in counter.</p>
-          </article>
+      <div class="section-inner craft-layout">
+        <div class="craft-copy">
+          <p class="kicker">From the studio</p>
+          <h2 id="why-title">Finished by hand.<br><em>Made for your day.</em></h2>
+          <p>We pipe the shells and roses, finish the marbling by hand, and bake for the date you choose.</p>
+          <dl>
+            <div><dt>Book ahead</dt><dd>Send your request at least three days before you need the cake.</dd></div>
+            <div><dt>Pick up or get it delivered</dt><dd>We confirm your time and location when we reply. Pickup is by arrangement in Cebu.</dd></div>
+          </dl>
+          <a class="btn btn-quiet" href="#how">How to order</a>
         </div>
-        <p class="next-step"><a href="#how">See how to order</a></p>
+        <figure class="craft-photo">
+          <img src="assets/piped-roses-cake-cebu.webp" width="960" height="720" alt="Close-up of hand-piped blush buttercream roses and sage leaves" loading="lazy" decoding="async">
+          <figcaption>Piped buttercream roses</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -512,27 +487,34 @@
 
     <section class="section" id="occasions" aria-labelledby="occasions-title">
       <div class="section-inner">
-        <p class="kicker">Choose a cake</p>
-        <h2 id="occasions-title">What are you celebrating?</h2>
-        <p class="lede">Choose a starting point, then tell us what you’re celebrating when you place the order.</p>
+        <div class="section-head">
+          <p class="kicker">Cakes for every occasion</p>
+          <h2 id="occasions-title">What are you <em>celebrating?</em></h2>
+        </div>
         <ul class="occasions">
           <li>
-            <h3>Birthdays</h3>
-            <p>A 6-inch Signature Marble holds the table: ivory, dusty-blue marble, one rose, and the name or the year written on top.</p>
-            <a class="order-this" href="birthday-cakes-cebu/">Birthday cakes guide</a>
-            <a class="order-this" href="order/?cake=Signature%20Marble&amp;size=6%22">Order a birthday cake</a>
+            <img src="assets/crops/birthday-cakes-cebu-4x3.webp" width="960" height="720" alt="" loading="lazy" decoding="async">
+            <div class="occasion-copy">
+              <h3>Birthdays</h3>
+              <p>A Signature Marble with their name piped on top.</p>
+              <a class="btn btn-quiet" href="birthday-cakes-cebu/">Explore birthday cakes</a>
+            </div>
           </li>
           <li>
-            <h3>Small celebrations</h3>
-            <p>A 4-inch bento for two plates, a Tuesday, or a promotion that does not need a crowd. Shells, a ribbon, a single rose.</p>
-            <a class="order-this" href="bento-cakes-cebu/">Bento cakes</a>
-            <a class="order-this" href="order/?cake=Bento&amp;size=Bento%204%22">Order a bento</a>
+            <img src="assets/crops/bento-cakes-cebu-4x3.webp" width="960" height="720" alt="" loading="lazy" decoding="async">
+            <div class="occasion-copy">
+              <h3>Small celebrations</h3>
+              <p>A 4-inch Bento for two, finished with shells and a rose.</p>
+              <a class="btn btn-quiet" href="bento-cakes-cebu/">Explore Bento cakes</a>
+            </div>
           </li>
           <li>
-            <h3>Gifting</h3>
-            <p>The Bouquet Cake travels as flowers you can eat. Tell us who it is for and the line you want piped, and whether we deliver it in Cebu.</p>
-            <a class="order-this" href="anniversary-cakes-cebu/">Anniversary &amp; gift cakes</a>
-            <a class="order-this" href="order/?cake=Bouquet%20Cake">Order a bouquet</a>
+            <img src="assets/crops/anniversary-cakes-cebu-4x3.webp" width="960" height="720" alt="" loading="lazy" decoding="async">
+            <div class="occasion-copy">
+              <h3>Anniversaries &amp; gifts</h3>
+              <p>A bouquet of hand-piped buttercream flowers to share.</p>
+              <a class="btn btn-quiet" href="anniversary-cakes-cebu/">Explore cakes for gifts</a>
+            </div>
           </li>
         </ul>
       </div>
@@ -542,7 +524,7 @@
       <div class="section-inner">
         <p class="kicker">Before you message</p>
         <h2 id="how-title">Ordering a cake</h2>
-        <p class="lede">We need a name, a mobile number, and a date at least three days out. We confirm within 24 hours.</p>
+        <p class="lede">Have your date, name, and mobile number ready. Please give us at least three days’ notice.</p>
         <ol class="steps">
           <li>
             <span class="step-num">01</span>
@@ -552,11 +534,11 @@
           <li>
             <span class="step-num">02</span>
             <h3>Send order</h3>
-            <p>Tell us the flavor (chocolate, vanilla, ube, mango, or red velvet), the size, the words for the cake, and whether you will pick up in Cebu or need a delivery address. Orders inside three days are too tight for a hand-finished cake.</p>
+            <p>Choose a size and flavor, add any words for the cake, and share a reference photo or a short description. Tell us if you need delivery.</p>
           </li>
           <li>
             <span class="step-num">03</span>
-            <h3>Pick up / delivery</h3>
+            <h3>Arrange pickup or delivery</h3>
             <p>We reply within a day with a yes and a time. Pickup is in Cebu. Delivery needs a full address and someone to receive it. Keep buttercream cool on the way — <a href="journal/buttercream-in-cebu-heat.html">how to hold a cake in this heat</a>.</p>
           </li>
         </ol>
@@ -565,24 +547,19 @@
     </section>
 
     <section class="section" id="order" aria-labelledby="order-title">
-      <div class="section-inner order-layout">
-        <div>
-          <p class="kicker">The order</p>
-          <h2 id="order-title">Order Your Cake</h2>
-          <p class="lede">Tell us what you have in mind. We reply within 24 hours. The date must be at least three days from today.</p>
-          <ul class="need">
-            <li>Your name and a mobile or WhatsApp number</li>
-            <li>Cake, size, and flavor</li>
-            <li>The date, and pickup or a Cebu delivery address</li>
-            <li>A reference photo or a description of your cake</li>
-          </ul>
-        </div>
-        <div class="order-cta-panel">
-          <p class="lede">Choose your cake and share a reference photo or a description so we can bring your idea to life.</p>
-          <div class="hero-actions">
-            <a class="btn" href="order/">Design &amp; order your cake</a>
-            <a class="btn btn-quiet" data-wa href="https://wa.me/639474382632" rel="noopener noreferrer">WhatsApp</a>
+      <div class="section-inner">
+        <div class="order-invitation">
+          <div class="order-invitation-copy">
+            <p class="kicker">The cake studio</p>
+            <h2 id="order-title">Make it <em>yours.</em></h2>
+            <p>Choose a style, see your colors in the preview, and share your idea with us.</p>
+            <div class="hero-actions">
+              <a class="btn" href="order/">Design your cake</a>
+              <a class="btn btn-quiet" data-wa href="https://wa.me/639474382632" rel="noopener noreferrer">Ask on WhatsApp</a>
+            </div>
+            <p class="invitation-note">Allow at least three days. We reply within 24 hours.</p>
           </div>
+          <img src="assets/bouquet-cake-studio-cebu.webp" width="1200" height="1607" alt="Buttercream bouquet cake presented on a pedestal" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -690,12 +667,26 @@
     </div>
   </footer>
 
-  <nav class="dock" aria-label="Quick actions">
+  <nav class="dock storefront-dock" aria-label="Quick actions">
     <a href="order/">Order</a>
     <a data-wa href="https://wa.me/639474382632" rel="noopener noreferrer">WhatsApp</a>
   </nav>
 
-  <script src="js/main.js?v=20261118-ui-refresh-v2" defer></script>
+  <dialog class="gallery-viewer" aria-labelledby="gallery-viewer-title">
+    <div class="viewer-heading">
+      <h2 id="gallery-viewer-title">Cake gallery</h2>
+      <form method="dialog"><button class="btn btn-quiet" autofocus>Close</button></form>
+    </div>
+    <img class="viewer-image" alt="">
+    <div class="viewer-controls">
+      <button class="btn btn-quiet" type="button" data-gallery-move="-1">Previous</button>
+      <p class="viewer-caption" aria-live="polite"></p>
+      <button class="btn btn-quiet" type="button" data-gallery-move="1">Next</button>
+    </div>
+  </dialog>
+
+  <script src="js/main.js?v=20261129-sweet-studio-v2" defer></script>
+  <script src="js/gallery.js?v=20261129-studio-experience" defer></script>
   <script src="/js/analytics-consent.js" defer></script>
 </body>
 </html>

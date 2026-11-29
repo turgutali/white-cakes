@@ -250,6 +250,18 @@
     });
   }
 
+  function updateProgress() {
+    progress.querySelectorAll("[data-step-dot]").forEach(function (dot) {
+      const step = Number(dot.dataset.stepDot);
+      const button = dot.querySelector(".step-jump");
+      dot.classList.toggle("is-active", step === state.step);
+      dot.classList.toggle("is-done", step < state.step);
+      if (step === state.step) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+      button.disabled = sending || step >= state.step;
+    });
+  }
+
   function setStep(n, shouldScroll) {
     state.step = Math.max(1, Math.min(5, n));
     const stepNames = ["Design", "Size", "Flavor", "Your cake idea", "Details"];
@@ -257,26 +269,20 @@
       const s = Number(panel.getAttribute("data-step-panel"));
       panel.hidden = s !== state.step;
     });
-    if (progress) {
-      progress.querySelectorAll("[data-step-dot]").forEach(function (dot) {
-        const s = Number(dot.getAttribute("data-step-dot"));
-        dot.classList.toggle("is-active", s === state.step);
-        dot.classList.toggle("is-done", s < state.step);
-        dot.setAttribute("aria-label", "Step " + s + ": " + stepNames[s - 1]);
-        if (s === state.step) dot.setAttribute("aria-current", "step");
-        else dot.removeAttribute("aria-current");
-      });
-    }
+    updateProgress();
     if (stepCount) stepCount.textContent = "Step " + state.step + " of 5 · " + stepNames[state.step - 1];
     btnBack.hidden = state.step === 1;
     btnNext.textContent = state.step === 5 ? "Send order" : "Continue";
     btnNext.type = state.step === 5 ? "submit" : "button";
     if (btnWa) btnWa.hidden = state.step !== 5;
     root.setAttribute("data-step", String(state.step));
-    if (shouldScroll !== false) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
     if (state.step === 5) updateReview();
+    if (shouldScroll !== false) {
+      const heading = root.querySelector("[data-step-panel]:not([hidden]) .order-step-title");
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   }
 
   function syncFormFields() {
@@ -307,7 +313,20 @@
     const review = document.getElementById("order-review");
     if (!review) return;
     const cake = CAKES[state.cakeKey];
-    review.textContent = [cake && cake.label, state.size, state.flavor, state.icing + " buttercream", state.accent + " decoration color", state.designDescription.trim() ? "Design: " + state.designDescription.trim() : "Reference photo provided", state.cakeMessage ? "Message: " + state.cakeMessage : "", state.date ? "Date: " + state.date : ""].filter(Boolean).join(" · ");
+    const details = {
+      cake: cake ? cake.label : "",
+      serving: [state.size, state.flavor].filter(Boolean).join(" · "),
+      colors: state.icing + " buttercream · " + state.accent + " decorations",
+      date: state.date && new Date(state.date + "T12:00:00Z").toLocaleDateString("en-PH", {
+        day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+      }),
+      design: state.designDescription.trim() || "Reference photo provided",
+      message: state.cakeMessage.trim()
+    };
+    review.querySelectorAll("[data-review]").forEach(function (value) {
+      value.textContent = details[value.dataset.review];
+      value.parentElement.hidden = !value.textContent;
+    });
   }
 
   function hasDesignBrief() {
@@ -456,15 +475,29 @@
   );
 
 
-  btnBack.addEventListener("click", function () {
+  function goBack(step) {
+    if (sending) return;
     status.textContent = "";
     status.className = "form-status";
-    setStep(state.step - 1);
+    setStep(step);
+  }
+
+  btnBack.addEventListener("click", function () {
+    goBack(state.step - 1);
+  });
+
+  progress.querySelectorAll(".step-jump").forEach(function (button) {
+    button.addEventListener("click", function () {
+      goBack(Number(button.parentElement.dataset.stepDot));
+    });
   });
 
   btnNext.addEventListener("click", function () {
     if (state.step === 5) return;
-    if (!validateStep()) return;
+    if (!validateStep()) {
+      if (document.activeElement !== descriptionInput) status.focus();
+      return;
+    }
     if (state.step === 1) renderSizes();
     setStep(state.step + 1);
   });
@@ -522,6 +555,8 @@
     state.address = document.getElementById("wizard-address").value.trim();
     syncFormFields();
     sending = true;
+    updateProgress();
+    btnBack.disabled = true;
     btnNext.disabled = true;
     btnNext.textContent = "Sending…";
     status.textContent = "";
@@ -535,10 +570,12 @@
         status.className = "form-status is-ok";
         status.textContent = "Thank you — we'll confirm within 24 hours.";
         form.classList.add("is-sent");
-        setStep(5);
+        status.focus();
       })
       .catch(function () {
         sending = false;
+        updateProgress();
+        btnBack.disabled = false;
         btnNext.disabled = false;
         btnNext.textContent = "Send order";
         status.className = "form-status is-error";

@@ -59,29 +59,58 @@ const SITE = {
     });
   }
 
-  let dock = document.querySelector(".dock");
-  if (!dock) {
-    dock = document.createElement("nav");
-    document.body.appendChild(dock);
-  }
-  dock.classList.add("site-contact-dock");
-  dock.setAttribute("aria-label", "Contact The White Cakes");
-  dock.replaceChildren();
-  [
-    { key: "wa", href: SITE.whatsappOrderUrl, label: "WhatsApp" },
-    { key: "fb", href: SITE.facebook, label: "Facebook", external: true },
-    { key: "ig", href: SITE.instagram, label: "Instagram", external: true }
-  ].forEach(function (item) {
-    const link = document.createElement("a");
-    link.href = item.href;
-    link.textContent = item.label;
-    link.setAttribute("data-" + item.key, "");
-    if (item.external) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+  function linkToOrderPage(link) {
+    const target = new URL(link.href);
+    if (target.origin === location.origin && /^\/(index\.html)?$/.test(target.pathname) && target.hash === "#order") {
+      link.href = "/order/";
     }
-    dock.appendChild(link);
-  });
+  }
+
+  const headerOrder = document.querySelector("a.header-cta[href]");
+  if (headerOrder) linkToOrderPage(headerOrder);
+
+  const productPhoto = document.querySelector(".article > .landing-figure");
+  if (productPhoto) {
+    const article = productPhoto.parentElement;
+    const earlyActions = article.querySelector(".bento-order-actions");
+    const closingActions = article.querySelector(".article-end .hero-actions");
+    if (earlyActions || closingActions) {
+      const introActions = document.createElement("div");
+      introActions.className = "article-hero-actions";
+      if (earlyActions) {
+        const note = earlyActions.nextElementSibling;
+        introActions.appendChild(earlyActions);
+        if (note?.classList.contains("cta-note")) introActions.appendChild(note);
+      } else {
+        introActions.appendChild(closingActions.cloneNode(true));
+      }
+      introActions.querySelectorAll("a[href]").forEach(linkToOrderPage);
+      productPhoto.after(introActions);
+    }
+  }
+
+  if (!document.body.classList.contains("order-page")) {
+    let dock = document.querySelector(".dock");
+    if (!dock) {
+      dock = document.createElement("nav");
+      dock.className = "dock";
+      dock.setAttribute("aria-label", "Quick actions");
+
+      const order = document.createElement("a");
+      order.href = "/order/";
+      const language = document.documentElement.lang.split("-")[0];
+      order.textContent = { ceb: "Mag-order", tl: "Umorder", fil: "Umorder" }[language] || "Order";
+
+      const whatsapp = document.createElement("a");
+      whatsapp.href = SITE.whatsappOrderUrl;
+      whatsapp.textContent = "WhatsApp";
+      whatsapp.rel = "noopener noreferrer";
+
+      dock.append(order, whatsapp);
+      document.body.appendChild(dock);
+    }
+    dock.classList.add("quick-dock");
+  }
 
   const header = document.getElementById("site-header");
   if (header) {
