@@ -7,7 +7,7 @@ Paste everything below this line into your site builder or AI coder. The full te
 You are updating the static website for **The White Cakes - Cebu** (https://www.thewhitecakes.com). It is a made-to-order luxury cake cloud kitchen in Lahug, Cebu City. There is no storefront or walk-in, pickup is by arrangement, and delivery covers Cebu City, Mandaue and Lapu-Lapu. Keep the existing design system, fonts, colours (ivory, midnight navy, dusty blue, blush, sage) and the "Notes from the bench" journal style. Language: `en-PH`.
 
 **Hard rules**
-- **Prices and structured data:** the approved launch prices are published on the relevant service pages until January 15, 2027. Keep those visible prices accurate, but do not add `Product` or `Offer` JSON-LD: cakes are custom, date-based requests confirmed after a quote, not single-SKU online checkout items. Bouquet cakes remain price on request. Do not invent any other peso amount, `priceRange`, review, or rating. Samples later in this file that still say "prices are not published" are historical; do not copy that claim onto the live site.
+- **Prices and structured data:** the approved special menu prices are published on the relevant service pages through December 25, 2026. Keep those visible prices accurate, but do not add `Product` or `Offer` JSON-LD: cakes are custom, date-based requests confirmed after a quote, not single-SKU online checkout items. Bouquet cakes remain price on request. Do not invent any other peso amount, `priceRange`, review, or rating. Samples later in this file that still say "prices are not published" are historical; do not copy that claim onto the live site.
 - Do not invent reviews, ratings, awards, years in business, addresses or customer quotes.
 - Do not change the wording of the posts, except to convert Markdown to HTML.
 - WhatsApp: `https://wa.me/639474382632` (keep the `?text=` prefill given in each post). Messenger: `https://m.me/thewhitecakes`. The visible number is `+63 947 438 2632`.
@@ -98,7 +98,7 @@ On 02 (bento), replace the old line "Until this is finished, read our bento cake
 ## 5. Optional: `/llms.txt` for AI search
 
 Create `/llms.txt` (plain Markdown). It should contain:
-- a one-paragraph description of the business, using only facts already on the site: cloud kitchen in Lahug, Cebu City; no storefront; three-day minimum notice; Signature Marble (6"), Bouquet Cake and Bento (4"); flavours chocolate, vanilla, ube, mango, red velvet; delivery to Cebu City, Mandaue and Lapu-Lapu; launch prices until January 15, 2027 (bouquet still price on request); WhatsApp +63 947 438 2632;
+- a one-paragraph description of the business, using only facts already on the site: cloud kitchen in Lahug, Cebu City; no storefront; three-day minimum notice; Signature Marble (6"), Bouquet Cake and Bento (4"); flavours chocolate, vanilla, ube, mango, red velvet; delivery to Cebu City, Mandaue and Lapu-Lapu; special prices through December 25, 2026: Bento from ₱150, 12 cupcakes ₱550, custom cakes from ₱1,399/₱1,999/₱3,399, Christmas cake ₱650 (regular ₱1,650); bouquet price on request; WhatsApp +63 947 438 2632;
 - links to the product, occasion and area pages, `/faq/`, and every live journal post, each with its meta description.
 
 Update it on each run.
@@ -154,7 +154,7 @@ Alongside Signature Marble, Bouquet Cake, Bento Cake and custom work, we offer a
 
 - **Signature Marble.** A 6-inch cake in smooth ivory buttercream with dusty-blue marbling, a shell border and a single rose. It is the centrepiece for a family Noche Buena table or a small reunion dinner. See it on our [custom cakes page](/custom-cakes-cebu/).
 - **Bouquet Cake.** Buttercream rosettes finished like a wrapped bouquet. It is the cake we suggest when it is a gift. More on the [bouquet cakes page](/bouquet-cakes-cebu/).
-- **Bento Cake.** A 4-inch cake with shells, a blush ribbon and one rose, for two people, a desk, or a small thank-you. See the [bento cakes page](/bento-cakes-cebu/). Launch price through January 15, 2027: ₱449 (regular price ₱599).
+- **Bento Cake.** A 4-inch cake with shells, a blush ribbon and one rose, for two people, a desk, or a small thank-you. See the [bento cakes page](/bento-cakes-cebu/). Special price from ₱150 through December 25, 2026.
 - **Christmas vintage cake.** A 6-inch seasonal cake for ₱650 until December 25, 2026 (regular price ₱1,650).
 
 Flavours are chocolate, vanilla, ube, mango and red velvet. Red velvet and chocolate tend to suit a festive table. Ube is the one a Cebuano lola may be happiest to see.
@@ -1257,15 +1257,17 @@ If you are comparing cake prices in Cebu, check the size, design and delivery se
 
 ## Current menu prices
 
-The following launch prices apply through **January 15, 2027 inclusive**. Regular prices apply from January 16. The live [cake menu and prices](/#pricing) should be checked before you order in case a promotion has changed.
+The special menu prices below apply through **December 25, 2026 inclusive**. Only the Christmas cake has a listed regular price after the special. The live [cake menu and prices](/#pricing) should be checked before you order in case a promotion has changed.
 
-| Cake | Launch price | Regular price after January 15, 2027 | Notes |
-|---|---:|---:|---|
-| Bento cake, 4 inch | ₱449 | ₱599 | Small cake for two generous slices or three modest slices after a meal |
-| Custom cake, 6 inch | Starting at ₱1,399 | Starting at ₱1,799 | Final price depends on the design |
-| Custom cake, 8 inch | Starting at ₱1,999 | Starting at ₱2,599 | Final price depends on the design |
-| Custom cake, 2 tier | Starting at ₱3,399 | Starting at ₱4,299 | Confirm size, design and date before ordering |
-| Bouquet Cake | Price on request | Price on request | Send the date and design for a quote |
+| Cake | Special price through December 25, 2026 | Notes |
+|---|---:|---|
+| Custom-design Bento cake | From ₱150 | Final price depends on size and finish |
+| 12 cupcakes | ₱550 | Ordered as a set |
+| Christmas cake, 6 inch | ₱650 (regular ₱1,650) | Confirm date availability |
+| Custom cake, 6 inch | Starting at ₱1,399 | Final price depends on the design |
+| Custom cake, 8 inch | Starting at ₱1,999 | Final price depends on the design |
+| Two-tier cake | Starting at ₱3,399 | Confirm size, design and date before ordering |
+| Bouquet Cake | Price on request | Send the date and design for a quote |
 
 A 6-inch or 8-inch cake is a starting size, not a promise that every design costs the starting price. Hand-piped details, a more complex reference or a larger cake can change the quote. The current [custom cake page](/custom-cakes-cebu/) explains the available sizes. If you need a small cake for two, compare the [Bento cake](/bento-cakes-cebu/) instead of comparing its price to a celebration-size cake.
 
@@ -1289,7 +1291,7 @@ Orders need at least three days' notice. Send the date and cake details through 
 
 ### What is the cheapest cake on the menu?
 
-During the launch promotion through January 15, 2027, the 4-inch Bento is ₱449 (regular price ₱599). It is a small cake for two generous or three modest slices, so choose a larger size if the cake is for a family table.
+Custom-design Bento cakes start at ₱150 through December 25, 2026. It is a small cake for two generous or three modest slices, so choose a larger size if the cake is for a family table.
 
 ### Is delivery included in the cake price?
 
@@ -1317,7 +1319,7 @@ Send the size, design reference, flavour, date and delivery address through the 
 
 ```html
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.thewhitecakes.com/journal/cake-prices-cebu.html#article","headline":"Cake Prices in Cebu: Sizes, Custom Designs, and Delivery","description":"See current cake prices in Cebu by size, learn what custom cake starting prices include, and how delivery charges and deposits are confirmed.","datePublished":"2026-11-18","dateModified":"2026-11-18","inLanguage":"en-PH","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.thewhitecakes.com/journal/cake-prices-cebu.html"},"url":"https://www.thewhitecakes.com/journal/cake-prices-cebu.html","image":{"@type":"ImageObject","url":"https://www.thewhitecakes.com/assets/signature-marble-cake-cebu.webp"},"author":{"@id":"https://www.thewhitecakes.com/#organization"},"publisher":{"@id":"https://www.thewhitecakes.com/#organization"},"keywords":"cake prices Cebu, cake price Cebu City, custom cake price Cebu, Bento cake price Cebu, cake delivery charge Cebu","spatialCoverage":{"@type":"Place","name":"Metro Cebu, Philippines"},"about":{"@type":"Thing","name":"cake prices in Cebu"},"isPartOf":{"@type":"Blog","@id":"https://www.thewhitecakes.com/journal/","name":"Journal - Notes from the bench","publisher":{"@id":"https://www.thewhitecakes.com/#organization"}}},{"@type":"FAQPage","@id":"https://www.thewhitecakes.com/journal/cake-prices-cebu.html#faq","mainEntity":[{"@type":"Question","name":"What is the cheapest cake on the menu?","acceptedAnswer":{"@type":"Answer","text":"During the launch promotion through January 15, 2027, the 4-inch Bento is ₱449 (regular price ₱599). It is a small cake for two generous or three modest slices, so choose a larger size if the cake is for a family table."}},{"@type":"Question","name":"Is delivery included in the cake price?","acceptedAnswer":{"@type":"Answer","text":"No flat delivery price is listed. We quote the charge for the full address and confirm it before the deposit."}},{"@type":"Question","name":"Why do custom cakes say “starting at”?","acceptedAnswer":{"@type":"Answer","text":"The final price depends on the design. The starting prices are for the listed sizes; White Cakes confirms the exact quote after reviewing the reference and date."}},{"@type":"Question","name":"How much deposit do I need?","acceptedAnswer":{"@type":"Answer","text":"A 50% deposit confirms the order after the final price and details are agreed."}},{"@type":"Question","name":"How early should I place an order?","acceptedAnswer":{"@type":"Answer","text":"At least three days before the date. A busy weekend, larger cake or more involved design may need earlier notice; ask as soon as you know the date."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.thewhitecakes.com/"},{"@type":"ListItem","position":2,"name":"Journal","item":"https://www.thewhitecakes.com/journal/"},{"@type":"ListItem","position":3,"name":"Cake Prices in Cebu: Sizes, Custom Designs, and Delivery","item":"https://www.thewhitecakes.com/journal/cake-prices-cebu.html"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://www.thewhitecakes.com/journal/cake-prices-cebu.html#article","headline":"Cake Prices in Cebu: Sizes, Custom Designs, and Delivery","description":"See current cake prices in Cebu by size, learn what custom cake starting prices include, and how delivery charges and deposits are confirmed.","datePublished":"2026-11-18","dateModified":"2026-11-18","inLanguage":"en-PH","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.thewhitecakes.com/journal/cake-prices-cebu.html"},"url":"https://www.thewhitecakes.com/journal/cake-prices-cebu.html","image":{"@type":"ImageObject","url":"https://www.thewhitecakes.com/assets/signature-marble-cake-cebu.webp"},"author":{"@id":"https://www.thewhitecakes.com/#organization"},"publisher":{"@id":"https://www.thewhitecakes.com/#organization"},"keywords":"cake prices Cebu, cake price Cebu City, custom cake price Cebu, Bento cake price Cebu, cake delivery charge Cebu","spatialCoverage":{"@type":"Place","name":"Metro Cebu, Philippines"},"about":{"@type":"Thing","name":"cake prices in Cebu"},"isPartOf":{"@type":"Blog","@id":"https://www.thewhitecakes.com/journal/","name":"Journal - Notes from the bench","publisher":{"@id":"https://www.thewhitecakes.com/#organization"}}},{"@type":"FAQPage","@id":"https://www.thewhitecakes.com/journal/cake-prices-cebu.html#faq","mainEntity":[{"@type":"Question","name":"What is the cheapest cake on the menu?","acceptedAnswer":{"@type":"Answer","text":"Custom-design Bento cakes start at ₱150 through December 25, 2026. It is a small cake for two generous or three modest slices, so choose a larger size if the cake is for a family table."}},{"@type":"Question","name":"Is delivery included in the cake price?","acceptedAnswer":{"@type":"Answer","text":"No flat delivery price is listed. We quote the charge for the full address and confirm it before the deposit."}},{"@type":"Question","name":"Why do custom cakes say “starting at”?","acceptedAnswer":{"@type":"Answer","text":"The final price depends on the design. The starting prices are for the listed sizes; White Cakes confirms the exact quote after reviewing the reference and date."}},{"@type":"Question","name":"How much deposit do I need?","acceptedAnswer":{"@type":"Answer","text":"A 50% deposit confirms the order after the final price and details are agreed."}},{"@type":"Question","name":"How early should I place an order?","acceptedAnswer":{"@type":"Answer","text":"At least three days before the date. A busy weekend, larger cake or more involved design may need earlier notice; ask as soon as you know the date."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.thewhitecakes.com/"},{"@type":"ListItem","position":2,"name":"Journal","item":"https://www.thewhitecakes.com/journal/"},{"@type":"ListItem","position":3,"name":"Cake Prices in Cebu: Sizes, Custom Designs, and Delivery","item":"https://www.thewhitecakes.com/journal/cake-prices-cebu.html"}]}]}
 </script>
 ```
 

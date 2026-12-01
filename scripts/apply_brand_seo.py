@@ -966,7 +966,7 @@ def write_about() -> None:
           <div><dt>Facebook</dt><dd><a data-fb href="{FB}" rel="noopener noreferrer">The White Cakes - Cebu</a></dd></div>
         </dl>
         <h2>How to order</h2>
-        <p>Use the <a href="/order/">order form</a> or message us on WhatsApp. Send the design, the flavour, the date, the words for the top, and whether you want arranged pickup or delivery. For delivery, include a full address, a landmark, and the name of the person who will meet the cake. Launch price — until January 15, 2027. The struck-through amount on the menu is the regular price from January 16, 2027. Bouquet cakes are price on request. A 50% deposit confirms the order.</p>
+        <p>Use the <a href="/order/">order form</a> or message us on WhatsApp. Send the design, the flavour, the date, the words for the top, and whether you want arranged pickup or delivery. For delivery, include a full address, a landmark, and the name of the person who will meet the cake. Special menu prices are valid through December 25, 2026. Bento starts at ₱150; 12 cupcakes cost ₱550; custom cakes start at ₱1,399 (6-inch), ₱1,999 (8-inch), and ₱3,399 (two-tier). The 6-inch Christmas cake is ₱650 through December 25 (regular ₱1,650). Bouquet cakes are price on request. A 50% deposit confirms the order.</p>
         <p>Read the <a href="/faq/">FAQ</a> for lead time, flavours, and delivery, or start from the <a href="/#collection">collection</a>.</p>
       </div>
     </article>
@@ -1164,17 +1164,16 @@ def write_llms() -> None:
 
 Hand-finished buttercream cakes, baked for a named date. Signature designs are Signature Marble (6-inch), Bouquet Cake, and Bento Cake (4-inch). Also custom celebration cakes, birthday cakes, anniversary and gift cakes, intimate wedding and engagement cakes, and corporate or office orders. Flavours are chocolate, vanilla, ube, mango, and red velvet.
 
-Launch prices in PHP are published until January 15, 2027 inclusive. The regular price is charged after that date. Custom designs are starting prices. Bouquet cakes are price on request. A 50% deposit confirms the order. This site does not list reviews or ratings.
+Special menu prices are valid through December 25, 2026. Custom cake amounts are starting prices; final price depends on the design. Bouquet cakes are price on request. A 50% deposit confirms the order. This site does not list reviews or ratings.
 
-## Launch prices (PHP)
+## Menu prices (PHP)
 
-Valid through January 15, 2027. Custom cake prices are starting prices; the final amount depends on the design.
-
-- Bento cake (4 inch): regular ₱599; launch ₱449
-- 6-inch custom cake: regular ₱1,799; starting at ₱1,399
-- 8-inch custom cake: regular ₱2,599; starting at ₱1,999
-- 2-tier custom cake: regular ₱4,299; starting at ₱3,399
-- Christmas vintage cake (6 inch): regular ₱1,650; Christmas special ₱650 through December 25, 2026
+- Custom-design Bento cake: from ₱150
+- 12 cupcakes: ₱550
+- Christmas cake (6 inch): ₱650 through December 25, 2026; regular ₱1,650
+- Custom cake (6 inch): from ₱1,399
+- Custom cake (8 inch): from ₱1,999
+- Two-tier cake: from ₱3,399
 - Bouquet cake: price on request
 
 ## How to order
