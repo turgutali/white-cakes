@@ -4,24 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Design &amp; Order Your Cake | The White Cakes - Cebu</title>
-  <meta name="description" content="Design your cake on mobile: pick Marble, Bouquet, or Bento, see it on screen, then send your order to White Cakes Cebu. At least three days' notice.">
+  <meta name="description" content="Choose your cake, date and delivery details, then send your request to White Cakes Cebu on WhatsApp or Messenger.">
   <link rel="canonical" href="https://www.thewhitecakes.com/order/">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Design &amp; Order Your Cake | The White Cakes - Cebu">
   <meta property="og:url" content="https://www.thewhitecakes.com/order/">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="../css/styles.css?v=20261129-mobile-studio-v13">
-  <link rel="stylesheet" href="../css/order-wizard.css?v=20261129-mobile-studio-v13">
+  <link rel="stylesheet" href="../css/styles.css?v=20261203-order-contact-v1">
+  <link rel="stylesheet" href="../css/order-wizard.css?v=20261203-order-contact-v1">
   <meta property="og:site_name" content="The White Cakes - Cebu">
   <meta property="og:locale" content="en_PH">
-  <meta property="og:description" content="Design your cake on mobile: pick Marble, Bouquet, or Bento, see it on screen, then send your order to White Cakes Cebu. At least three days&#x27; notice.">
+  <meta property="og:description" content="Choose your cake, date and delivery details, then send your request to White Cakes Cebu on WhatsApp or Messenger.">
   <meta property="og:image" content="https://www.thewhitecakes.com/assets/og.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="An ivory marble cake by The White Cakes - Cebu">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Design &amp; Order Your Cake | The White Cakes - Cebu">
-  <meta name="twitter:description" content="Design your cake on mobile: pick Marble, Bouquet, or Bento, see it on screen, then send your order to White Cakes Cebu. At least three days&#x27; notice.">
+  <meta name="twitter:description" content="Choose your cake, date and delivery details, then send your request to White Cakes Cebu on WhatsApp or Messenger.">
   <meta name="twitter:image" content="https://www.thewhitecakes.com/assets/og.webp">
   <meta name="twitter:image:alt" content="An ivory marble cake by The White Cakes - Cebu">
   <script type="application/ld+json">
@@ -140,6 +140,7 @@
           <input type="hidden" name="date" value="">
           <input type="hidden" name="name" value="">
           <input type="hidden" name="phone" value="">
+          <input type="hidden" name="contact_method" value="WhatsApp">
           <input type="hidden" name="email" value="">
           <input type="hidden" name="fulfillment" value="pickup">
           <input type="hidden" name="address" value="">
@@ -250,13 +251,22 @@
               <input id="wizard-name" type="text" autocomplete="name" required>
             </div>
             <div class="wizard-field">
-              <label for="wizard-phone">Mobile / WhatsApp</label>
-              <input id="wizard-phone" type="tel" inputmode="tel" autocomplete="tel" required>
+              <label for="wizard-phone">Mobile number</label>
+              <input id="wizard-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +63 9XX XXX XXXX" required aria-describedby="wizard-phone-hint">
+              <p class="hint-inline" id="wizard-phone-hint">We’ll use this number to confirm your date and order details.</p>
             </div>
             <div class="wizard-field">
               <label for="wizard-email">Email <span class="opt">(optional)</span></label>
               <input id="wizard-email" type="email" autocomplete="email">
             </div>
+            <fieldset class="fulfill contact-channel">
+              <legend>Where should we continue?</legend>
+              <div class="fulfill-options pick-row">
+                <label class="pick-btn is-selected"><input type="radio" name="contact_channel_pick" value="WhatsApp" checked> WhatsApp</label>
+                <label class="pick-btn"><input type="radio" name="contact_channel_pick" value="Messenger"> Messenger</label>
+              </div>
+              <p class="hint-inline">Your order details will be saved with us, then opened as a ready-to-send message. You’ll tap Send in the app.</p>
+            </fieldset>
             <fieldset class="fulfill">
               <legend>Pickup or delivery</legend>
               <div class="fulfill-options pick-row">
@@ -266,20 +276,29 @@
             </fieldset>
             <div class="wizard-field" id="wizard-address-field" hidden>
               <label for="wizard-address">Delivery address</label>
-              <textarea id="wizard-address" rows="3" autocomplete="street-address"></textarea>
+              <textarea id="wizard-address" rows="3" maxlength="500" autocomplete="street-address"></textarea>
             </div>
             <div class="wizard-field">
               <label for="wizard-notes">Notes</label>
-              <textarea id="wizard-notes" rows="3"></textarea>
+              <textarea id="wizard-notes" rows="3" maxlength="500"></textarea>
             </div>
           </section>
 
-          <p class="whatsapp-photo-note">Sending via WhatsApp? Attach your reference photo in the chat; it can’t be sent automatically.</p>
+          <p class="whatsapp-photo-note">If you added a reference photo, attach it in your WhatsApp or Messenger chat too.</p>
           <p class="form-privacy-note">When you send this request, your contact and order details and any optional inspiration photo are processed through Formspree so we can reply and manage the order. If the optional accounting handoff is enabled, selected contact, delivery and cake-request details are also copied to a restricted staff Google Sheets workbook for review and order management; a request is not a confirmed order. Read our <a href="/privacy/">Privacy Notice</a> and <a href="/ordering/">Ordering &amp; Delivery terms</a>.</p>
           <div class="wizard-actions">
             <button type="button" class="btn btn-quiet" id="wizard-back" hidden>Back</button>
             <button type="button" class="btn" id="wizard-next">Continue</button>
-            <a class="btn btn-quiet" id="wizard-whatsapp" href="https://wa.me/639474382632" rel="noopener noreferrer">WhatsApp</a>
+            <p class="order-channel-note" id="order-channel-note" aria-live="polite">Your order summary will be ready in WhatsApp.</p>
+          </div>
+          <div class="order-handoff" id="order-handoff" hidden>
+            <p id="order-handoff-status" role="status" aria-live="polite"></p>
+            <a class="btn" id="order-handoff-link" href="https://wa.me/639474382632" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+            <div class="messenger-fallback" id="messenger-fallback" hidden>
+              <label for="messenger-order-copy">Copy this order summary into Messenger</label>
+              <textarea id="messenger-order-copy" rows="9" readonly></textarea>
+              <button type="button" class="btn btn-quiet" id="messenger-copy">Copy order summary</button>
+            </div>
           </div>
         </form>
       </div>
@@ -303,8 +322,8 @@
     <a href="/order/">Order</a>
     <a data-wa href="https://wa.me/639474382632" rel="noopener noreferrer">WhatsApp</a>
   </nav>
-  <script src="../js/main.js?v=20261129-mobile-studio-v13" defer></script>
-  <script src="../js/order-wizard.js?v=20261129-mobile-studio-v13" defer></script>
+  <script src="../js/main.js?v=20261203-order-contact-v1" defer></script>
+  <script src="../js/order-wizard.js?v=20261203-order-contact-v1" defer></script>
   <script src="/js/analytics-consent.js" defer></script>
 </body>
 </html>

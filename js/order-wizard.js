@@ -1,6 +1,7 @@
 /* Mobile order wizard + live cake preview — White Cakes */
 (function () {
   const WA_BASE = "https://wa.me/639474382632?text=";
+  const MESSENGER_URL = "https://m.me/61596567450476";
   const FORM_URL = "https://formspree.io/f/xjywgqvq";
 
   const CAKES = {
@@ -77,6 +78,7 @@
     name: "",
     phone: "",
     email: "",
+    contactMethod: "WhatsApp",
     fulfillment: "pickup",
     address: "",
     notes: "",
@@ -111,7 +113,13 @@
   const form = document.getElementById("order-wizard-form");
   const btnBack = document.getElementById("wizard-back");
   const btnNext = document.getElementById("wizard-next");
-  const btnWa = document.getElementById("wizard-whatsapp");
+  const channelNote = document.getElementById("order-channel-note");
+  const handoff = document.getElementById("order-handoff");
+  const handoffStatus = document.getElementById("order-handoff-status");
+  const handoffLink = document.getElementById("order-handoff-link");
+  const messengerFallback = document.getElementById("messenger-fallback");
+  const messengerCopy = document.getElementById("messenger-order-copy");
+  const messengerCopyButton = document.getElementById("messenger-copy");
   const stepPanels = root.querySelectorAll("[data-step-panel]");
   const photoInput = document.getElementById("wizard-photo");
   const descriptionInput = document.getElementById("wizard-design-description");
@@ -163,8 +171,9 @@
       state.name ? "Name: " + state.name : "",
       state.phone ? "Phone: " + state.phone : "",
       state.email ? "Email: " + state.email : "",
-      photoInput && photoInput.files.length ? "Reference photo: I will attach it here." : "",
+      photoInput && photoInput.files.length ? "Reference photo: uploaded with my website request; I can attach it here too." : "",
       state.notes ? "Notes: " + state.notes : "",
+      "Please confirm availability and the final price before payment.",
     ].filter(Boolean);
     return lines.join("\n");
   }
@@ -311,9 +320,10 @@
     updateProgress();
     if (stepCount) stepCount.textContent = "Step " + state.step + " of 5 · " + stepNames[state.step - 1];
     btnBack.hidden = state.step === 1;
-    btnNext.textContent = state.step === 5 ? "Send order" : "Continue";
+    btnNext.textContent = state.step === 5 ? "Send request via " + state.contactMethod : "Continue";
     btnNext.type = "button";
-    if (btnWa) btnWa.hidden = state.step !== 5;
+    if (channelNote) channelNote.hidden = state.step !== 5;
+    if (handoff) handoff.hidden = true;
     root.setAttribute("data-step", String(state.step));
     if (state.step === 5) updateReview();
     updateIsland();
@@ -365,13 +375,17 @@
     set("date", state.date);
     set("name", state.name);
     set("phone", state.phone);
+    set("contact_method", state.contactMethod);
     set("email", state.email);
     set("fulfillment", state.fulfillment);
     set("address", state.fulfillment === "delivery" ? state.address : "");
     set("notes", state.notes);
     set("icing_color", state.icing);
     set("decoration_color", state.accent);
-    if (btnWa) btnWa.href = WA_BASE + encodeURIComponent(summaryText());
+    if (channelNote) channelNote.textContent = state.contactMethod === "Messenger"
+      ? "Your order details will be copied, then Messenger will open. Paste the message and tap Send."
+      : "Your order summary will be ready in WhatsApp. Tap Send there to submit it.";
+    btnNext.textContent = state.step === 5 ? "Send request via " + state.contactMethod : "Continue";
     if (state.step === 5) updateReview();
   }
 
@@ -513,6 +527,16 @@
     });
   }
 
+  root.querySelectorAll('[name="contact_channel_pick"]').forEach(function (radio) {
+    radio.addEventListener("change", function () {
+      state.contactMethod = radio.value;
+      root.querySelectorAll('[name="contact_channel_pick"]').forEach(function (item) {
+        item.closest("label").classList.toggle("is-selected", item.checked);
+      });
+      syncFormFields();
+    });
+  });
+
   root.querySelectorAll('[name="fulfillment_pick"]').forEach(function (radio) {
     radio.addEventListener("change", function () {
       state.fulfillment = radio.value;
@@ -593,13 +617,24 @@
   }
   descriptionInput.addEventListener("input", updateBrief);
   photoInput.addEventListener("change", updateBrief);
-  btnWa.addEventListener("click", function (event) {
-    if (!hasDesignBrief()) {
-      event.preventDefault();
-      setStep(4);
-      showBriefError();
-    }
-  });
+
+  if (messengerCopyButton && messengerCopy) {
+    messengerCopyButton.addEventListener("click", function () {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        messengerCopy.focus();
+        messengerCopy.select();
+        handoffStatus.textContent = "Select the copied text, then choose Copy from your device menu.";
+        return;
+      }
+      navigator.clipboard.writeText(messengerCopy.value).then(function () {
+        handoffStatus.textContent = "Order summary copied. Paste it into Messenger and tap Send.";
+      }).catch(function () {
+        messengerCopy.focus();
+        messengerCopy.select();
+        handoffStatus.textContent = "Select the text, then choose Copy from your device menu.";
+      });
+    });
+  }
 
   let sending = false;
   form.addEventListener("submit", function (ev) {
@@ -636,8 +671,23 @@
     updateProgress();
     btnBack.disabled = true;
     btnNext.disabled = true;
-    btnNext.textContent = "Sending…";
+    btnNext.textContent = "Saving your request…";
     status.textContent = "";
+    const message = summaryText();
+    const isMessenger = state.contactMethod === "Messenger";
+    const handoffUrl = isMessenger ? MESSENGER_URL : WA_BASE + encodeURIComponent(message);
+    const handoffWindow = window.open("about:blank", "_blank");
+    let copyPromise = Promise.resolve(false);
+    if (isMessenger && navigator.clipboard && navigator.clipboard.writeText) {
+      copyPromise = navigator.clipboard.writeText(message).then(function () { return true; }).catch(function () { return false; });
+    }
+    handoffLink.href = handoffUrl;
+    handoffLink.textContent = isMessenger ? "Open Messenger" : "Open WhatsApp";
+    handoffLink.hidden = false;
+    if (messengerFallback) {
+      messengerFallback.hidden = !isMessenger;
+      messengerCopy.value = message;
+    }
     fetch(FORM_URL, {
       method: "POST",
       body: new FormData(form),
@@ -645,9 +695,20 @@
     })
       .then(function (res) {
         if (!res.ok) throw new Error("fail");
+        return copyPromise;
+      })
+      .then(function (copied) {
         status.className = "form-status is-ok";
-        status.textContent = "Thank you — we'll confirm within 24 hours.";
+        status.textContent = isMessenger
+          ? "Your request is saved. " + (copied ? "The order summary is copied — paste it into Messenger and tap Send." : "Copy the order summary below, then paste it into Messenger and tap Send.")
+          : "Your request is saved. WhatsApp is ready with your details — tap Send there to finish. We’ll confirm availability and price within 24 hours.";
+        handoffStatus.textContent = isMessenger
+          ? (copied ? "Order summary copied. Paste it into Messenger and tap Send." : "Copy the order summary below, then paste it into Messenger and tap Send.")
+          : "WhatsApp is ready with your order details. Tap Send in WhatsApp to finish.";
+        handoff.hidden = false;
+        if (isMessenger && messengerFallback) messengerFallback.hidden = copied;
         form.classList.add("is-sent");
+        if (handoffWindow && !handoffWindow.closed) handoffWindow.location.href = handoffUrl;
         status.focus();
       })
       .catch(function () {
@@ -655,9 +716,15 @@
         updateProgress();
         btnBack.disabled = false;
         btnNext.disabled = false;
-        btnNext.textContent = "Send order";
+        btnNext.textContent = "Send request via " + state.contactMethod;
         status.className = "form-status is-error";
-        status.textContent = "Couldn't send — try again or use WhatsApp.";
+        status.textContent = "We couldn’t save the request automatically. Your message is still ready below — send it in " + state.contactMethod + ".";
+        handoffStatus.textContent = isMessenger
+          ? "Copy the order summary below, paste it into Messenger, and tap Send."
+          : "WhatsApp is ready with your order details. Tap Send in WhatsApp to finish.";
+        handoff.hidden = false;
+        if (isMessenger && messengerFallback) messengerFallback.hidden = false;
+        if (handoffWindow && !handoffWindow.closed) handoffWindow.location.href = handoffUrl;
       });
   });
 
