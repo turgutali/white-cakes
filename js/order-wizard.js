@@ -676,7 +676,8 @@
     const message = summaryText();
     const isMessenger = state.contactMethod === "Messenger";
     const handoffUrl = isMessenger ? MESSENGER_URL : WA_BASE + encodeURIComponent(message);
-    const handoffWindow = window.open("about:blank", "_blank");
+    const requestController = new AbortController();
+    const requestTimeout = window.setTimeout(function () { requestController.abort(); }, 12000);
     let copyPromise = Promise.resolve(false);
     if (isMessenger && navigator.clipboard && navigator.clipboard.writeText) {
       copyPromise = navigator.clipboard.writeText(message).then(function () { return true; }).catch(function () { return false; });
@@ -692,6 +693,7 @@
       method: "POST",
       body: new FormData(form),
       headers: { Accept: "application/json" },
+      signal: requestController.signal,
     })
       .then(function (res) {
         if (!res.ok) throw new Error("fail");
@@ -708,8 +710,8 @@
         handoff.hidden = false;
         if (isMessenger && messengerFallback) messengerFallback.hidden = copied;
         form.classList.add("is-sent");
-        if (handoffWindow && !handoffWindow.closed) handoffWindow.location.href = handoffUrl;
         status.focus();
+        if (!isMessenger || copied) window.location.assign(handoffUrl);
       })
       .catch(function () {
         sending = false;
@@ -724,8 +726,8 @@
           : "WhatsApp is ready with your order details. Tap Send in WhatsApp to finish.";
         handoff.hidden = false;
         if (isMessenger && messengerFallback) messengerFallback.hidden = false;
-        if (handoffWindow && !handoffWindow.closed) handoffWindow.location.href = handoffUrl;
-      });
+      })
+      .finally(function () { window.clearTimeout(requestTimeout); });
   });
 
   const params = new URLSearchParams(window.location.search);
