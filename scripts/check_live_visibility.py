@@ -150,6 +150,14 @@ try:
 except Exception as error:
     record(False, f"legacy 404 redirect {legacy}", str(error))
 
+faq_legacy = BASE + "/faq/index.html"
+faq_destination = BASE + "/faq/"
+try:
+    status, final, content_type, _, _, redirects, elapsed = get(faq_legacy, AGENTS["standard browser-like GET"])
+    record(status == 200 and final == faq_destination and redirects == 1, f"FAQ canonical redirect {faq_legacy}", f"HTTP {status}; final={final}; redirects={redirects}; {elapsed:.0f} ms; {content_type}")
+except Exception as error:
+    record(False, f"FAQ canonical redirect {faq_legacy}", str(error))
+
 
 for path in ("/robots.txt", "/sitemap.xml", "/llms.txt"):
     url = BASE + path

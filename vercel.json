@@ -12,6 +12,11 @@
       "permanent": true
     },
     {
+      "source": "/faq/index.html",
+      "destination": "/faq/",
+      "permanent": true
+    },
+    {
       "source": "/how-to-brief-a-custom-cake-cebu/",
       "destination": "/journal/how-to-brief-a-custom-cake-cebu.html",
       "permanent": true

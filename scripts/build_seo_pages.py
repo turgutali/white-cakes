@@ -46,7 +46,7 @@ def header(rel: str = "..") -> str:
           <a href="{rel}/index.html#collection">Collection</a>
           <a href="{rel}/index.html#occasions">Occasions</a>
           <a href="{rel}/journal/index.html">Journal</a>
-          <a href="{rel}/faq/index.html">FAQ</a>
+          <a href="{rel}/faq/">FAQ</a>
           <a href="{rel}/index.html#delivery">Delivery</a>
           <a href="{rel}/index.html#how">How to order</a>
         </nav>
@@ -68,7 +68,7 @@ def footer(rel: str = "..") -> str:
           <li><a data-wa href="https://wa.me/639474382632" rel="noopener noreferrer">WhatsApp <span data-wa-label>+63 947 438 2632</span></a></li>
           <li><a data-ig href="https://www.instagram.com/thewhitecakescebu/" rel="noopener noreferrer">Instagram</a></li>
           <li><a data-fb href="{FB}" rel="noopener noreferrer">Facebook</a></li>
-          <li><a href="{rel}/faq/index.html">FAQ</a></li>
+          <li><a href="{rel}/faq/">FAQ</a></li>
           <li><a href="{rel}/journal/index.html">Journal</a></li>
         </ul>
         <p class="loc">Cebu City · Mandaue · Lapu-Lapu</p>
