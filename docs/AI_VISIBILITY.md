@@ -194,7 +194,18 @@ Then inspect the production alias and recheck `/about/`, `/bento-cakes-cebu/`, a
 
 The homepage, About, FAQ, and `/ordering/` now show local copies of the GoTyme Bank, GCash, Maya, and PayPal logos beside the accepted payment-method text. Existing owner-confirmed bank transfer availability remains in the text. Images are stored in `assets/payment-partners/`; source URLs and brand-use clarification are recorded in its README. The presentation identifies payment services and does not state that the bakery is sponsored or formally partnered with the brands.
 
-Production deployment and live asset/page checks will be recorded here after the release. Simulated crawler traffic is not verified crawler traffic.
+The app release is production deployment `dpl_J9uZzp2kMX1rHLpgexX1zgnzozFF` (`READY`), with both production host aliases active. Before the release, pages named GCash, bank transfer, and PayPal in text only; GoTyme Bank and Maya were absent and no payment logos were shown. After the release, Brave rendered all four marks on `/ordering/`, and raw no-JavaScript GETs returned all four logo references in the page source:
+
+| Requested URL | Final URL | HTTP / redirects | Response time | Content type / indexability | Result |
+| --- | --- | --- | --- | --- | --- |
+| `/` | `https://www.thewhitecakes.com/` | 200 / 0 | 951 ms | `text/html`; indexable | Four payment names and all four logo references present |
+| `/about/` | `https://www.thewhitecakes.com/about/` | 200 / 0 | 737 ms | `text/html`; `index, follow` | Four payment names and all four logo references present |
+| `/ordering/` | `https://www.thewhitecakes.com/ordering/` | 200 / 0 | 685 ms | `text/html`; default indexable | Four payment names and all four logo references present |
+| `/faq/` | `https://www.thewhitecakes.com/faq/` | 200 / 0 | 428 ms | `text/html`; `index, follow` | Four payment names and all four logo references present; logos appear in the payment answer |
+
+All four local assets also returned HTTP 200: GoTyme SVG (`image/svg+xml`, 4,685 bytes, 464 ms), GCash PNG (`image/png`, 13,382 bytes, 557 ms), Maya SVG (`image/svg+xml`, 4,992 bytes, 435 ms), and PayPal PNG (`image/png`, 35,963 bytes, 535 ms). The live visibility checker passed with 0 failed checks. Its Googlebot, Bingbot, and OAI-SearchBot checks are simulated User-Agent requests, not confirmed visits. No challenge evidence was found, and the existing JSON-LD syntax checks passed. The SVGs parse as XML. Response times are single observations and can vary.
+
+The site was tested in a standard visual browser and with raw HTTP GETs that do not execute JavaScript. Actual payment transactions were not made. Authenticated crawler logs and external AI retrieval remain NOT VERIFIED.
 
 ## Homepage, ordering, and delivery update (2026-12-03)
 
