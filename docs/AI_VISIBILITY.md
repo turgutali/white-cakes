@@ -190,6 +190,12 @@ Then inspect the production alias and recheck `/about/`, `/bento-cakes-cebu/`, a
 4. Add owner-selected alert delivery for failed production checks and document who receives it.
 5. Reassess page coverage and customer value using actual search query and conversion data before expanding content further.
 
+## Payment partner marks update (2026-12-03)
+
+The homepage, About, FAQ, and `/ordering/` now show local copies of the GoTyme Bank, GCash, Maya, and PayPal logos beside the accepted payment-method text. Existing owner-confirmed bank transfer availability remains in the text. Images are stored in `assets/payment-partners/`; source URLs and brand-use clarification are recorded in its README. The presentation identifies payment services and does not state that the bakery is sponsored or formally partnered with the brands.
+
+Production deployment and live asset/page checks will be recorded here after the release. Simulated crawler traffic is not verified crawler traffic.
+
 ## Homepage, ordering, and delivery update (2026-12-03)
 
 ### Changes included
