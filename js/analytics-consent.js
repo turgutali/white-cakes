@@ -4,9 +4,9 @@
   var ID = "G-G780Z21WJJ";
   var memoryChoice = null;
   var copy = {
-    en: ["Your privacy choices", "Optional analytics show us which pages and order steps are useful. We never send your form details.", "Allow analytics", "Reject analytics", "Privacy notice", "Cookie preferences"],
-    tl: ["Mga pagpipilian sa privacy", "Ipinapakita ng opsyonal na analytics kung aling mga page at hakbang ng order ang kapaki-pakinabang. Hindi ipinapadala ang mga detalye ng iyong form.", "Payagan ang analytics", "Tanggihan", "Paunawa sa privacy", "Mga pagpipilian sa cookie"],
-    ceb: ["Mga kapilian sa privacy", "Makatabang ang opsyonal nga analytics nga mahibaloan kon unsang mga panid ug lakang sa order ang mapuslanon. Dili ipadala ang detalye sa imong form.", "Tugoti ang analytics", "Ayaw tugoti", "Pahibalo sa privacy", "Mga kapilian sa cookie"]
+    en: ["Your privacy choices", "Optional analytics help us improve the site. Order form details are never sent.", "Allow analytics", "Reject analytics", "Privacy notice", "Cookie preferences"],
+    tl: ["Mga pagpipilian sa privacy", "Tumutulong ang opsyonal na analytics na mapahusay ang site. Hindi ipinapadala ang detalye ng order form.", "Payagan ang analytics", "Tanggihan", "Paunawa sa privacy", "Mga pagpipilian sa cookie"],
+    ceb: ["Mga kapilian sa privacy", "Makatabang ang opsyonal nga analytics sa pagpaayo sa site. Dili ipadala ang detalye sa order form.", "Tugoti ang analytics", "Ayaw tugoti", "Pahibalo sa privacy", "Mga kapilian sa cookie"]
   };
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }

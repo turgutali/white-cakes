@@ -9,7 +9,8 @@ const SITE = {
   formUrl: "https://formspree.io/f/xjywgqvq",
   email: "info@thewhitecakes.com",
   instagram: "https://www.instagram.com/thewhitecakescebu/",
-  facebook: "https://www.facebook.com/profile.php?id=61596567450476"
+  facebook: "https://www.facebook.com/thewhitecakes/",
+  messenger: "https://m.me/thewhitecakes"
 };
 
 (function () {
@@ -34,16 +35,20 @@ const SITE = {
     link.href = SITE.facebook;
   });
 
+  document.querySelectorAll("[data-messenger]").forEach(function (link) {
+    link.href = SITE.messenger;
+  });
+
   const footerLinks = document.querySelector(".site-footer .footer-links");
   if (footerLinks) {
     const footerInner = footerLinks.closest(".section-inner");
     if (footerInner && !footerInner.querySelector(".footer-invite")) {
       const language = document.documentElement.lang.toLowerCase();
       const copy = language.startsWith("ceb")
-        ? { label: "PARA SA IMONG SELEBRASYON", title: "Maghimo ta og cake nga espesyal.", text: "Ipaambit ang petsa ug ideya; tabangan ka namo sa detalye.", order: "Mag-order og cake", chat: "WhatsApp" }
+        ? { label: "PARA SA IMONG SELEBRASYON", title: "Maghimo ta og cake nga espesyal.", text: "Ipaambit ang petsa ug ideya; tabangan ka namo sa detalye.", order: "Mag-order og cake", chat: "WhatsApp", messenger: "Messenger" }
         : language.startsWith("tl") || language.startsWith("fil")
-          ? { label: "PARA SA SELEBRASYON MO", title: "Gawin nating espesyal ang cake mo.", text: "Ibahagi ang petsa at ideya para maayos natin ang detalye.", order: "Mag-order ng cake", chat: "WhatsApp" }
-          : { label: "MADE FOR YOUR MOMENTS", title: "Let’s make the cake part lovely.", text: "Share your date and idea; we’ll help shape the details.", order: "Plan your cake", chat: "Chat on WhatsApp" };
+          ? { label: "PARA SA SELEBRASYON MO", title: "Gawin nating espesyal ang cake mo.", text: "Ibahagi ang petsa at ideya para maayos natin ang detalye.", order: "Mag-order ng cake", chat: "WhatsApp", messenger: "Messenger" }
+        : { label: "MADE FOR YOUR MOMENTS", title: "Let’s make the cake part lovely.", text: "Share your date and idea; we’ll help shape the details.", order: "Plan your cake", chat: "Chat on WhatsApp", messenger: "Messenger" };
       const invite = document.createElement("section");
       invite.className = "footer-invite";
       invite.setAttribute("aria-label", copy.label);
@@ -66,12 +71,18 @@ const SITE = {
       chat.href = SITE.whatsappOrderUrl;
       chat.textContent = copy.chat;
       chat.rel = "noopener noreferrer";
-      actions.append(order, chat);
+      const messenger = document.createElement("a");
+      messenger.className = "footer-invite-chat";
+      messenger.href = SITE.messenger;
+      messenger.textContent = copy.messenger || "Messenger";
+      messenger.rel = "noopener noreferrer";
+      actions.append(order, chat, messenger);
       invite.append(label, title, text, actions);
       footerInner.insertBefore(invite, footerLinks);
     }
     [
       { key: "wa", href: SITE.whatsappUrl, label: "WhatsApp · " + SITE.whatsappDisplay },
+      { key: "messenger", href: SITE.messenger, label: "Messenger" },
       { key: "fb", href: SITE.facebook, label: "Facebook" },
       { key: "ig", href: SITE.instagram, label: "Instagram" }
     ].forEach(function (item) {

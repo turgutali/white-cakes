@@ -189,3 +189,29 @@ Then inspect the production alias and recheck `/about/`, `/bento-cakes-cebu/`, a
 3. Add formal schema validation and representative page content/price consistency checks to the daily smoke job.
 4. Add owner-selected alert delivery for failed production checks and document who receives it.
 5. Reassess page coverage and customer value using actual search query and conversion data before expanding content further.
+
+## Homepage, ordering, and delivery update (2026-12-03)
+
+### Changes included
+
+- Added a prominent, linked Christmas cake feature to the homepage with the owner-confirmed ₱650 price through Dec 25, Noche Buena ask-by date (Dec 21), and Media Noche ask-by date (Dec 28). The note says holiday orders remain subject to availability and the three-day minimum.
+- Listed the owner-confirmed payment methods—GCash, bank transfer, and PayPal—on the homepage, About, FAQ, and `/ordering/`. The copy says payment instructions follow agreement on the date, design, and written total; the 50% deposit confirms the order.
+- Aligned the Signature Marble card with the Dec 25 price window and clarified the Bento card's ₱150 / ₱159 schedule. The image choice for Bouquet now uses the existing ivory and blush studio photo. Marble/Bento framing and the compact price card layout were adjusted.
+- Added Talisay and Consolacion to visible delivery coverage descriptions, with explicit live courier app acceptance conditions, and to the homepage Organization `areaServed` data.
+- Replaced Facebook's numeric profile URL with the vanity URL and added Messenger actions beside WhatsApp.
+- Added Prices and About links to the `/ordering/` primary navigation and reduced the consent banner footprint, including on small screens above the sticky action dock.
+- No customer testimonials or ratings were invented. Independent customer reviews remain unverified and are not presented as evidence.
+
+### Verification status
+
+Before deployment, the production homepage and `/ordering/` each returned HTTP 200 and HTML, but the homepage had no Christmas feature and neither page contained the accepted payment methods. Local JSON-LD blocks parsed on the modified homepage (4 blocks), About (2), and FAQ (2); `/ordering/` has no JSON-LD. `git diff --check` passed. These are source checks only. Production outcome, browser rendering, external retrieval, deployment ID, response timings, and after-change results must be recorded here after deployment; simulated crawler headers are not verified bot traffic.
+
+### Rollback
+
+The production deployment immediately before this release was `dpl_DdgTpLBH2Lz1U3iHiJAwCFTZXpCX` (`white-cakes-1c8let2wu-whitecake.vercel.app`). Restore it with:
+
+```sh
+vercel promote dpl_DdgTpLBH2Lz1U3iHiJAwCFTZXpCX --scope whitecake --yes
+```
+
+Then inspect `www.thewhitecakes.com` and recheck `/`, `/ordering/`, and `/about/`. This returns the prior complete deployment but leaves the new Git commit on `main`. To preserve unrelated later deployments, deploy the last desired source commit and promote that deployment instead. No untracked owner files are part of this release.
