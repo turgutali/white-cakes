@@ -196,7 +196,7 @@ Then inspect the production alias and recheck `/about/`, `/bento-cakes-cebu/`, a
 
 - Added a prominent, linked Christmas cake feature to the homepage with the owner-confirmed ₱650 price through Dec 25, Noche Buena ask-by date (Dec 21), and Media Noche ask-by date (Dec 28). The note says holiday orders remain subject to availability and the three-day minimum.
 - Listed the owner-confirmed payment methods—GCash, bank transfer, and PayPal—on the homepage, About, FAQ, and `/ordering/`. The copy says payment instructions follow agreement on the date, design, and written total; the 50% deposit confirms the order.
-- Aligned the Signature Marble card with the Dec 25 price window and clarified the Bento card's ₱150 / ₱159 schedule. The image choice for Bouquet now uses the existing ivory and blush studio photo. Marble/Bento framing and the compact price card layout were adjusted.
+- Aligned the Signature Marble card with the Dec 25 price window and clarified the Bento card's ₱150 / ₱159 schedule. The Bouquet card now uses the existing ivory cake with dusty-rose piped flowers. Marble/Bento framing and the compact price card layout were adjusted.
 - Added Talisay and Consolacion to visible delivery coverage descriptions, with explicit live courier app acceptance conditions, and to the homepage Organization `areaServed` data.
 - Replaced Facebook's numeric profile URL with the vanity URL and added Messenger actions beside WhatsApp.
 - Added Prices and About links to the `/ordering/` primary navigation and reduced the consent banner footprint, including on small screens above the sticky action dock.
