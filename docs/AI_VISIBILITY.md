@@ -1,9 +1,9 @@
 # AI and search visibility implementation report
 
-**Last verified:** 2026-12-03 (UTC)  
-**Production host:** <https://www.thewhitecakes.com>  
-**Production deployment:** `dpl_9LdNCKt6z4R2YrK7JdUYATV8TqWT` (`white-cakes-8zrbxoj13-whitecake.vercel.app`)  
-**Source commit:** `874de2a` (`Add baseline security response headers`)
+**Last verified:** 2026-12-03 (UTC)
+**Production host:** <https://www.thewhitecakes.com>
+**Production deployment:** `dpl_CzXdzdJ6vjwAXTmvDwD1FzSdhadH` (`white-cakes-5hmt1a9rq-whitecake.vercel.app`)
+**Source commit:** `4f18869659c4bd5f90ee7f4c1410fbb80c784428` (`Document AI visibility and add live smoke checks`)
 
 ## Executive summary
 
@@ -23,12 +23,12 @@ The confirmed infrastructure issue was that production had HSTS but lacked four 
 | Google/Bing rich-result eligibility and external structured-data validation | NOT VERIFIED | JSON syntax was parsed locally. Google Rich Results Test and other schema eligibility tools were not run. |
 | Production security response headers | FIXED | Four missing headers were added and then observed on HTML, sitemap, robots, and llms responses. HSTS was already present. |
 | Search Console/Bing submission state for the current sitemap | OWNER ACTION REQUIRED | The latest documented Google sitemap submission is historical (197 discovered URLs on 2026-11-19); the repository sitemap now has 344 URLs. Current Search Console and Bing reports were not available. |
-| Automated smoke check has run in hosted GitHub Actions | NOT VERIFIED | Workflow was added; its first hosted scheduled/manual run must be confirmed in GitHub Actions. The checker passed from this workspace. |
+| Automated smoke check has run in hosted GitHub Actions | PASS | GitHub Actions run `47006325237` completed successfully for source commit `4f18869659c4bd5f90ee7f4c1410fbb80c784428`; local production smoke also passed with zero failures. |
 
 ## Confirmed root causes and evidence
 
 1. **Missing security response headers.** Before the change, live homepage and Bento responses returned `Strict-Transport-Security: max-age=63072000` but did not return `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, or `Permissions-Policy`. `vercel.json` had only redirect rules. The four headers were added under a catch-all Vercel header rule and are now present on production responses. This was an infrastructure hardening gap; it is not evidence of a search visibility cause.
-2. **The production alias did not follow the Git push automatically.** GitHub reported a successful Vercel check, but `vercel inspect www.thewhitecakes.com` still pointed to the previous production deployment. The authenticated CLI deployed the committed archive and explicitly promoted it. The alias then resolved to the new deployment, and the new headers were observed on the live domain.
+2. **The first Git push did not move the production alias.** GitHub reported a successful Vercel check, but `vercel inspect www.thewhitecakes.com` still pointed to the previous production deployment. The authenticated CLI deployed the committed archive and explicitly promoted it. The alias then resolved to the new deployment, and the new headers were observed on the live domain. The later report/workflow commit was automatically deployed and promoted by the existing Git integration; the alias was checked again.
 3. **No root cause for indexing, rankings, or AI citations is confirmed.** Sampled technical eligibility is good, but real crawler logs and current Search Console/Bing reporting were unavailable. Historical project notes document earlier indexing requests and prior Search Console data; they do not establish today's index status.
 
 ## Before-and-after production tests
@@ -98,7 +98,7 @@ Untracked owner files present before this work were left untouched and were excl
 
 ## Automated testing and monitoring
 
-`python3 scripts/check_live_visibility.py` passed locally against production on 2026-12-03 with **0 failed checks**. The GitHub Actions workflow is configured to repeat the smoke checks daily and on workflow/script changes. Hosted workflow execution is **NOT VERIFIED** until its first run appears in the repository's Actions page. This monitor performs simulated crawler requests and must not be reported as verified crawler traffic.
+`python3 scripts/check_live_visibility.py` passed locally against production on 2026-12-03 with **0 failed checks**. The GitHub Actions workflow is configured to repeat the smoke checks daily and on workflow/script changes. Its first hosted run (run `47006325237`) completed successfully. This monitor performs simulated crawler requests and must not be reported as verified crawler traffic.
 
 ## Remaining issues and owner actions
 
@@ -115,10 +115,10 @@ The security header change and checker add no paid service. The daily GitHub Act
 
 ## Rollback procedure
 
-The previous production deployment before this release was `dpl_CqyKXJiihRMHfd3SQVEpkWgrcuj7` (`white-cakes-45wv3q63w-whitecake.vercel.app`). To restore it immediately with the authenticated Vercel CLI:
+The production deployment used for the final report/workflow validation was `dpl_CzXdzdJ6vjwAXTmvDwD1FzSdhadH` (`white-cakes-5hmt1a9rq-whitecake.vercel.app`). To restore it with the authenticated Vercel CLI if a later documentation-only deployment causes trouble:
 
 ```sh
-vercel promote dpl_CqyKXJiihRMHfd3SQVEpkWgrcuj7 --scope whitecake --yes
+vercel promote dpl_9LdNCKt6z4R2YrK7JdUYATV8TqWT --scope whitecake --yes
 ```
 
 Then verify `vercel inspect www.thewhitecakes.com --json --scope whitecake` and check the production URL and response headers. This restores the prior full deployment (including its source and configuration). To keep the current source but remove only the new headers, revert commit `874de2a` on `main`, push the revert, create a production deployment from that committed tree, and promote it to the domain. Do not revert unrelated working-tree files.
