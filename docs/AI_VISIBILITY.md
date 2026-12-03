@@ -106,15 +106,32 @@ An independent web retrieval tool could not retrieve the homepage, robots.txt, o
 
 | Finding | Status | Evidence |
 | --- | --- | --- |
-| Current Bento price schedule | FIXED in source; production pending | Owner supplied the current starting price: ₱150 through Dec 25, 2026; ₱159 starting Dec 26. Updated About, homepage, Bento page, FAQ, price guides, office guide, language alternatives, and `llms.txt`. Production confirmation is recorded below after deployment. |
-| Stale ₱449 WhatsApp prefill | FIXED in source; production pending | Replaced the old encoded WhatsApp message on the affordable Bento article with a neutral request for the current starting price, delivery quote, and availability. |
-| Blank “regular price” in Bento office guide | FIXED in source; production pending | Replaced the blank amount with the owner-confirmed ₱159 starting price from Dec 26 and a note that design changes and delivery are quoted separately. |
-| DTI business-name evidence | FIXED in source; production pending | Reviewed the supplied one-page certificate visually and extracted its text. It names THE WHTE CAKES SHOP (National), Business Name No. 8628157, valid Nov 19, 2026–Nov 19, 2031. Public About and organization JSON-LD now show the business name and number; the registrant's personal name and certificate-specific code are omitted. |
-| Delivery coverage clarity | FIXED in source; production pending | About, FAQ, ordering page, homepage, Bento page, and `llms.txt` state that delivery can be arranged via Maxim, Grab, or Lalamove when the live app accepts the full route. Fees and timing are confirmed against the address-based app quote; Talisay is conditional on availability. |
+| Current Bento price schedule | FIXED — production confirmed | Live About, homepage, Bento page, FAQ, price guides, office guide, language alternatives, and `llms.txt` state ₱150 through Dec 25, 2026 and ₱159 from Dec 26. Live raw GETs returned both dates and amounts. |
+| Stale ₱449 WhatsApp prefill | FIXED — production confirmed | The affordable Bento article now opens a neutral WhatsApp question about current starting price, delivery quote, and availability. No ₱449 prefill remains in the live page. |
+| Blank “regular price” in Bento office guide | FIXED — production confirmed | The office guide now says ₱150 through Dec 25 and ₱159 from Dec 26, with design changes and delivery quoted separately. Empty price placeholders were also removed from the wedding and christening guides; no standard custom price was invented. |
+| DTI business-name evidence | FIXED — production confirmed | Reviewed the supplied one-page certificate visually and extracted its text. It names THE WHTE CAKES SHOP (National), Business Name No. 8628157, valid Nov 19, 2026–Nov 19, 2031. Public About and organization JSON-LD show the business name and number; the registrant's personal name and certificate-specific code are omitted. |
+| Delivery coverage clarity | FIXED — production confirmed | About, FAQ, ordering page, homepage, Bento page, and `llms.txt` state delivery can be arranged via Maxim, Grab, or Lalamove when the live app accepts the full route. Fees and timing depend on the address-based app quote; Talisay is conditional on availability. |
 | Third-party trust claims | PARTIAL | The About page links to the MyCebu directory profile and identifies it as a business-claimed listing, not an independent review. No independently verified customer reviews or ratings were found in the available evidence. |
-| After-change production result | NOT VERIFIED | Local HTML and JSON-LD checks passed. Repeat the raw production GET, simulated crawler GET, browser check, and content assertions after the change is promoted. Simulated user agents do not prove verified crawler traffic. |
+| After-change production result | PASS | Production deployment `dpl_3BTLhGXxPvd2j5dCprau81GKX2yb` serves the updates. Brave rendered the live About page; raw GETs and simulated GPTBot/ClaudeBot requests returned indexable HTML with valid JSON-LD and no challenge text. Actual verified crawler traffic remains **NOT VERIFIED**. |
 
 The DTI certificate is a source document for the business name and registration number only. It is not included in the public site files. The user-provided Bento prices are business facts supplied by the owner; the price is clearly described as a starting price, with delivery and requested design changes quoted separately.
+
+### Before-and-after production results
+
+Raw GETs execute no page JavaScript. “GPTBot” and “ClaudeBot” below are simulated User-Agent strings, not verified bot visits. The four “before” measurements were made against the live domain just before deployment; the two blog pages are included in the after check because their price copy changed in this release.
+
+| Requested URL | Before: HTTP / redirects / response | After: HTTP / redirects / response | Content type and indexability | Essential content / JSON-LD / challenge |
+| --- | --- | --- | --- | --- |
+| `/about/` | 200 / 0 / 227 ms | 200 / 0 / 305 ms | HTML; `index, follow`; canonical matches | DTI No. 8628157 and delivery details present; 2 JSON-LD blocks valid; no challenge |
+| `/bento-cakes-cebu/` | 200 / 0 / 225 ms | 200 / 0 / 199 ms | HTML; `index, follow`; canonical matches | ₱150 through Dec 25 and ₱159 from Dec 26 present; 3 JSON-LD blocks valid; no challenge |
+| `/faq/` | 200 / 0 / 279 ms | 200 / 0 / 193 ms | HTML; `index, follow`; canonical matches | Bento schedule and courier delivery present; 2 JSON-LD blocks valid; no challenge |
+| `/ordering/` | 200 / 0 / 870 ms | 200 / 0 / 444 ms | HTML; no `meta robots` tag (default is indexable); canonical matches | Maxim/Grab/Lalamove, conditional coverage, and live-fee wording present; no JSON-LD; no challenge |
+| `/journal/affordable-bento-cake-cebu.html` | Not separately timed before release | 200 / 0 / 470 ms | HTML; `index, follow`; canonical matches | ₱159 schedule and current WhatsApp question present; 1 JSON-LD block valid; no challenge |
+| `/journal/corporate-office-cakes-cebu.html` | Not separately timed before release | 200 / 0 / 503 ms | HTML; `index, follow`; canonical matches | No blank regular-price field; ₱159 schedule present; 1 JSON-LD block valid; no challenge |
+
+After-release direct requests using simulated GPTBot and ClaudeBot strings returned HTTP 200, zero redirects, the same essential text, and valid JSON-LD on all six listed URLs. Responses were 192–259 ms for those simulated requests. The standard browser-like raw GET timings were 199–503 ms. These timings are single observations and can vary by network and cache state. The live production smoke script also passed with 0 failed checks. No authenticated crawler request logs or independent external AI retrieval confirmation were available, so verified crawler traffic and external AI retrieval remain **NOT VERIFIED**.
+
+The repository's GitHub Pages Jekyll build completed successfully for source commit `6509a3f` (run `47025164999`); this is a build result, not the Vercel production deployment. Vercel identifies `dpl_3BTLhGXxPvd2j5dCprau81GKX2yb` as the live production deployment. This release was pushed to `main`; no separate sitemap submission was made. Existing Search Console submission status and its limits are described above; owners can request fresh URL crawls if desired, but acceptance would not prove indexing or AI visibility.
 
 ## Changes and files
 
@@ -122,8 +139,10 @@ The DTI certificate is a source document for the business name and registration 
 - `vercel.json`, 11 tracked HTML pages, and `scripts/build_seo_pages.py` — permanently redirect the obsolete FAQ alias to `/faq/` and emit `/faq/` links in generated output.
 - `scripts/check_live_visibility.py` — added a no-dependency production checker for raw HTML, canonical links, robots directives, JSON-LD syntax, challenge text, security headers, the legacy URL redirect, discovery resources, and simulated crawler user agents.
 - `.github/workflows/live-visibility-smoke.yml` — added scheduled daily checks at 01:17 UTC, a `workflow_dispatch` entry point, and a focused push trigger. The workflow uses read-only repository permissions and requires no secrets.
-- `about/index.html`, `index.html`, `ordering/index.html`, `bento-cakes-cebu*/index.html`, `faq*/index.html`, selected English/Cebuano/Tagalog price and office guides, and `llms.txt` — owner-confirmed DTI business number, courier-app delivery conditions, and aligned Bento price schedule; see current deployment status above.
+- `about/index.html`, `index.html`, `ordering/index.html`, `bento-cakes-cebu*/index.html`, `faq*/index.html`, English/Cebuano/Tagalog price guides, selected office and cake guides, and `llms.txt` — owner-confirmed DTI business number, courier-app delivery conditions, and aligned Bento price schedule; see current deployment status above.
 - `docs/AI_VISIBILITY.md` — this report, rollback procedure, and dated trust/price update results.
+
+The trust and pricing change is commit `6509a3f` and production deployment `dpl_3BTLhGXxPvd2j5dCprau81GKX2yb`. Its previous production deployment is `dpl_BffhkFYmVhQBoi35ZGaQEZ61ERzK`.
 
 Untracked owner files present before this work were left untouched and were excluded from the Vercel production archive. The Vercel project is configured as a static “Other” project; no application framework or price data was changed.
 
@@ -153,6 +172,14 @@ vercel promote dpl_2n5cewWhPyTKwPk2BipYfUtGp1JM --scope whitecake --yes
 ```
 
 Then verify `vercel inspect www.thewhitecakes.com --json --scope whitecake` and check the production URL and response headers. This restores the prior full deployment (including its source and configuration) and also rolls back the FAQ URL change. To keep newer fixes while removing only the FAQ change from source, revert commit `e0c6bc2` on `main`, push the revert, create a production deployment from that committed tree, and promote it to the domain. To roll back the older custom-cake redirect or security headers, use their earlier documented commits/deployments separately. Do not revert unrelated working-tree files.
+
+For this trust-and-pricing release, the immediately previous production deployment was `dpl_BffhkFYmVhQBoi35ZGaQEZ61ERzK`. Roll back only this release with:
+
+```sh
+vercel promote dpl_BffhkFYmVhQBoi35ZGaQEZ61ERzK --scope whitecake --yes
+```
+
+Then inspect the production alias and recheck `/about/`, `/bento-cakes-cebu/`, and `/faq/`. This rolls back the price and About updates together; it does not change Git history.
 
 ## Prioritized future improvements
 
