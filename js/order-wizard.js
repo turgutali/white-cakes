@@ -116,7 +116,8 @@
   const form = document.getElementById("order-wizard-form");
   const btnBack = document.getElementById("wizard-back");
   const btnNext = document.getElementById("wizard-next");
-  const channelNote = document.getElementById("order-channel-note");
+  const contactActions = document.getElementById("order-contact-actions");
+  const contactActionButtons = root.querySelectorAll("[data-contact-action]");
   const handoff = document.getElementById("order-handoff");
   const handoffStatus = document.getElementById("order-handoff-status");
   const handoffLink = document.getElementById("order-handoff-link");
@@ -321,6 +322,7 @@
       else button.removeAttribute("aria-current");
       button.disabled = sending || step >= state.step;
     });
+    contactActionButtons.forEach(function (button) { button.disabled = sending; });
   }
 
   function setStep(n, shouldScroll) {
@@ -337,9 +339,11 @@
     updateProgress();
     if (stepCount) stepCount.textContent = "Step " + state.step + " of " + stepNames.length + " · " + stepNames[state.step - 1];
     btnBack.hidden = state.step === 1;
-    btnNext.textContent = state.step === stepNames.length ? "Send request via " + state.contactMethod : "Continue";
+    const isContactStep = state.step === stepNames.length;
+    btnNext.hidden = isContactStep;
+    contactActions.hidden = !isContactStep;
+    btnNext.textContent = "Continue";
     btnNext.type = "button";
-    if (channelNote) channelNote.hidden = state.step !== stepNames.length;
     if (handoff) handoff.hidden = true;
     root.setAttribute("data-step", String(state.step));
     if (state.step === stepNames.length) updateReview();
@@ -401,16 +405,13 @@
     set("notes", state.notes);
     set("icing_color", state.icing);
     set("decoration_color", state.accent);
-    if (channelNote) channelNote.textContent = state.contactMethod === "Messenger"
-      ? "Your order details will be copied, then Messenger will open. Paste the message and tap Send."
-      : "Your order summary will be ready in WhatsApp. Tap Send there to submit it.";
-    btnNext.textContent = state.step === stepNames.length ? "Send request via " + state.contactMethod : "Continue";
     if (state.step === stepNames.length) updateReview();
   }
 
   function updateReview() {
     const review = document.getElementById("order-review");
-    if (!review) return;
+    const compact = document.getElementById("order-review-summary");
+    if (!review || !compact) return;
     const cake = CAKES[state.cakeKey];
     const details = {
       cake: cake ? cake.label : "",
@@ -430,6 +431,7 @@
       value.textContent = details[value.dataset.review];
       value.parentElement.hidden = !value.textContent || value.textContent === "None";
     });
+    compact.textContent = [details.cake, details.quantity, details.serving, details.date].filter(Boolean).join(" · ");
   }
 
   function hasDesignBrief() {
@@ -472,11 +474,9 @@
     if (state.step === 3) {
       const nameInput = document.getElementById("wizard-name");
       const phoneInput = document.getElementById("wizard-phone");
-      const emailInput = document.getElementById("wizard-email");
       if (!state.name.trim()) return showError("Add your name so we know who to reply to.", nameInput);
       const digitCount = state.phone.replace(/\D/g, "").length;
       if (digitCount < 7 || digitCount > 15) return showError("Enter a valid mobile number with its country code.", phoneInput);
-      if (emailInput.value && !emailInput.checkValidity()) return showError("Check the email address or leave it blank.", emailInput);
       if (state.fulfillment === "delivery" && !state.address.trim()) return showError("Add your full delivery address, including barangay and a nearby landmark.", addressInput);
     }
     status.textContent = "";
@@ -583,16 +583,6 @@
     photoInput.focus();
   });
 
-  root.querySelectorAll('[name="contact_channel_pick"]').forEach(function (radio) {
-    radio.addEventListener("change", function () {
-      state.contactMethod = radio.value;
-      root.querySelectorAll('[name="contact_channel_pick"]').forEach(function (item) {
-        item.closest("label").classList.toggle("is-selected", item.checked);
-      });
-      syncFormFields();
-    });
-  });
-
   root.querySelectorAll('[name="fulfillment_pick"]').forEach(function (radio) {
     radio.addEventListener("change", function () {
       state.fulfillment = radio.value;
@@ -605,14 +595,13 @@
     });
   });
 
-  ["wizard-name", "wizard-phone", "wizard-email", "wizard-notes", "wizard-address"].forEach(
+  ["wizard-name", "wizard-phone", "wizard-notes", "wizard-address"].forEach(
     function (id) {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener("input", function () {
         if (id === "wizard-name") state.name = el.value;
         if (id === "wizard-phone") state.phone = el.value;
-        if (id === "wizard-email") state.email = el.value;
         if (id === "wizard-notes") state.notes = el.value;
         if (id === "wizard-address") state.address = el.value;
         syncFormFields();
@@ -639,16 +628,18 @@
   });
 
   btnNext.addEventListener("click", function () {
-    if (state.step === stepNames.length) {
-      if (!validateStep()) {
-        return;
-      }
-      form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-      return;
-    }
     if (!validateStep()) return;
     if (state.step === 1) renderSizes();
     setStep(state.step + 1);
+  });
+
+  contactActionButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      state.contactMethod = button.dataset.contactAction;
+      syncFormFields();
+      if (!validateStep()) return;
+      form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    });
   });
 
   function updateBrief() {
@@ -707,7 +698,7 @@
     }
     state.name = document.getElementById("wizard-name").value.trim();
     state.phone = document.getElementById("wizard-phone").value.trim();
-    state.email = document.getElementById("wizard-email").value.trim();
+    state.email = "";
     state.notes = document.getElementById("wizard-notes").value.trim();
     state.address = document.getElementById("wizard-address").value.trim();
     if (!validateStep() || sending) return;
@@ -715,8 +706,7 @@
     sending = true;
     updateProgress();
     btnBack.disabled = true;
-    btnNext.disabled = true;
-    btnNext.textContent = "Saving your request…";
+    contactActionButtons.forEach(function (button) { button.disabled = true; });
     status.textContent = "";
     const message = summaryText();
     const isMessenger = state.contactMethod === "Messenger";
@@ -736,22 +726,21 @@
       messengerFallback.hidden = !isMessenger;
       messengerCopy.value = message;
     }
-    // Messenger must open directly from the user's click. Waiting for the
-    // Formspree request first can lose the browser's user activation and leave
-    // the customer on this page when that request is slow or rejected.
-    let messengerOpened = false;
-    if (isMessenger) {
-      handoff.hidden = false;
-      handoffStatus.textContent = "Opening Messenger… Your order summary is copied so you can paste it into the chat.";
-      try {
-        const messengerWindow = window.open(MESSENGER_URL, "_blank");
-        if (messengerWindow) {
-          messengerWindow.opener = null;
-          messengerOpened = true;
-        }
-      } catch (error) {
-        // Keep the visible Open Messenger link as a direct fallback.
+    // Open the selected chat from this click, then save the request in parallel.
+    // The visible link below remains available if the browser blocks new tabs.
+    handoff.hidden = false;
+    handoffStatus.textContent = isMessenger
+      ? "Opening Messenger… Paste your copied order summary and tap Send."
+      : "Opening WhatsApp… Your order details are ready; tap Send in the chat.";
+    let chatOpened = false;
+    try {
+      const chatWindow = window.open(handoffUrl, "_blank");
+      if (chatWindow) {
+        chatWindow.opener = null;
+        chatOpened = true;
       }
+    } catch (error) {
+      // Keep the direct chat link available as a fallback.
     }
     fetch(FORM_URL, {
       method: "POST",
@@ -775,17 +764,15 @@
         if (isMessenger && messengerFallback) messengerFallback.hidden = false;
         form.classList.add("is-sent");
         status.focus();
-        if (!isMessenger) window.location.assign(handoffUrl);
-        if (isMessenger && !messengerOpened) {
-          handoffStatus.textContent += " If Messenger did not open, use the button below.";
+        if (!chatOpened) {
+          handoffStatus.textContent += " If the chat did not open, use the button below.";
         }
       })
       .catch(function () {
         sending = false;
         updateProgress();
         btnBack.disabled = false;
-        btnNext.disabled = false;
-        btnNext.textContent = "Send request via " + state.contactMethod;
+        contactActionButtons.forEach(function (button) { button.disabled = false; });
         status.className = "form-status is-error";
         status.textContent = "We couldn’t save the request automatically. Your message is still ready below — send it in " + state.contactMethod + ".";
         handoffStatus.textContent = isMessenger
@@ -793,7 +780,7 @@
           : "WhatsApp is ready with your order details. Tap Send in WhatsApp to finish.";
         handoff.hidden = false;
         if (isMessenger && messengerFallback) messengerFallback.hidden = false;
-        if (isMessenger && !messengerOpened) handoffStatus.textContent += " Use the Open Messenger button below.";
+        if (!chatOpened) handoffStatus.textContent += " Use the chat button below.";
       })
       .finally(function () { window.clearTimeout(requestTimeout); });
   });

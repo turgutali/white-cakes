@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://www.thewhitecakes.com/order/">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="../css/styles.css?v=20261203-order-contact-v2">
-  <link rel="stylesheet" href="../css/order-wizard.css?v=20261203-order-messenger-v3">
+  <link rel="stylesheet" href="../css/order-wizard.css?v=20261203-order-quick-contact-v4">
   <meta property="og:site_name" content="The White Cakes - Cebu">
   <meta property="og:locale" content="en_PH">
   <meta property="og:description" content="Choose your cake, date and delivery details, then send your request to White Cakes Cebu on WhatsApp or Messenger.">
@@ -175,6 +175,17 @@
               <p class="hint-inline" id="size-hint">Choose a cake style first to see available sizes.</p>
               <div id="size-options" class="pick-row" role="group" aria-label="Available cake sizes" aria-describedby="size-hint"></div>
             </div>
+            <div class="wizard-field quantity-field">
+              <label for="wizard-quantity">How many cakes?</label>
+              <select id="wizard-quantity" aria-describedby="quantity-hint">
+                <option value="1" selected>1 cake</option>
+                <option value="2">2 cakes, same design</option>
+                <option value="3">3 cakes, same design</option>
+                <option value="4">4 cakes, same design</option>
+                <option value="5">5 cakes, same design</option>
+              </select>
+              <p class="hint-inline" id="quantity-hint">For different designs, tell us in the chat.</p>
+            </div>
             <div class="wizard-choice-group">
               <h3>Choose a flavor</h3>
               <p class="hint-inline">Our kitchen will confirm flavor availability with your order.</p>
@@ -237,6 +248,7 @@
                 <label for="wizard-photo">Reference photo <span class="opt">(optional)</span></label>
                 <input id="wizard-photo" name="photo" type="file" accept="image/*" aria-describedby="brief-hint photo-hint">
                 <p class="hint-inline" id="photo-hint">One image, up to 25 MB. JPG, PNG, WebP or HEIC works best.</p>
+                <p class="hint-inline">If you add a photo, attach it again in your chat.</p>
                 <p class="photo-selected" id="photo-selected" hidden><span id="photo-selected-name"></span><button type="button" id="photo-remove" aria-label="Remove reference photo">Remove</button></p>
               </div>
               <div class="brief-or" aria-hidden="true"><span>or</span></div>
@@ -248,22 +260,23 @@
           </section>
 
           <section data-step-panel="3" hidden>
-            <h2 class="order-step-title">Your details</h2>
+            <h2 class="order-step-title">Where can we reach you?</h2>
             <div class="review-box">
-              <h3>Your cake at a glance</h3>
-              <dl id="order-review">
-                <div><dt>Cake</dt><dd data-review="cake"></dd></div>
-                <div><dt>Quantity</dt><dd data-review="quantity"></dd></div>
-                <div><dt>Size &amp; flavor</dt><dd data-review="serving"></dd></div>
-                <div><dt>Colors</dt><dd data-review="colors"></dd></div>
-                <div><dt>Occasion</dt><dd data-review="occasion"></dd></div>
-                <div><dt>Date</dt><dd data-review="date"></dd></div>
-                <div><dt>Design brief</dt><dd data-review="design"></dd></div>
-                <div><dt>Cake message</dt><dd data-review="message"></dd></div>
-                <div><dt>Pickup or delivery</dt><dd data-review="fulfillment"></dd></div>
-                <div><dt>Reply via</dt><dd data-review="contact"></dd></div>
-              </dl>
-              <p>Final price and availability will be confirmed before payment.</p>
+              <p class="order-review-summary" id="order-review-summary"></p>
+              <details class="order-review-details">
+                <summary>Review cake details</summary>
+                <dl id="order-review">
+                  <div><dt>Cake</dt><dd data-review="cake"></dd></div>
+                  <div><dt>Quantity</dt><dd data-review="quantity"></dd></div>
+                  <div><dt>Size &amp; flavor</dt><dd data-review="serving"></dd></div>
+                  <div><dt>Colors</dt><dd data-review="colors"></dd></div>
+                  <div><dt>Occasion</dt><dd data-review="occasion"></dd></div>
+                  <div><dt>Date</dt><dd data-review="date"></dd></div>
+                  <div><dt>Design brief</dt><dd data-review="design"></dd></div>
+                  <div><dt>Cake message</dt><dd data-review="message"></dd></div>
+                  <div><dt>Pickup or delivery</dt><dd data-review="fulfillment"></dd></div>
+                </dl>
+              </details>
             </div>
             <div class="wizard-field">
               <label for="wizard-name">Full name</label>
@@ -272,20 +285,8 @@
             <div class="wizard-field">
               <label for="wizard-phone">Mobile number</label>
               <input id="wizard-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="e.g. +63 9XX XXX XXXX" required aria-describedby="wizard-phone-hint">
-              <p class="hint-inline" id="wizard-phone-hint">Include your country code. We’ll use this number to confirm your date and order details.</p>
+              <p class="hint-inline" id="wizard-phone-hint">Include country code · We’ll confirm your date and details.</p>
             </div>
-            <div class="wizard-field">
-              <label for="wizard-email">Email <span class="opt">(optional)</span></label>
-              <input id="wizard-email" type="email" autocomplete="email">
-            </div>
-            <fieldset class="fulfill contact-channel">
-              <legend>Where should we continue?</legend>
-              <div class="fulfill-options pick-row">
-                <label class="pick-btn is-selected"><input type="radio" name="contact_channel_pick" value="WhatsApp" checked> WhatsApp</label>
-                <label class="pick-btn"><input type="radio" name="contact_channel_pick" value="Messenger"> Messenger</label>
-              </div>
-              <p class="hint-inline">Your order details will be saved with us, then opened as a ready-to-send message. You’ll tap Send in the app.</p>
-            </fieldset>
             <fieldset class="fulfill">
               <legend>Pickup or delivery</legend>
               <div class="fulfill-options pick-row">
@@ -293,34 +294,27 @@
                 <label class="pick-btn"><input type="radio" name="fulfillment_pick" value="delivery"> Delivery</label>
               </div>
             </fieldset>
-            <div class="wizard-field quantity-field">
-              <label for="wizard-quantity">How many cakes?</label>
-              <select id="wizard-quantity" aria-describedby="quantity-hint">
-                <option value="1" selected>1 cake</option>
-                <option value="2">2 cakes, same design</option>
-                <option value="3">3 cakes, same design</option>
-                <option value="4">4 cakes, same design</option>
-                <option value="5">5 cakes, same design</option>
-              </select>
-              <p class="hint-inline" id="quantity-hint">For different designs, tell us in the notes and we’ll help arrange the order.</p>
-            </div>
             <div class="wizard-field" id="wizard-address-field" hidden>
               <label for="wizard-address">Delivery address</label>
               <textarea id="wizard-address" rows="3" maxlength="500" autocomplete="street-address"></textarea>
             </div>
-            <div class="wizard-field">
-              <label for="wizard-notes">Allergies or other notes <span class="opt">(optional)</span></label>
-              <textarea id="wizard-notes" rows="3" maxlength="500" placeholder="Please share allergies, delivery details or other requests."></textarea>
-              <p class="hint-inline">We’ll confirm what the kitchen can accommodate.</p>
-            </div>
+            <details class="order-extra-details">
+              <summary>Have allergies or a note?</summary>
+              <div class="wizard-field">
+                <label for="wizard-notes">Add a note <span class="opt">(optional)</span></label>
+                <textarea id="wizard-notes" rows="2" maxlength="500" placeholder="Allergies or anything else we should know."></textarea>
+              </div>
+            </details>
           </section>
 
-          <p class="whatsapp-photo-note">If you added a reference photo, attach it in your WhatsApp or Messenger chat too.</p>
-          <p class="form-privacy-note">When you send this request, your contact and order details and any optional inspiration photo are processed through Formspree so we can reply and manage the order. If the optional accounting handoff is enabled, selected contact, delivery and cake-request details are also copied to a restricted staff Google Sheets workbook for review and order management; a request is not a confirmed order. Read our <a href="/privacy/">Privacy Notice</a> and <a href="/ordering/">Ordering &amp; Delivery terms</a>.</p>
+          <p class="form-privacy-note">Your details and any photo are used to manage your request. It is not confirmed until we reply. <a href="/privacy/">Privacy</a> · <a href="/ordering/">Ordering terms</a>.</p>
           <div class="wizard-actions">
             <button type="button" class="btn btn-quiet" id="wizard-back" hidden>Back</button>
             <button type="button" class="btn" id="wizard-next">Continue</button>
-            <p class="order-channel-note" id="order-channel-note" aria-live="polite">Your order summary will be ready in WhatsApp.</p>
+            <div class="order-contact-actions" id="order-contact-actions" hidden aria-label="Choose where to send your order">
+              <button type="button" class="btn btn-whatsapp" data-contact-action="WhatsApp">WhatsApp ↗</button>
+              <button type="button" class="btn btn-messenger" data-contact-action="Messenger">Messenger ↗</button>
+            </div>
           </div>
           <div class="order-handoff" id="order-handoff" hidden>
             <p id="order-handoff-status" role="status" aria-live="polite"></p>
@@ -354,7 +348,7 @@
     <a data-wa href="https://wa.me/639474382632" rel="noopener noreferrer">WhatsApp</a>
   </nav>
   <script src="../js/main.js?v=20261203-order-contact-v2" defer></script>
-  <script src="../js/order-wizard.js?v=20261203-order-messenger-v3" defer></script>
+  <script src="../js/order-wizard.js?v=20261203-order-quick-contact-v4" defer></script>
   <script src="/js/analytics-consent.js" defer></script>
 </body>
 </html>
