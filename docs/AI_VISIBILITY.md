@@ -204,7 +204,20 @@ Then inspect the production alias and recheck `/about/`, `/bento-cakes-cebu/`, a
 
 ### Verification status
 
-Before deployment, the production homepage and `/ordering/` each returned HTTP 200 and HTML, but the homepage had no Christmas feature and neither page contained the accepted payment methods. Local JSON-LD blocks parsed on the modified homepage (4 blocks), About (2), and FAQ (2); `/ordering/` has no JSON-LD. `git diff --check` passed. These are source checks only. Production outcome, browser rendering, external retrieval, deployment ID, response timings, and after-change results must be recorded here after deployment; simulated crawler headers are not verified bot traffic.
+Before deployment, the production homepage and `/ordering/` each returned HTTP 200 and HTML, but the homepage had no Christmas feature and neither page contained the accepted payment methods. Local JSON-LD blocks parsed on the modified homepage (4 blocks), About (2), and FAQ (2); `/ordering/` has no JSON-LD. `git diff --check` passed.
+
+The final image correction is live on Vercel production deployment `dpl_8uyg7uam9kAaspy9SZ9H9N6JQrvP` (`READY`), with both `www.thewhitecakes.com` and `thewhitecakes.com` aliases. Production requests below were made after that release using raw GETs; page HTML is present in the response without executing JavaScript. `GPTBot` and `ClaudeBot` are simulated User-Agent strings. The corrected release's direct request sample:
+
+| Requested URL | Final URL | HTTP / redirects | Response time (standard / GPTBot / ClaudeBot) | Content type / indexability | Essential HTML / structured data / challenge |
+| --- | --- | --- | --- | --- | --- |
+| `/` | `https://www.thewhitecakes.com/` | 200 / 0 | 1,025 / 597 / 613 ms | `text/html`; indexable | Christmas deadlines and payment methods present; 4 JSON-LD blocks parse; no challenge evidence |
+| `/ordering/` | `https://www.thewhitecakes.com/ordering/` | 200 / 0 | 457 / 247 / 330 ms | `text/html`; default indexable (no robots exclusion) | Prices, About, payment methods, and delivery apps present; no JSON-LD; no challenge evidence |
+| `/about/` | `https://www.thewhitecakes.com/about/` | 200 / 0 | 459 / 209 / 284 ms | `text/html`; `index, follow` | Business/payment/delivery details present; 2 JSON-LD blocks parse; no challenge evidence |
+| `/faq/` | `https://www.thewhitecakes.com/faq/` | 200 / 0 | 456 / 184 / 188 ms | `text/html`; `index, follow` | Payment and courier details present; 2 JSON-LD blocks parse; no challenge evidence |
+
+The browser check in Brave rendered the Christmas hero and ordering navigation. The collection view showed the corrected blush Bouquet image and the Bento `₱150` / `₱159 from Dec 26` schedule. The live visibility checker passed with **0 failed checks** after the image correction; it also checked simulated Googlebot, Bingbot, OAI-SearchBot and discovery resources. Formal external Schema.org validation was not run, so only JSON-LD syntax is verified here. The cookie banner's code and compact layout changed, but the banner itself did not appear in this browser session; visual verification of a fresh-consent state is **NOT VERIFIED**.
+
+No authenticated crawler log source was available. All bot User-Agent checks are simulations and do not prove actual Google, OpenAI, Anthropic, or other crawler access. Search Console and Bing submission/indexing outcomes were not changed by this release. An independent external AI retrieval result was unavailable; actual AI retrieval and citations remain **NOT VERIFIED**. Test response times are single samples and vary with network and cache state.
 
 ### Rollback
 
