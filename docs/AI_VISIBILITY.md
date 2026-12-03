@@ -2,8 +2,8 @@
 
 **Last verified:** 2026-12-03 (UTC)
 **Production host:** <https://www.thewhitecakes.com>
-**Production deployment:** `dpl_CzXdzdJ6vjwAXTmvDwD1FzSdhadH` (`white-cakes-5hmt1a9rq-whitecake.vercel.app`)
-**Source commit:** `4f18869659c4bd5f90ee7f4c1410fbb80c784428` (`Document AI visibility and add live smoke checks`)
+**Production deployment tested for the custom-cake redirect:** `dpl_2n5cewWhPyTKwPk2BipYfUtGp1JM` (`white-cakes-3dp3rwc2n-whitecake.vercel.app`)
+**Source commit tested:** `0e2166c` (`Redirect stale custom cake guide URL`)
 
 ## Executive summary
 
@@ -30,7 +30,7 @@ The confirmed infrastructure issue was that production had HSTS but lacked four 
 1. **Missing security response headers.** Before the change, live homepage and Bento responses returned `Strict-Transport-Security: max-age=63072000` but did not return `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, or `Permissions-Policy`. `vercel.json` had only redirect rules. The four headers were added under a catch-all Vercel header rule and are now present on production responses. This was an infrastructure hardening gap; it is not evidence of a search visibility cause.
 2. **The first Git push did not move the production alias.** GitHub reported a successful Vercel check, but `vercel inspect www.thewhitecakes.com` still pointed to the previous production deployment. The authenticated CLI deployed the committed archive and explicitly promoted it. The alias then resolved to the new deployment, and the new headers were observed on the live domain. The later report/workflow commit was automatically deployed and promoted by the existing Git integration; the alias was checked again.
 3. **Search Console shows excluded URLs, but no single cause for broader visibility is established.** On 2026-12-03, the current sitemap was successful with 344 discovered pages. The Page indexing report snapshot (last updated 2026-11-27) showed 271 indexed and 86 not indexed: 5 alternate canonical URLs, 1 404, 57 discovered but not indexed, and 23 crawled but not indexed. Those counts are a dated snapshot, not evidence that all 344 sitemap URLs should already be indexed. Search Console records a real Google crawl for the Bento URL; complete server request logs remain unavailable.
-4. **A stale custom-cake guide URL returned 404.** Search Console identified `/how-to-brief-a-custom-cake-cebu/` as one 404 URL. A direct production GET confirmed HTTP 404, while the matching current guide `/journal/how-to-brief-a-custom-cake-cebu.html` returns HTTP 200 and is linked from current site content. A permanent redirect now maps the stale URL to that guide; this repairs the reported dead URL without changing the guide itself.
+4. **A stale custom-cake guide URL returned 404.** Search Console identified `/how-to-brief-a-custom-cake-cebu/` as one 404 URL. A direct production GET confirmed HTTP 404, while the matching current guide `/journal/how-to-brief-a-custom-cake-cebu.html` returns HTTP 200 and is linked from current site content. A permanent redirect now maps the stale URL to that guide. The live GET after deployment returned HTTP 200 at the guide destination in one redirect; the guide itself was unchanged. On 2026-12-03, Search Console accepted a validation request for the 404 issue (“Validation started”). This means Google will recheck the affected URL; it does not guarantee a specific indexing result.
 
 ## Before-and-after production tests
 
@@ -44,7 +44,7 @@ Tests were run directly against the live custom domain before and after promotio
 | `/journal/what-is-a-bento-cake.html` | same | 200, 698 ms | 200, about 0.3–0.4 s | 0 | `text/html; charset=utf-8` | indexable; H1 and article content present | 1 block, valid JSON |
 | `/order/` | same | 200, 396 ms | 200, about 0.3–0.5 s | 0 | `text/html; charset=utf-8` | indexable; order form content present | 2 blocks, valid JSON |
 | `/basic-bento-cake-cebu` | `/bento-cakes-cebu/` | 200 final, one redirect | 200 final, one redirect | 1 | `text/html; charset=utf-8` | indexable final page | 3 blocks, valid JSON |
-| `/how-to-brief-a-custom-cake-cebu/` | `/journal/how-to-brief-a-custom-cake-cebu.html` | 404 | Pending production check | — | `text/html; charset=utf-8` | destination is indexable | destination has valid JSON-LD |
+| `/how-to-brief-a-custom-cake-cebu/` | `/journal/how-to-brief-a-custom-cake-cebu.html` | 404 | 200 final, one permanent redirect, 759 ms | 1 | `text/html; charset=utf-8` | destination is indexable | destination has valid JSON-LD |
 | `https://thewhitecakes.com/` | `https://www.thewhitecakes.com/` | 200 final, one redirect | 200 final, one redirect | 1 | `text/html; charset=utf-8` | indexable final page | 4 blocks, valid JSON |
 
 The post-deployment checker also tested all five page URLs using standard, simulated Googlebot, simulated Bingbot, and simulated OAI-SearchBot user agents. All returned HTTP 200 with zero redirects on canonical URLs. Response time varied roughly from 0.3 to 0.8 seconds in those runs. The body sizes were the same across user agents for each URL. No CAPTCHA or challenge markup was detected in the sampled HTML. No-JavaScript eligibility is based on the raw HTML response, not on an attempt to disable scripts inside the browser.
@@ -101,7 +101,7 @@ Untracked owner files present before this work were left untouched and were excl
 
 ## Automated testing and monitoring
 
-`python3 scripts/check_live_visibility.py` passed locally against production on 2026-12-03 with **0 failed checks**. The GitHub Actions workflow is configured to repeat the smoke checks daily and on workflow/script changes. Its first hosted run (run `47006325237`) completed successfully. This monitor performs simulated crawler requests and must not be reported as verified crawler traffic.
+`python3 scripts/check_live_visibility.py` passed locally against production on 2026-12-03 with **0 failed checks**, including the new one-hop legacy URL redirect check. The GitHub Actions workflow is configured to repeat the smoke checks daily and on workflow/script changes. Its first hosted run (run `47006325237`) completed successfully. This monitor performs simulated crawler requests and must not be reported as verified crawler traffic.
 
 ## Remaining issues and owner actions
 
@@ -118,10 +118,10 @@ The security header change and checker add no paid service. The daily GitHub Act
 
 ## Rollback procedure
 
-The production deployment used for the final report/workflow validation was `dpl_CzXdzdJ6vjwAXTmvDwD1FzSdhadH` (`white-cakes-5hmt1a9rq-whitecake.vercel.app`). To restore it with the authenticated Vercel CLI if a later documentation-only deployment causes trouble:
+The last-known-good production deployment before the legacy URL redirect was `dpl_G4yEpAgQ1hmSjvyDNacVY1xmtYSY` (`white-cakes-8a3xiumeb-whitecake.vercel.app`). To restore it with the authenticated Vercel CLI if the redirect causes trouble:
 
 ```sh
-vercel promote dpl_9LdNCKt6z4R2YrK7JdUYATV8TqWT --scope whitecake --yes
+vercel promote dpl_G4yEpAgQ1hmSjvyDNacVY1xmtYSY --scope whitecake --yes
 ```
 
 Then verify `vercel inspect www.thewhitecakes.com --json --scope whitecake` and check the production URL and response headers. This restores the prior full deployment (including its source and configuration). To keep the current source but remove only the new headers, revert commit `874de2a` on `main`, push the revert, create a production deployment from that committed tree, and promote it to the domain. Do not revert unrelated working-tree files.
