@@ -64,15 +64,21 @@ HTTPS/TLS requests succeeded. The browser and direct GET checks both reached the
 
 ## AI crawler accessibility matrix
 
-| Crawler | robots.txt | Simulated live request | Verified real traffic/logs |
+| Crawler | robots.txt | Simulated live request | Production log evidence |
 | --- | --- | --- | --- |
-| Googlebot | Allowed | HTTP 200 on sampled pages | Search Console confirms Bento URL crawl on 2026-12-02; full server logs unavailable |
-| Bingbot | Allowed | HTTP 200 on sampled pages | NOT VERIFIED |
-| OAI-SearchBot | Allowed | HTTP 200 on sampled pages | NOT VERIFIED |
-| GPTBot | Allowed | Not separately simulated in this run | NOT VERIFIED |
-| ClaudeBot | Allowed | Not separately simulated in this run | NOT VERIFIED |
-| PerplexityBot | Allowed | Not separately simulated in this run | NOT VERIFIED |
-| Google-Extended | Allowed | Not separately simulated in this run | NOT VERIFIED |
+| Googlebot | Allowed | HTTP 200 on sampled pages | Search Console confirms the Bento URL crawl on 2026-12-02. Vercel User-Agent entries alone are not identity-verified. |
+| Bingbot | Allowed | HTTP 200 on sampled pages | User-Agent entries exist, including our simulated tests; source identity NOT VERIFIED. |
+| OAI-SearchBot | Allowed | HTTP 200 on sampled pages | Vercel recorded five OAI-SearchBot User-Agent requests to `/robots.txt` on 2026-12-02 (HTTP 200/308, WAF allow, country US). Raw client IP is absent, so actual OpenAI origin is NOT VERIFIED. |
+| GPTBot | Allowed | Not separately simulated in this run | No matching User-Agent in 1,426 available production request records for the last 12 hours; outside this window NOT VERIFIED. |
+| ClaudeBot | Allowed | Not separately simulated in this run | No matching User-Agent in the same 1,426-record window; outside this window NOT VERIFIED. |
+| PerplexityBot | Allowed | Not separately simulated in this run | No matching User-Agent in the same 1,426-record window; outside this window NOT VERIFIED. |
+| Google-Extended | Allowed | Not separately simulated in this run | NOT VERIFIED; this is a robots.txt control token, not a separate HTTP crawler User-Agent in these checks. |
+
+### Vercel production request-log check (2026-12-03)
+
+Vercel CLI 68.2.0 returned 1,426 production CDN request records for 2026-12-02 13:14–2026-12-03 01:14 UTC. Records expose `clientUserAgent`, `clientIpCountry`, status, path, and WAF action, but no raw client IP. The `/robots.txt` OAI-SearchBot records were separate from the checker’s exact simulated `OAI-SearchBot/1.0` User-Agent; they are credible UA observations but cannot be authenticated without a source IP. Googlebot, Bingbot, and OAI-SearchBot records matching the checker’s configured strings are simulated requests and are excluded from verified-traffic claims. The log query included a uniquely tagged 200 test request, confirming that the 12-hour request-log query was returning live production events.
+
+The 7-day request-log query returned `plan_upgrade_required`: Vercel requires Observability Plus, a Priority project, or Enterprise Agents & Apps entitlement for CDN request logs older than 12 hours. No add-on was purchased. The 12-hour evidence window is sufficient for this snapshot but does not establish crawler activity outside that window.
 
 An independent web retrieval tool could not retrieve the homepage, robots.txt, or sitemap during this session (tool returned an internal retrieval error). This does not indicate a site-side block: direct HTTP GETs and the browser succeeded. The independent retrieval path is therefore **NOT VERIFIED**.
 
@@ -108,13 +114,13 @@ Untracked owner files present before this work were left untouched and were excl
 1. Review Search Console URL Inspection, Page Indexing, crawl statistics, Performance, and Core Web Vitals while signed in; resubmit the current 344-URL sitemap if appropriate.
 2. Review Bing Webmaster Tools sitemap processing and AI Performance; verify IndexNow key ownership and send future URL batches only after content changes.
 3. Enable/confirm GitHub Actions and check the first scheduled run. Configure alert routing if the owner wants notifications outside the repository UI.
-4. Provide or enable access to Vercel request logs or a log drain and Search Console crawl data to establish actual crawler traffic. Keep simulated and verified requests separate in reports.
+4. If authenticated AI crawler traffic must be proven, provide a request-log source that exposes source IPs or an authoritative verified-bot classification. Current Vercel CDN records expose User-Agent and country but not raw IP, so do not treat those User-Agent strings as proof. Logs older than 12 hours require the Vercel entitlement noted above. Keep simulated and observed-but-unverified requests separate in reports.
 5. Run formal structured-data eligibility tools and consider a Content-Security-Policy only after reviewing inline scripts, analytics consent, Formspree, WhatsApp, and other third-party dependencies.
 6. Recheck promotional product data after 2026-12-25 and update the page, JSON-LD, sitemap metadata where needed, and `llms.txt` together.
 
 ## Potential costs
 
-The security header change and checker add no paid service. The daily GitHub Actions job consumes runner minutes; costs depend on the repository's GitHub plan and existing usage. No new paid monitoring, search, or analytics service was added.
+The security header change and checker add no paid service. The daily GitHub Actions job consumes runner minutes; costs depend on the repository's GitHub plan and existing usage. Vercel reports that request logs older than 12 hours require Observability Plus, a Priority project, or Enterprise Agents & Apps entitlement; none was purchased for this work.
 
 ## Rollback procedure
 
