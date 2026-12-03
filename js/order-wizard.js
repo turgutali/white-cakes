@@ -1,7 +1,8 @@
 /* Mobile order wizard + live cake preview — White Cakes */
 (function () {
   const WA_BASE = "https://wa.me/639474382632?text=";
-  const MESSENGER_URL = "https://m.me/61596567450476";
+  // Use the public page username used by the site's other Messenger links.
+  const MESSENGER_URL = "https://m.me/thewhitecakes";
   const FORM_URL = "https://formspree.io/f/xjywgqvq";
 
   const CAKES = {
@@ -72,7 +73,9 @@
     step: 1,
     cakeKey: "",
     size: "",
-    flavor: "",
+    flavor: "Vanilla",
+    quantity: "1",
+    occasion: "",
     cakeMessage: "",
     date: "",
     name: "",
@@ -122,8 +125,13 @@
   const messengerCopyButton = document.getElementById("messenger-copy");
   const stepPanels = root.querySelectorAll("[data-step-panel]");
   const photoInput = document.getElementById("wizard-photo");
+  const photoSelected = document.getElementById("photo-selected");
+  const photoSelectedName = document.getElementById("photo-selected-name");
+  const photoRemove = document.getElementById("photo-remove");
   const descriptionInput = document.getElementById("wizard-design-description");
   const dateInput = document.getElementById("wizard-date");
+  const occasionInput = document.getElementById("wizard-occasion");
+  const quantityInput = document.getElementById("wizard-quantity");
   const addressField = document.getElementById("wizard-address-field");
   const addressInput = document.getElementById("wizard-address");
   const island = document.getElementById("cake-island");
@@ -137,7 +145,7 @@
   const islandSummary = document.getElementById("cake-island-summary");
   const islandSelections = document.getElementById("cake-island-selections");
   const previewWrap = root.querySelector(".order-preview-wrap");
-  const stepNames = ["Design", "Size", "Flavor", "Your cake idea", "Details"];
+  const stepNames = ["Cake", "Date & design", "Your details"];
 
   function cakeFromParam(raw) {
     if (!raw) return "";
@@ -159,12 +167,14 @@
     const lines = [
       "Hi White Cakes, I'd like to order a cake.",
       c ? "Cake: " + c.formValue : "",
+      "Quantity: " + state.quantity,
       state.size ? "Size: " + state.size : "",
       state.flavor ? "Flavor: " + state.flavor : "",
       "Buttercream color: " + state.icing,
       "Decoration color: " + state.accent,
       state.designDescription.trim() ? "Cake design: " + state.designDescription.trim() : "",
       state.cakeMessage ? "Message on cake: " + state.cakeMessage : "",
+      state.occasion ? "Occasion: " + state.occasion : "",
       state.date ? "Date needed: " + state.date : "",
       "Fulfillment: " + state.fulfillment,
       state.fulfillment === "delivery" && state.address ? "Address: " + state.address : "",
@@ -187,7 +197,7 @@
     islandLarge.alt = (cake ? cake.label : "Custom") + " cake preview";
     islandName.textContent = cake ? cake.label : "Your cake";
     islandStep.textContent = "Step " + state.step + " · " + stepNames[state.step - 1];
-    islandProgress.style.width = (state.step * 20) + "%";
+    islandProgress.style.width = (state.step / stepNames.length * 100) + "%";
     islandSummary.textContent = cake ? cake.label + " · " + state.icing + " buttercream" : "Choose a style to start your cake.";
     islandSelections.textContent = [state.size, state.flavor, state.cakeMessage && "“" + state.cakeMessage + "”"].filter(Boolean).join(" · ") || "Your colours and choices appear here.";
   }
@@ -269,7 +279,14 @@
 
   function renderSizes() {
     const wrap = document.getElementById("size-options");
-    if (!wrap || !state.cakeKey) return;
+    const hint = document.getElementById("size-hint");
+    if (!wrap) return;
+    if (!state.cakeKey) {
+      wrap.replaceChildren();
+      if (hint) hint.textContent = "Choose a cake style first to see available sizes.";
+      return;
+    }
+    if (hint) hint.textContent = "Available for " + CAKES[state.cakeKey].label + ".";
     const sizes = CAKES[state.cakeKey].sizes;
     wrap.innerHTML = "";
     sizes.forEach(function (sz) {
@@ -312,20 +329,20 @@
       islandDetails.hidden = true;
       island.classList.remove("is-expanded");
     }
-    state.step = Math.max(1, Math.min(5, n));
+    state.step = Math.max(1, Math.min(stepNames.length, n));
     stepPanels.forEach(function (panel) {
       const s = Number(panel.getAttribute("data-step-panel"));
       panel.hidden = s !== state.step;
     });
     updateProgress();
-    if (stepCount) stepCount.textContent = "Step " + state.step + " of 5 · " + stepNames[state.step - 1];
+    if (stepCount) stepCount.textContent = "Step " + state.step + " of " + stepNames.length + " · " + stepNames[state.step - 1];
     btnBack.hidden = state.step === 1;
-    btnNext.textContent = state.step === 5 ? "Send request via " + state.contactMethod : "Continue";
+    btnNext.textContent = state.step === stepNames.length ? "Send request via " + state.contactMethod : "Continue";
     btnNext.type = "button";
-    if (channelNote) channelNote.hidden = state.step !== 5;
+    if (channelNote) channelNote.hidden = state.step !== stepNames.length;
     if (handoff) handoff.hidden = true;
     root.setAttribute("data-step", String(state.step));
-    if (state.step === 5) updateReview();
+    if (state.step === stepNames.length) updateReview();
     updateIsland();
     updateIslandVisibility();
     if (shouldScroll !== false) {
@@ -371,6 +388,8 @@
     set("cake", c ? c.formValue : "");
     set("size", state.size);
     set("flavor", state.flavor);
+    set("quantity", state.quantity);
+    set("occasion", state.occasion);
     set("message", state.cakeMessage);
     set("date", state.date);
     set("name", state.name);
@@ -385,8 +404,8 @@
     if (channelNote) channelNote.textContent = state.contactMethod === "Messenger"
       ? "Your order details will be copied, then Messenger will open. Paste the message and tap Send."
       : "Your order summary will be ready in WhatsApp. Tap Send there to submit it.";
-    btnNext.textContent = state.step === 5 ? "Send request via " + state.contactMethod : "Continue";
-    if (state.step === 5) updateReview();
+    btnNext.textContent = state.step === stepNames.length ? "Send request via " + state.contactMethod : "Continue";
+    if (state.step === stepNames.length) updateReview();
   }
 
   function updateReview() {
@@ -395,17 +414,21 @@
     const cake = CAKES[state.cakeKey];
     const details = {
       cake: cake ? cake.label : "",
+      quantity: state.quantity + (state.quantity === "1" ? " cake" : " cakes"),
       serving: [state.size, state.flavor].filter(Boolean).join(" · "),
       colors: state.icing + " buttercream · " + state.accent + " decorations",
+      occasion: state.occasion || "Not specified",
       date: state.date && new Date(state.date + "T12:00:00Z").toLocaleDateString("en-PH", {
         day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
       }),
-      design: state.designDescription.trim() || "Reference photo provided",
-      message: state.cakeMessage.trim()
+      design: state.designDescription.trim() || (photoInput.files && photoInput.files.length ? "Photo: " + photoInput.files[0].name : (state.cakeKey === "custom" ? "Reference needed" : "No extra reference")),
+      message: state.cakeMessage.trim() || "None",
+      fulfillment: state.fulfillment === "delivery" ? "Delivery · " + state.address : "Pickup",
+      contact: state.contactMethod,
     };
     review.querySelectorAll("[data-review]").forEach(function (value) {
       value.textContent = details[value.dataset.review];
-      value.parentElement.hidden = !value.textContent;
+      value.parentElement.hidden = !value.textContent || value.textContent === "None";
     });
   }
 
@@ -413,57 +436,48 @@
     return Boolean(state.designDescription.trim() || (photoInput.files && photoInput.files.length));
   }
 
-  function showBriefError() {
-    status.textContent = "Please add a reference photo or describe the cake you have in mind.";
+  function showError(message, field) {
+    status.textContent = message;
     status.className = "form-status is-error";
-    descriptionInput.setAttribute("aria-invalid", "true");
-    descriptionInput.focus({ preventScroll: true });
-    descriptionInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (field) {
+      field.setAttribute("aria-invalid", "true");
+      field.focus({ preventScroll: true });
+      field.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return false;
+  }
+
+  function showBriefError() {
+    showError("For a Custom cake, add a reference photo or describe your design.", descriptionInput);
   }
 
   function validateStep() {
-    if (state.step === 1 && !state.cakeKey) {
-      status.textContent = "Choose a cake design to continue.";
-      status.className = "form-status is-error";
-      return false;
+    if (state.step === 1) {
+      if (!state.cakeKey) return showError("Choose a cake style to continue.", root.querySelector("[data-pick-cake]"));
+      if (!state.size) return showError("Choose a size for your cake.", document.querySelector("#size-options input"));
+      if (!state.flavor) return showError("Choose a flavor.", document.querySelector('[name="flavor_ui"]'));
     }
-    if (state.step === 2 && !state.size) {
-      status.textContent = "Choose a size.";
-      status.className = "form-status is-error";
-      return false;
-    }
-    if (state.step === 3 && !state.flavor) {
-      status.textContent = "Choose a flavor.";
-      status.className = "form-status is-error";
-      return false;
-    }
-    if (state.step === 4) {
-      if (!hasDesignBrief()) {
+    if (state.step === 2) {
+      dateInput.min = minDate();
+      if (!state.date) return showError("Choose the date you need your cake.", dateInput);
+      if (state.date < dateInput.min) return showError("Choose a date at least 3 days from today.", dateInput);
+      const image = photoInput.files && photoInput.files[0];
+      if (image && image.size > 25 * 1024 * 1024) return showError("That photo is over 25 MB. Choose a smaller image and try again.", photoInput);
+      if (image && image.type && !image.type.startsWith("image/")) return showError("Please choose an image file for your cake reference.", photoInput);
+      if (state.cakeKey === "custom" && !hasDesignBrief()) {
         showBriefError();
         return false;
       }
-      if (!state.date) {
-        status.textContent = "Pick your cake date (at least 3 days ahead).";
-        status.className = "form-status is-error";
-        return false;
-      }
-      if (state.date < dateInput.min) {
-        status.textContent = "Please choose a date at least 3 days from today.";
-        status.className = "form-status is-error";
-        return false;
-      }
     }
-    if (state.step === 5) {
-      if (!state.name.trim() || !state.phone.trim()) {
-        status.textContent = "Name and mobile number are required.";
-        status.className = "form-status is-error";
-        return false;
-      }
-      if (state.fulfillment === "delivery" && !state.address.trim()) {
-        status.textContent = "Add a full delivery address.";
-        status.className = "form-status is-error";
-        return false;
-      }
+    if (state.step === 3) {
+      const nameInput = document.getElementById("wizard-name");
+      const phoneInput = document.getElementById("wizard-phone");
+      const emailInput = document.getElementById("wizard-email");
+      if (!state.name.trim()) return showError("Add your name so we know who to reply to.", nameInput);
+      const digitCount = state.phone.replace(/\D/g, "").length;
+      if (digitCount < 7 || digitCount > 15) return showError("Enter a valid mobile number with its country code.", phoneInput);
+      if (emailInput.value && !emailInput.checkValidity()) return showError("Check the email address or leave it blank.", emailInput);
+      if (state.fulfillment === "delivery" && !state.address.trim()) return showError("Add your full delivery address, including barangay and a nearby landmark.", addressInput);
     }
     status.textContent = "";
     status.className = "form-status";
@@ -527,6 +541,48 @@
     });
   }
 
+  occasionInput.addEventListener("change", function () {
+    state.occasion = occasionInput.value;
+    syncFormFields();
+  });
+
+  quantityInput.addEventListener("change", function () {
+    state.quantity = quantityInput.value;
+    syncFormFields();
+  });
+
+  function updatePhotoSelection() {
+    const file = photoInput.files && photoInput.files[0];
+    if (!file) {
+      photoSelected.hidden = true;
+      photoSelectedName.textContent = "";
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      photoInput.value = "";
+      updatePhotoSelection();
+      showError("That photo is over 25 MB. Choose a smaller image and try again.", photoInput);
+      return;
+    }
+    const sizeInMb = Math.max(0.1, file.size / (1024 * 1024)).toFixed(1);
+    photoSelectedName.textContent = file.name + " · " + sizeInMb + " MB";
+    photoSelected.hidden = false;
+    if (status.classList.contains("is-error")) {
+      status.textContent = "";
+      status.className = "form-status";
+    }
+  }
+  photoInput.addEventListener("change", function () {
+    updatePhotoSelection();
+    updateBrief();
+  });
+  photoRemove.addEventListener("click", function () {
+    photoInput.value = "";
+    updatePhotoSelection();
+    updateBrief();
+    photoInput.focus();
+  });
+
   root.querySelectorAll('[name="contact_channel_pick"]').forEach(function (radio) {
     radio.addEventListener("change", function () {
       state.contactMethod = radio.value;
@@ -583,23 +639,14 @@
   });
 
   btnNext.addEventListener("click", function () {
-    if (state.step === 5) {
+    if (state.step === stepNames.length) {
       if (!validateStep()) {
-        status.focus();
-        return;
-      }
-      const email = document.getElementById("wizard-email");
-      if (email && email.value && !email.checkValidity()) {
-        email.reportValidity();
         return;
       }
       form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
       return;
     }
-    if (!validateStep()) {
-      if (document.activeElement !== descriptionInput) status.focus();
-      return;
-    }
+    if (!validateStep()) return;
     if (state.step === 1) renderSizes();
     setStep(state.step + 1);
   });
@@ -608,7 +655,7 @@
     state.designDescription = descriptionInput.value;
     if (hasDesignBrief()) {
       descriptionInput.removeAttribute("aria-invalid");
-      if (status.textContent === "Please add a reference photo or describe the cake you have in mind.") {
+      if (status.textContent.indexOf("For a Custom cake") === 0) {
         status.textContent = "";
         status.className = "form-status";
       }
@@ -616,7 +663,6 @@
     syncFormFields();
   }
   descriptionInput.addEventListener("input", updateBrief);
-  photoInput.addEventListener("change", updateBrief);
 
   if (messengerCopyButton && messengerCopy) {
     messengerCopyButton.addEventListener("click", function () {
@@ -639,33 +685,32 @@
   let sending = false;
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    if (state.step !== 5) {
+    if (state.step !== stepNames.length) {
       if (validateStep()) setStep(state.step + 1);
       return;
     }
     if (!state.cakeKey || !state.size || !state.flavor) {
-      setStep(!state.cakeKey ? 1 : (!state.size ? 2 : 3));
+      setStep(1);
       validateStep();
       return;
     }
     dateInput.min = minDate();
     if (!state.date || state.date < dateInput.min) {
-      setStep(4);
-      status.textContent = "Please choose a date at least 3 days from today.";
-      status.className = "form-status is-error";
+      setStep(2);
+      showError("Choose a date at least 3 days from today.", dateInput);
       return;
     }
-    if (!hasDesignBrief()) {
-      setStep(4);
+    if (state.cakeKey === "custom" && !hasDesignBrief()) {
+      setStep(2);
       showBriefError();
       return;
     }
-    if (!validateStep() || sending) return;
     state.name = document.getElementById("wizard-name").value.trim();
     state.phone = document.getElementById("wizard-phone").value.trim();
     state.email = document.getElementById("wizard-email").value.trim();
     state.notes = document.getElementById("wizard-notes").value.trim();
     state.address = document.getElementById("wizard-address").value.trim();
+    if (!validateStep() || sending) return;
     syncFormFields();
     sending = true;
     updateProgress();
@@ -684,10 +729,29 @@
     }
     handoffLink.href = handoffUrl;
     handoffLink.textContent = isMessenger ? "Open Messenger" : "Open WhatsApp";
+    handoffLink.target = "_blank";
+    handoffLink.rel = "noopener noreferrer";
     handoffLink.hidden = false;
     if (messengerFallback) {
       messengerFallback.hidden = !isMessenger;
       messengerCopy.value = message;
+    }
+    // Messenger must open directly from the user's click. Waiting for the
+    // Formspree request first can lose the browser's user activation and leave
+    // the customer on this page when that request is slow or rejected.
+    let messengerOpened = false;
+    if (isMessenger) {
+      handoff.hidden = false;
+      handoffStatus.textContent = "Opening Messenger… Your order summary is copied so you can paste it into the chat.";
+      try {
+        const messengerWindow = window.open(MESSENGER_URL, "_blank");
+        if (messengerWindow) {
+          messengerWindow.opener = null;
+          messengerOpened = true;
+        }
+      } catch (error) {
+        // Keep the visible Open Messenger link as a direct fallback.
+      }
     }
     fetch(FORM_URL, {
       method: "POST",
@@ -708,10 +772,13 @@
           ? (copied ? "Order summary copied. Paste it into Messenger and tap Send." : "Copy the order summary below, then paste it into Messenger and tap Send.")
           : "WhatsApp is ready with your order details. Tap Send in WhatsApp to finish.";
         handoff.hidden = false;
-        if (isMessenger && messengerFallback) messengerFallback.hidden = copied;
+        if (isMessenger && messengerFallback) messengerFallback.hidden = false;
         form.classList.add("is-sent");
         status.focus();
-        if (!isMessenger || copied) window.location.assign(handoffUrl);
+        if (!isMessenger) window.location.assign(handoffUrl);
+        if (isMessenger && !messengerOpened) {
+          handoffStatus.textContent += " If Messenger did not open, use the button below.";
+        }
       })
       .catch(function () {
         sending = false;
@@ -726,6 +793,7 @@
           : "WhatsApp is ready with your order details. Tap Send in WhatsApp to finish.";
         handoff.hidden = false;
         if (isMessenger && messengerFallback) messengerFallback.hidden = false;
+        if (isMessenger && !messengerOpened) handoffStatus.textContent += " Use the Open Messenger button below.";
       })
       .finally(function () { window.clearTimeout(requestTimeout); });
   });

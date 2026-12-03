@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://www.thewhitecakes.com/order/">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="../css/styles.css?v=20261203-order-contact-v2">
-  <link rel="stylesheet" href="../css/order-wizard.css?v=20261203-order-contact-v2">
+  <link rel="stylesheet" href="../css/order-wizard.css?v=20261203-order-messenger-v3">
   <meta property="og:site_name" content="The White Cakes - Cebu">
   <meta property="og:locale" content="en_PH">
   <meta property="og:description" content="Choose your cake, date and delivery details, then send your request to White Cakes Cebu on WhatsApp or Messenger.">
@@ -120,13 +120,11 @@
 
       <div class="order-wizard-main">
         <ol id="order-progress" class="order-progress" aria-label="Order steps">
-          <li data-step-dot="1" class="is-active" aria-label="Step 1: Design"><button type="button" class="step-jump" disabled>Design</button></li>
-          <li data-step-dot="2" aria-label="Step 2: Size"><button type="button" class="step-jump" disabled>Size</button></li>
-          <li data-step-dot="3" aria-label="Step 3: Flavor"><button type="button" class="step-jump" disabled>Flavor</button></li>
-          <li data-step-dot="4" aria-label="Step 4: Your cake idea"><button type="button" class="step-jump" disabled>Cake idea</button></li>
-          <li data-step-dot="5" aria-label="Step 5: Details"><button type="button" class="step-jump" disabled>Details</button></li>
+          <li data-step-dot="1" class="is-active" aria-label="Step 1: Cake"><button type="button" class="step-jump" disabled>Cake</button></li>
+          <li data-step-dot="2" aria-label="Step 2: Date and design"><button type="button" class="step-jump" disabled>Date &amp; design</button></li>
+          <li data-step-dot="3" aria-label="Step 3: Your details"><button type="button" class="step-jump" disabled>Details</button></li>
         </ol>
-        <p id="order-step-count" class="order-step-count" aria-live="polite" aria-atomic="true">Step 1 of 5 · Design</p>
+        <p id="order-step-count" class="order-step-count" aria-live="polite" aria-atomic="true">Step 1 of 3 · Cake</p>
 
         <form id="order-wizard-form" class="order-wizard-form" action="https://formspree.io/f/xjywgqvq" method="post" enctype="multipart/form-data">
           <p id="wizard-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
@@ -136,6 +134,8 @@
           <input type="hidden" name="cake" value="">
           <input type="hidden" name="size" value="">
           <input type="hidden" name="flavor" value="">
+          <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="occasion" value="">
           <input type="hidden" name="message" value="">
           <input type="hidden" name="date" value="">
           <input type="hidden" name="name" value="">
@@ -170,6 +170,22 @@
                 <span>Custom</span>
               </button>
             </div>
+            <div class="wizard-choice-group" id="size-choice-group">
+              <h3>Choose a size</h3>
+              <p class="hint-inline" id="size-hint">Choose a cake style first to see available sizes.</p>
+              <div id="size-options" class="pick-row" role="group" aria-label="Available cake sizes" aria-describedby="size-hint"></div>
+            </div>
+            <div class="wizard-choice-group">
+              <h3>Choose a flavor</h3>
+              <p class="hint-inline">Our kitchen will confirm flavor availability with your order.</p>
+              <div class="pick-row flavor-pills">
+                <label class="pick-btn" data-pick-flavor="Chocolate" style="--pill-accent:#5c4033"><input type="radio" name="flavor_ui" value="Chocolate">Chocolate</label>
+                <label class="pick-btn is-selected" data-pick-flavor="Vanilla"><input type="radio" name="flavor_ui" value="Vanilla" checked>Vanilla</label>
+                <label class="pick-btn" data-pick-flavor="Ube" style="--pill-accent:#9b7bb8"><input type="radio" name="flavor_ui" value="Ube">Ube</label>
+                <label class="pick-btn" data-pick-flavor="Mango" style="--pill-accent:#e8a54b"><input type="radio" name="flavor_ui" value="Mango">Mango</label>
+                <label class="pick-btn" data-pick-flavor="Red Velvet" style="--pill-accent:#a63d4a"><input type="radio" name="flavor_ui" value="Red Velvet">Red Velvet</label>
+              </div>
+            </div>
             <div class="designer-options">
               <fieldset class="designer-group"><legend>Buttercream color</legend><div class="color-options" id="icing-options">
                 <label class="color-option"><input type="radio" name="icing_pick" value="Ivory" checked><span style="--swatch:#f4eadb"></span>Ivory</label>
@@ -187,73 +203,76 @@
               </div></fieldset>
               <p class="hint-inline">Colors are preferences; we’ll confirm the final design with you.</p>
             </div>
+            <div class="wizard-field">
+              <label for="wizard-cake-message">Words on the cake <span class="opt">(optional)</span></label>
+              <input id="wizard-cake-message" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Happy Birthday, Ana">
+              <p class="hint-inline">Keep it short so it fits on your cake.</p>
+            </div>
           </section>
 
           <section data-step-panel="2" hidden>
-            <h2 class="order-step-title">Size</h2>
-            <div id="size-options" class="pick-row"></div>
-          </section>
-
-          <section data-step-panel="3" hidden>
-            <h2 class="order-step-title">Flavor</h2>
-            <p class="hint-inline">Baked inside — shown on the label below your preview.</p>
-            <div class="pick-row flavor-pills">
-              <label class="pick-btn" data-pick-flavor="Chocolate" style="--pill-accent: #5c4033"><input type="radio" name="flavor_ui">Chocolate</label>
-              <label class="pick-btn" data-pick-flavor="Vanilla"><input type="radio" name="flavor_ui">Vanilla</label>
-              <label class="pick-btn" data-pick-flavor="Ube" style="--pill-accent: #9b7bb8"><input type="radio" name="flavor_ui">Ube</label>
-              <label class="pick-btn" data-pick-flavor="Mango" style="--pill-accent: #e8a54b"><input type="radio" name="flavor_ui">Mango</label>
-              <label class="pick-btn" data-pick-flavor="Red Velvet" style="--pill-accent: #a63d4a"><input type="radio" name="flavor_ui">Red Velvet</label>
+            <h2 class="order-step-title">When do you need it?</h2>
+            <div class="wizard-field">
+              <label for="wizard-date">Date needed</label>
+              <input id="wizard-date" type="date" required aria-describedby="wizard-date-hint">
+              <p class="hint-inline" id="wizard-date-hint">Please allow at least 3 days for every made-to-order cake.</p>
             </div>
-          </section>
-
-          <section data-step-panel="4" hidden>
-            <h2 class="order-step-title">Your cake idea</h2>
+            <div class="wizard-field">
+              <label for="wizard-occasion">What are you celebrating? <span class="opt">(optional)</span></label>
+              <select id="wizard-occasion">
+                <option value="">Choose an occasion</option>
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>Wedding</option>
+                <option>Christening</option>
+                <option>Graduation</option>
+                <option>Thank you or gift</option>
+                <option>Other</option>
+              </select>
+            </div>
             <div class="design-brief" id="design-brief">
               <p class="design-brief-title">Show us or tell us what you have in mind</p>
-              <p class="design-brief-hint" id="brief-hint">Add a reference photo, describe your cake, or do both. At least one is required.</p>
+              <p class="design-brief-hint" id="brief-hint">For a Custom cake, add a photo or a short description. For a signature style, this is optional.</p>
               <div class="wizard-field">
-                <label for="wizard-photo">Reference photo <span class="opt">(optional if you describe your cake)</span></label>
-                <input id="wizard-photo" name="photo" type="file" accept="image/*" aria-describedby="brief-hint">
+                <label for="wizard-photo">Reference photo <span class="opt">(optional)</span></label>
+                <input id="wizard-photo" name="photo" type="file" accept="image/*" aria-describedby="brief-hint photo-hint">
+                <p class="hint-inline" id="photo-hint">One image, up to 25 MB. JPG, PNG, WebP or HEIC works best.</p>
+                <p class="photo-selected" id="photo-selected" hidden><span id="photo-selected-name"></span><button type="button" id="photo-remove" aria-label="Remove reference photo">Remove</button></p>
               </div>
               <div class="brief-or" aria-hidden="true"><span>or</span></div>
               <div class="wizard-field brief-description">
-                <label for="wizard-design-description">Describe your cake <span class="opt">(optional if you add a photo)</span></label>
+                <label for="wizard-design-description">Describe your cake <span class="opt">(optional)</span></label>
                 <textarea id="wizard-design-description" name="design_description" rows="4" maxlength="1500" placeholder="Tell us about the look, colors, occasion or details you have in mind…" aria-describedby="brief-hint"></textarea>
               </div>
             </div>
-            <div class="wizard-field">
-              <label for="wizard-cake-message">Words on the cake</label>
-              <input id="wizard-cake-message" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Happy Birthday, Ana">
-            </div>
-            <div class="wizard-field">
-              <label for="wizard-date">Date needed</label>
-              <input id="wizard-date" type="date" required>
-              <p class="hint-inline">At least 3 days from today.</p>
-            </div>
           </section>
 
-          <section data-step-panel="5" hidden>
+          <section data-step-panel="3" hidden>
             <h2 class="order-step-title">Your details</h2>
             <div class="review-box">
               <h3>Your cake at a glance</h3>
               <dl id="order-review">
                 <div><dt>Cake</dt><dd data-review="cake"></dd></div>
+                <div><dt>Quantity</dt><dd data-review="quantity"></dd></div>
                 <div><dt>Size &amp; flavor</dt><dd data-review="serving"></dd></div>
                 <div><dt>Colors</dt><dd data-review="colors"></dd></div>
+                <div><dt>Occasion</dt><dd data-review="occasion"></dd></div>
                 <div><dt>Date</dt><dd data-review="date"></dd></div>
                 <div><dt>Design brief</dt><dd data-review="design"></dd></div>
-                <div hidden><dt>Cake message</dt><dd data-review="message"></dd></div>
+                <div><dt>Cake message</dt><dd data-review="message"></dd></div>
+                <div><dt>Pickup or delivery</dt><dd data-review="fulfillment"></dd></div>
+                <div><dt>Reply via</dt><dd data-review="contact"></dd></div>
               </dl>
               <p>Final price and availability will be confirmed before payment.</p>
             </div>
             <div class="wizard-field">
               <label for="wizard-name">Full name</label>
-              <input id="wizard-name" type="text" autocomplete="name" required>
+              <input id="wizard-name" type="text" maxlength="100" autocomplete="name" required>
             </div>
             <div class="wizard-field">
               <label for="wizard-phone">Mobile number</label>
-              <input id="wizard-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +63 9XX XXX XXXX" required aria-describedby="wizard-phone-hint">
-              <p class="hint-inline" id="wizard-phone-hint">We’ll use this number to confirm your date and order details.</p>
+              <input id="wizard-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="e.g. +63 9XX XXX XXXX" required aria-describedby="wizard-phone-hint">
+              <p class="hint-inline" id="wizard-phone-hint">Include your country code. We’ll use this number to confirm your date and order details.</p>
             </div>
             <div class="wizard-field">
               <label for="wizard-email">Email <span class="opt">(optional)</span></label>
@@ -274,13 +293,25 @@
                 <label class="pick-btn"><input type="radio" name="fulfillment_pick" value="delivery"> Delivery</label>
               </div>
             </fieldset>
+            <div class="wizard-field quantity-field">
+              <label for="wizard-quantity">How many cakes?</label>
+              <select id="wizard-quantity" aria-describedby="quantity-hint">
+                <option value="1" selected>1 cake</option>
+                <option value="2">2 cakes, same design</option>
+                <option value="3">3 cakes, same design</option>
+                <option value="4">4 cakes, same design</option>
+                <option value="5">5 cakes, same design</option>
+              </select>
+              <p class="hint-inline" id="quantity-hint">For different designs, tell us in the notes and we’ll help arrange the order.</p>
+            </div>
             <div class="wizard-field" id="wizard-address-field" hidden>
               <label for="wizard-address">Delivery address</label>
               <textarea id="wizard-address" rows="3" maxlength="500" autocomplete="street-address"></textarea>
             </div>
             <div class="wizard-field">
-              <label for="wizard-notes">Notes</label>
-              <textarea id="wizard-notes" rows="3" maxlength="500"></textarea>
+              <label for="wizard-notes">Allergies or other notes <span class="opt">(optional)</span></label>
+              <textarea id="wizard-notes" rows="3" maxlength="500" placeholder="Please share allergies, delivery details or other requests."></textarea>
+              <p class="hint-inline">We’ll confirm what the kitchen can accommodate.</p>
             </div>
           </section>
 
@@ -293,7 +324,7 @@
           </div>
           <div class="order-handoff" id="order-handoff" hidden>
             <p id="order-handoff-status" role="status" aria-live="polite"></p>
-            <a class="btn" id="order-handoff-link" href="https://wa.me/639474382632" rel="noopener noreferrer">Open WhatsApp</a>
+            <a class="btn" id="order-handoff-link" href="https://wa.me/639474382632" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
             <div class="messenger-fallback" id="messenger-fallback" hidden>
               <label for="messenger-order-copy">Copy this order summary into Messenger</label>
               <textarea id="messenger-order-copy" rows="9" readonly></textarea>
@@ -323,7 +354,7 @@
     <a data-wa href="https://wa.me/639474382632" rel="noopener noreferrer">WhatsApp</a>
   </nav>
   <script src="../js/main.js?v=20261203-order-contact-v2" defer></script>
-  <script src="../js/order-wizard.js?v=20261203-order-contact-v2" defer></script>
+  <script src="../js/order-wizard.js?v=20261203-order-messenger-v3" defer></script>
   <script src="/js/analytics-consent.js" defer></script>
 </body>
 </html>
