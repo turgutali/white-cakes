@@ -2,8 +2,8 @@
 
 **Last verified:** 2026-12-03 (UTC)
 **Production host:** <https://www.thewhitecakes.com>
-**Production deployment tested for the custom-cake redirect:** `dpl_2n5cewWhPyTKwPk2BipYfUtGp1JM` (`white-cakes-3dp3rwc2n-whitecake.vercel.app`)
-**Source commit tested:** `0e2166c` (`Redirect stale custom cake guide URL`)
+**Production deployment tested for the FAQ canonical redirect:** `dpl_HC7sJ4i1we212hVTYi2iJw84rZN9` (`white-cakes-3dp3rwc2n-whitecake.vercel.app`)
+**Source commit tested:** `e0c6bc2` (`Canonicalize FAQ URL across site`)
 
 ## Executive summary
 
@@ -22,7 +22,7 @@ The confirmed infrastructure issue was that production had HSTS but lacked four 
 | Sampled canonicals and JSON-LD syntax are valid | PASS | Live canonical links match the final URLs; JSON-LD parses on all five sampled pages. |
 | Google/Bing rich-result eligibility and external structured-data validation | NOT VERIFIED | JSON syntax was parsed locally. Google Rich Results Test and other schema eligibility tools were not run. |
 | Production security response headers | FIXED | Four missing headers were added and then observed on HTML, sitemap, robots, and llms responses. HSTS was already present. |
-| Search Console/Bing submission state for the current sitemap | OWNER ACTION REQUIRED | The latest documented Google sitemap submission is historical (197 discovered URLs on 2026-11-19); the repository sitemap now has 344 URLs. Current Search Console and Bing reports were not available. |
+| Google Search Console sitemap and indexing requests | PARTIAL | Current sitemap is successful with 344 discovered pages; 11 individual crawl requests were confirmed accepted, but request acceptance does not confirm indexing. Bing status remains unavailable. |
 | Automated smoke check has run in hosted GitHub Actions | PASS | GitHub Actions run `47006325237` completed successfully for source commit `4f18869659c4bd5f90ee7f4c1410fbb80c784428`; local production smoke also passed with zero failures. |
 
 ## Confirmed root causes and evidence
@@ -31,6 +31,7 @@ The confirmed infrastructure issue was that production had HSTS but lacked four 
 2. **The first Git push did not move the production alias.** GitHub reported a successful Vercel check, but `vercel inspect www.thewhitecakes.com` still pointed to the previous production deployment. The authenticated CLI deployed the committed archive and explicitly promoted it. The alias then resolved to the new deployment, and the new headers were observed on the live domain. The later report/workflow commit was automatically deployed and promoted by the existing Git integration; the alias was checked again.
 3. **Search Console shows excluded URLs, but no single cause for broader visibility is established.** On 2026-12-03, the current sitemap was successful with 344 discovered pages. The Page indexing report snapshot (last updated 2026-11-27) showed 271 indexed and 86 not indexed: 5 alternate canonical URLs, 1 404, 57 discovered but not indexed, and 23 crawled but not indexed. Those counts are a dated snapshot, not evidence that all 344 sitemap URLs should already be indexed. Search Console records a real Google crawl for the Bento URL; complete server request logs remain unavailable.
 4. **A stale custom-cake guide URL returned 404.** Search Console identified `/how-to-brief-a-custom-cake-cebu/` as one 404 URL. A direct production GET confirmed HTTP 404, while the matching current guide `/journal/how-to-brief-a-custom-cake-cebu.html` returns HTTP 200 and is linked from current site content. A permanent redirect now maps the stale URL to that guide. The live GET after deployment returned HTTP 200 at the guide destination in one redirect; the guide itself was unchanged. On 2026-12-03, Search Console accepted a validation request for the 404 issue (“Validation started”). This means Google will recheck the affected URL; it does not guarantee a specific indexing result.
+5. **The obsolete FAQ `index.html` alias was not canonical.** The URL returned the FAQ content with a canonical pointing to `/faq/`, while the old variant was absent from the sitemap and had site links pointing to it. A permanent Vercel redirect now maps `/faq/index.html` to `/faq/`; 11 tracked HTML pages and the SEO page generator now link to `/faq/`. Search Console confirmed `/faq/` is already on Google. The old alias was not submitted for indexing.
 
 ## Before-and-after production tests
 
@@ -84,7 +85,12 @@ An independent web retrieval tool could not retrieve the homepage, robots.txt, o
 
 ## Search engine submission status
 
-- **Google Search Console:** In Brave, the submitted `/sitemap.xml` showed **Success**, submitted 2026-11-27, last read 2026-12-03, 344 discovered pages, and 0 discovered videos. The Page indexing report was last updated 2026-11-27: 271 indexed; 86 not indexed (5 alternate canonical URLs, 1 404, 57 discovered-not-indexed, 23 crawled-not-indexed). The 57 discovered URLs showed no crawl date in sample rows; the 23 crawled-not-indexed sample rows were last crawled 2026-11-28 or 2026-11-29. The crawled-not-indexed detail panel showed validation started 2026-12-03; this review did not initiate that action. Treat coverage as a dated snapshot, not a guaranteed sitemap-to-index ratio.
+- **Google Search Console sitemap:** In Brave, the submitted `/sitemap.xml` showed **Success**, submitted 2026-11-27, last read 2026-12-03, 344 discovered pages, and 0 discovered videos. The Page indexing report was last updated 2026-11-27: 271 indexed; 86 not indexed (5 alternate canonical URLs, 1 404, 57 discovered-not-indexed, 23 crawled-not-indexed). This is a dated snapshot, not a current result for every URL. All 57 discovered URLs in the supplied export were present in the sitemap. The FAQ alias was the one crawled-not-indexed URL from the 23-row export that was absent from the sitemap; its canonical target `/faq/` is indexed.
+- **Coverage drilldown audit (2026-12-03):** The two user-supplied CSV exports contained 80 URLs (57 discovered-not-indexed and 23 crawled-not-indexed in the 2026-11-27 report). Before the FAQ redirect deployment, all 80 requested URLs returned HTTP 200 with `text/html` on direct production GETs, no `noindex` directive, and substantial HTML content without JavaScript execution. The 57 discovered URLs were in the sitemap; 22 of the 23 crawled URLs were in it. The 23-page sample had a median of about 523 main-content words; the 57-page sample median was about 363. One page measured 246 words. No same-language pair in the sample exceeded 0.222 three-word-shingle similarity. This audit found no confirmed sitewide HTTP, robots, `noindex`, or duplicate-content cause. These results establish technical fetchability, not that Google will index every URL.
+- **FAQ URL before/after:** Before the fix, `/faq/index.html` returned 200, declared `/faq/` as canonical, and was not in the sitemap. After commit `e0c6bc2` was promoted, it permanently redirects to `/faq/` in one hop; `/faq/` returns 200, is the sitemap URL, and Search Console reports it indexed. The production smoke checker passed the redirect check.
+- **Current URL Inspection spot checks:** Google reported these older drilldown examples as already indexed: `/journal/farewell-cake-cebu.html`, `/corporate-cake-orders-cebu-tagalog/`, `/journal/welcome-home-cake-cebu.html`, `/birthday-cakes-cebu-ceb/`, `/birthday-cakes-cebu-tagalog/`, `/anniversary-cakes-cebu-tagalog/`, `/wedding-cakes-cebu-tagalog/`, `/cake-delivery-lapu-lapu-ceb/`, `/christmas-cakes-cebu-tagalog/`, and the canonical target `/faq/`. This confirms the 2026-11-27 exclusion report is stale for at least some rows. Google currently reported `/anniversary-cakes-cebu-ceb/`, `/bento-cakes-cebu-ceb/`, `/bento-cakes-cebu-tagalog/`, `/custom-cakes-cebu-ceb/`, `/cake-delivery-mandaue-ceb/`, `/ordering-ceb/`, `/order/`, `/ordering-tagalog/`, `/bouquet-cakes-cebu-tagalog/`, and `/journal/cebu-cake-calendar-2027-ceb.html` as not indexed. `/cake-delivery-cebu-city-ceb/` was reported as “URL unknown,” with no referring sitemap/page detected in its live Inspection view, despite appearing in the export; the 2027 calendar page had the same discrepancy. These URL Inspection results can also change as Google processes requests.
+- **Google indexing requests accepted (2026-12-03):** Search Console visibly confirmed each URL was added to the priority crawl queue. The accepted set is `/anniversary-cakes-cebu-ceb/`, `/bento-cakes-cebu-ceb/`, `/bento-cakes-cebu-tagalog/`, `/cake-delivery-cebu-city-ceb/`, `/custom-cakes-cebu-ceb/`, `/cake-delivery-mandaue-ceb/`, `/ordering-ceb/`, `/order/`, `/ordering-tagalog/`, `/bouquet-cakes-cebu-tagalog/`, and `/journal/cebu-cake-calendar-2027-ceb.html` (11 URLs). The result shown was “Indexing requested” / URL added to a priority crawl queue. This is **not** confirmation that any URL has since been crawled or indexed. The remaining canonical URLs are represented by the successful 344-URL sitemap; the FAQ alias was correctly excluded and redirected. We did not make 80/80 individual requests and do not claim the remaining URLs are indexed.
+- **Validation status for the 404 report:** Search Console showed “Validation started” for the stale custom-cake URL issue on 2026-12-03. This report does not claim Google has completed the recheck.
 - **Bento URL Inspection:** `/bento-cakes-cebu/` showed “URL is on Google” and “Page is indexed”; last crawl was 2026-12-02 20:09. Product snippets showed one valid, eligible item. Google listed missing `review` and `aggregateRating` as optional, non-critical fields; do not add fabricated reviews. Breadcrumbs and merchant listing items were also detected as valid, with non-critical notices.
 - **Bing Webmaster Tools:** Historical documentation records a 59-URL sitemap as Processing on 2026-11-18 and an IndexNow notification. Current processing and AI Performance reports were not available: **OWNER ACTION REQUIRED**.
 - **IndexNow:** Historical notes record accepted URL batches, including 175 changed canonical URLs on 2026-11-19. No new notification was sent for this infrastructure-only change.
@@ -99,6 +105,7 @@ An independent web retrieval tool could not retrieve the homepage, robots.txt, o
 ## Changes and files
 
 - `vercel.json` — added four global response headers and a permanent redirect for the stale custom-cake guide URL while retaining the two existing Bento redirects.
+- `vercel.json`, 11 tracked HTML pages, and `scripts/build_seo_pages.py` — permanently redirect the obsolete FAQ alias to `/faq/` and emit `/faq/` links in generated output.
 - `scripts/check_live_visibility.py` — added a no-dependency production checker for raw HTML, canonical links, robots directives, JSON-LD syntax, challenge text, security headers, the legacy URL redirect, discovery resources, and simulated crawler user agents.
 - `.github/workflows/live-visibility-smoke.yml` — added scheduled daily checks at 01:17 UTC, a `workflow_dispatch` entry point, and a focused push trigger. The workflow uses read-only repository permissions and requires no secrets.
 - `docs/AI_VISIBILITY.md` — this report and rollback procedure.
@@ -111,7 +118,7 @@ Untracked owner files present before this work were left untouched and were excl
 
 ## Remaining issues and owner actions
 
-1. Review Search Console URL Inspection, Page Indexing, crawl statistics, Performance, and Core Web Vitals while signed in; resubmit the current 344-URL sitemap if appropriate.
+1. Review Search Console URL Inspection and Page Indexing after Google processes the 11 accepted requests. The sitemap is already successful with 344 discovered pages; verify coverage rather than repeatedly resubmitting it. Where a URL still has no referring page or sitemap evidence, check internal links and the current sitemap URL before requesting indexing.
 2. Review Bing Webmaster Tools sitemap processing and AI Performance; verify IndexNow key ownership and send future URL batches only after content changes.
 3. Enable/confirm GitHub Actions and check the first scheduled run. Configure alert routing if the owner wants notifications outside the repository UI.
 4. If authenticated AI crawler traffic must be proven, provide a request-log source that exposes source IPs or an authoritative verified-bot classification. Current Vercel CDN records expose User-Agent and country but not raw IP, so do not treat those User-Agent strings as proof. Logs older than 12 hours require the Vercel entitlement noted above. Keep simulated and observed-but-unverified requests separate in reports.
@@ -124,13 +131,13 @@ The security header change and checker add no paid service. The daily GitHub Act
 
 ## Rollback procedure
 
-The last-known-good production deployment before the legacy URL redirect was `dpl_G4yEpAgQ1hmSjvyDNacVY1xmtYSY` (`white-cakes-8a3xiumeb-whitecake.vercel.app`). To restore it with the authenticated Vercel CLI if the redirect causes trouble:
+The last-known-good production deployment before the FAQ canonical change (but after the custom-cake redirect and security headers) was `dpl_2n5cewWhPyTKwPk2BipYfUtGp1JM` (`white-cakes-3dp3rwc2n-whitecake.vercel.app`). To restore it with the authenticated Vercel CLI if the FAQ redirect causes trouble:
 
 ```sh
-vercel promote dpl_G4yEpAgQ1hmSjvyDNacVY1xmtYSY --scope whitecake --yes
+vercel promote dpl_2n5cewWhPyTKwPk2BipYfUtGp1JM --scope whitecake --yes
 ```
 
-Then verify `vercel inspect www.thewhitecakes.com --json --scope whitecake` and check the production URL and response headers. This restores the prior full deployment (including its source and configuration). To keep the current source but remove only the new headers, revert commit `874de2a` on `main`, push the revert, create a production deployment from that committed tree, and promote it to the domain. Do not revert unrelated working-tree files.
+Then verify `vercel inspect www.thewhitecakes.com --json --scope whitecake` and check the production URL and response headers. This restores the prior full deployment (including its source and configuration) and also rolls back the FAQ URL change. To keep newer fixes while removing only the FAQ change from source, revert commit `e0c6bc2` on `main`, push the revert, create a production deployment from that committed tree, and promote it to the domain. To roll back the older custom-cake redirect or security headers, use their earlier documented commits/deployments separately. Do not revert unrelated working-tree files.
 
 ## Prioritized future improvements
 
