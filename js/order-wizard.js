@@ -3,6 +3,7 @@
   const WA_BASE = "https://wa.me/639474382632?text=";
   // Use the public page username used by the site's other Messenger links.
   const MESSENGER_URL = "https://m.me/thewhitecakes";
+  const MESSENGER_WEB_URL = "https://www.messenger.com/t/thewhitecakes";
   const FORM_URL = "https://formspree.io/f/xjywgqvq";
 
   const CAKES = {
@@ -322,7 +323,7 @@
       else button.removeAttribute("aria-current");
       button.disabled = sending || step >= state.step;
     });
-    contactActionButtons.forEach(function (button) { button.disabled = sending; });
+    contactActionButtons.forEach(function (link) { link.setAttribute("aria-disabled", String(sending)); });
   }
 
   function setStep(n, shouldScroll) {
@@ -634,10 +635,45 @@
   });
 
   contactActionButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
+    button.addEventListener("click", function (event) {
+      if (sending) {
+        event.preventDefault();
+        return;
+      }
       state.contactMethod = button.dataset.contactAction;
+      state.name = document.getElementById("wizard-name").value.trim();
+      state.phone = document.getElementById("wizard-phone").value.trim();
+      state.notes = document.getElementById("wizard-notes").value.trim();
+      state.address = document.getElementById("wizard-address").value.trim();
       syncFormFields();
-      if (!validateStep()) return;
+      if (!state.cakeKey || !state.size || !state.flavor) {
+        event.preventDefault();
+        setStep(1);
+        validateStep();
+        return;
+      }
+      dateInput.min = minDate();
+      if (!state.date || state.date < dateInput.min) {
+        event.preventDefault();
+        setStep(2);
+        showError("Choose a date at least 3 days from today.", dateInput);
+        return;
+      }
+      if (state.cakeKey === "custom" && !hasDesignBrief()) {
+        event.preventDefault();
+        setStep(2);
+        showBriefError();
+        return;
+      }
+      if (!validateStep()) {
+        event.preventDefault();
+        return;
+      }
+      const message = summaryText();
+      const isMessenger = state.contactMethod === "Messenger";
+      button.href = isMessenger ? MESSENGER_URL : WA_BASE + encodeURIComponent(message);
+      button.target = "_blank";
+      button.rel = "noopener noreferrer";
       form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
     });
   });
@@ -717,8 +753,8 @@
     if (isMessenger && navigator.clipboard && navigator.clipboard.writeText) {
       copyPromise = navigator.clipboard.writeText(message).then(function () { return true; }).catch(function () { return false; });
     }
-    handoffLink.href = handoffUrl;
-    handoffLink.textContent = isMessenger ? "Open Messenger" : "Open WhatsApp";
+    handoffLink.href = isMessenger ? MESSENGER_WEB_URL : handoffUrl;
+    handoffLink.textContent = isMessenger ? "Open Messenger in browser" : "Open WhatsApp";
     handoffLink.target = "_blank";
     handoffLink.rel = "noopener noreferrer";
     handoffLink.hidden = false;
@@ -726,22 +762,12 @@
       messengerFallback.hidden = !isMessenger;
       messengerCopy.value = message;
     }
-    // Open the selected chat from this click, then save the request in parallel.
-    // The visible link below remains available if the browser blocks new tabs.
+    // The primary handoff is a real anchor click so mobile OS link handling can
+    // open the installed app. Save the request while that link is opening.
     handoff.hidden = false;
     handoffStatus.textContent = isMessenger
-      ? "Opening Messenger… Paste your copied order summary and tap Send."
-      : "Opening WhatsApp… Your order details are ready; tap Send in the chat.";
-    let chatOpened = false;
-    try {
-      const chatWindow = window.open(handoffUrl, "_blank");
-      if (chatWindow) {
-        chatWindow.opener = null;
-        chatOpened = true;
-      }
-    } catch (error) {
-      // Keep the direct chat link available as a fallback.
-    }
+      ? "Messenger is opening. Paste your copied order summary and tap Send. If the app is unavailable, use Messenger in your browser below."
+      : "WhatsApp is opening with your order details. Tap Send in the chat.";
     fetch(FORM_URL, {
       method: "POST",
       body: new FormData(form),
@@ -764,15 +790,12 @@
         if (isMessenger && messengerFallback) messengerFallback.hidden = false;
         form.classList.add("is-sent");
         status.focus();
-        if (!chatOpened) {
-          handoffStatus.textContent += " If the chat did not open, use the button below.";
-        }
       })
       .catch(function () {
         sending = false;
         updateProgress();
         btnBack.disabled = false;
-        contactActionButtons.forEach(function (button) { button.disabled = false; });
+        contactActionButtons.forEach(function (link) { link.setAttribute("aria-disabled", "false"); });
         status.className = "form-status is-error";
         status.textContent = "We couldn’t save the request automatically. Your message is still ready below — send it in " + state.contactMethod + ".";
         handoffStatus.textContent = isMessenger
@@ -780,7 +803,6 @@
           : "WhatsApp is ready with your order details. Tap Send in WhatsApp to finish.";
         handoff.hidden = false;
         if (isMessenger && messengerFallback) messengerFallback.hidden = false;
-        if (!chatOpened) handoffStatus.textContent += " Use the chat button below.";
       })
       .finally(function () { window.clearTimeout(requestTimeout); });
   });
