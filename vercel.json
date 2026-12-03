@@ -10,6 +10,11 @@
       "source": "/basic-bento-cake-cebu/",
       "destination": "/bento-cakes-cebu/",
       "permanent": true
+    },
+    {
+      "source": "/how-to-brief-a-custom-cake-cebu/",
+      "destination": "/journal/how-to-brief-a-custom-cake-cebu.html",
+      "permanent": true
     }
   ],
   "headers": [

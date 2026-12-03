@@ -142,6 +142,15 @@ for path in PAGES:
             record(headers.get(header) == expected, f"{header} {requested}", str(headers.get(header)))
 
 
+legacy = BASE + "/how-to-brief-a-custom-cake-cebu/"
+destination = BASE + "/journal/how-to-brief-a-custom-cake-cebu.html"
+try:
+    status, final, content_type, _, _, redirects, elapsed = get(legacy, AGENTS["standard browser-like GET"])
+    record(status == 200 and final == destination and redirects == 1, f"legacy 404 redirect {legacy}", f"HTTP {status}; final={final}; redirects={redirects}; {elapsed:.0f} ms; {content_type}")
+except Exception as error:
+    record(False, f"legacy 404 redirect {legacy}", str(error))
+
+
 for path in ("/robots.txt", "/sitemap.xml", "/llms.txt"):
     url = BASE + path
     try:

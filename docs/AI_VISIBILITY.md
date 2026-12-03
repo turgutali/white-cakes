@@ -29,7 +29,8 @@ The confirmed infrastructure issue was that production had HSTS but lacked four 
 
 1. **Missing security response headers.** Before the change, live homepage and Bento responses returned `Strict-Transport-Security: max-age=63072000` but did not return `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, or `Permissions-Policy`. `vercel.json` had only redirect rules. The four headers were added under a catch-all Vercel header rule and are now present on production responses. This was an infrastructure hardening gap; it is not evidence of a search visibility cause.
 2. **The first Git push did not move the production alias.** GitHub reported a successful Vercel check, but `vercel inspect www.thewhitecakes.com` still pointed to the previous production deployment. The authenticated CLI deployed the committed archive and explicitly promoted it. The alias then resolved to the new deployment, and the new headers were observed on the live domain. The later report/workflow commit was automatically deployed and promoted by the existing Git integration; the alias was checked again.
-3. **No root cause for indexing, rankings, or AI citations is confirmed.** Sampled technical eligibility is good, but real crawler logs and current Search Console/Bing reporting were unavailable. Historical project notes document earlier indexing requests and prior Search Console data; they do not establish today's index status.
+3. **Search Console shows excluded URLs, but no single cause for broader visibility is established.** On 2026-12-03, the current sitemap was successful with 344 discovered pages. The Page indexing report snapshot (last updated 2026-11-27) showed 271 indexed and 86 not indexed: 5 alternate canonical URLs, 1 404, 57 discovered but not indexed, and 23 crawled but not indexed. Those counts are a dated snapshot, not evidence that all 344 sitemap URLs should already be indexed. Search Console records a real Google crawl for the Bento URL; complete server request logs remain unavailable.
+4. **A stale custom-cake guide URL returned 404.** Search Console identified `/how-to-brief-a-custom-cake-cebu/` as one 404 URL. A direct production GET confirmed HTTP 404, while the matching current guide `/journal/how-to-brief-a-custom-cake-cebu.html` returns HTTP 200 and is linked from current site content. A permanent redirect now maps the stale URL to that guide; this repairs the reported dead URL without changing the guide itself.
 
 ## Before-and-after production tests
 
@@ -43,6 +44,7 @@ Tests were run directly against the live custom domain before and after promotio
 | `/journal/what-is-a-bento-cake.html` | same | 200, 698 ms | 200, about 0.3–0.4 s | 0 | `text/html; charset=utf-8` | indexable; H1 and article content present | 1 block, valid JSON |
 | `/order/` | same | 200, 396 ms | 200, about 0.3–0.5 s | 0 | `text/html; charset=utf-8` | indexable; order form content present | 2 blocks, valid JSON |
 | `/basic-bento-cake-cebu` | `/bento-cakes-cebu/` | 200 final, one redirect | 200 final, one redirect | 1 | `text/html; charset=utf-8` | indexable final page | 3 blocks, valid JSON |
+| `/how-to-brief-a-custom-cake-cebu/` | `/journal/how-to-brief-a-custom-cake-cebu.html` | 404 | Pending production check | — | `text/html; charset=utf-8` | destination is indexable | destination has valid JSON-LD |
 | `https://thewhitecakes.com/` | `https://www.thewhitecakes.com/` | 200 final, one redirect | 200 final, one redirect | 1 | `text/html; charset=utf-8` | indexable final page | 4 blocks, valid JSON |
 
 The post-deployment checker also tested all five page URLs using standard, simulated Googlebot, simulated Bingbot, and simulated OAI-SearchBot user agents. All returned HTTP 200 with zero redirects on canonical URLs. Response time varied roughly from 0.3 to 0.8 seconds in those runs. The body sizes were the same across user agents for each URL. No CAPTCHA or challenge markup was detected in the sampled HTML. No-JavaScript eligibility is based on the raw HTML response, not on an attempt to disable scripts inside the browser.
@@ -64,7 +66,7 @@ HTTPS/TLS requests succeeded. The browser and direct GET checks both reached the
 
 | Crawler | robots.txt | Simulated live request | Verified real traffic/logs |
 | --- | --- | --- | --- |
-| Googlebot | Allowed | HTTP 200 on sampled pages | NOT VERIFIED |
+| Googlebot | Allowed | HTTP 200 on sampled pages | Search Console confirms Bento URL crawl on 2026-12-02; full server logs unavailable |
 | Bingbot | Allowed | HTTP 200 on sampled pages | NOT VERIFIED |
 | OAI-SearchBot | Allowed | HTTP 200 on sampled pages | NOT VERIFIED |
 | GPTBot | Allowed | Not separately simulated in this run | NOT VERIFIED |
@@ -76,7 +78,8 @@ An independent web retrieval tool could not retrieve the homepage, robots.txt, o
 
 ## Search engine submission status
 
-- **Google Search Console:** Historical project documentation records a successful sitemap submission on 2026-11-19 with 197 discovered URLs. The live sitemap currently contains 344 URLs. Current sitemap processing, indexing coverage, crawl stats, and performance were not available in this run: **OWNER ACTION REQUIRED**.
+- **Google Search Console:** In Brave, the submitted `/sitemap.xml` showed **Success**, submitted 2026-11-27, last read 2026-12-03, 344 discovered pages, and 0 discovered videos. The Page indexing report was last updated 2026-11-27: 271 indexed; 86 not indexed (5 alternate canonical URLs, 1 404, 57 discovered-not-indexed, 23 crawled-not-indexed). The 57 discovered URLs showed no crawl date in sample rows; the 23 crawled-not-indexed sample rows were last crawled 2026-11-28 or 2026-11-29. The crawled-not-indexed detail panel showed validation started 2026-12-03; this review did not initiate that action. Treat coverage as a dated snapshot, not a guaranteed sitemap-to-index ratio.
+- **Bento URL Inspection:** `/bento-cakes-cebu/` showed “URL is on Google” and “Page is indexed”; last crawl was 2026-12-02 20:09. Product snippets showed one valid, eligible item. Google listed missing `review` and `aggregateRating` as optional, non-critical fields; do not add fabricated reviews. Breadcrumbs and merchant listing items were also detected as valid, with non-critical notices.
 - **Bing Webmaster Tools:** Historical documentation records a 59-URL sitemap as Processing on 2026-11-18 and an IndexNow notification. Current processing and AI Performance reports were not available: **OWNER ACTION REQUIRED**.
 - **IndexNow:** Historical notes record accepted URL batches, including 175 changed canonical URLs on 2026-11-19. No new notification was sent for this infrastructure-only change.
 - Sitemap inclusion, robots permission, and simulated access do not prove crawling or indexing. Technical eligibility does not guarantee rankings, mentions, or citations.
@@ -89,8 +92,8 @@ An independent web retrieval tool could not retrieve the homepage, robots.txt, o
 
 ## Changes and files
 
-- `vercel.json` — added four global response headers while retaining the two existing Bento redirects.
-- `scripts/check_live_visibility.py` — added a no-dependency production checker for raw HTML, canonical links, robots directives, JSON-LD syntax, challenge text, security headers, discovery resources, and simulated crawler user agents.
+- `vercel.json` — added four global response headers and a permanent redirect for the stale custom-cake guide URL while retaining the two existing Bento redirects.
+- `scripts/check_live_visibility.py` — added a no-dependency production checker for raw HTML, canonical links, robots directives, JSON-LD syntax, challenge text, security headers, the legacy URL redirect, discovery resources, and simulated crawler user agents.
 - `.github/workflows/live-visibility-smoke.yml` — added scheduled daily checks at 01:17 UTC, a `workflow_dispatch` entry point, and a focused push trigger. The workflow uses read-only repository permissions and requires no secrets.
 - `docs/AI_VISIBILITY.md` — this report and rollback procedure.
 
